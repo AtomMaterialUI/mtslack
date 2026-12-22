@@ -6,11 +6,8 @@
 
 Beautify your Slack application from a list of popular themes!!!
 
-# Deprecation notice
-
-As Slack now blocked the ability to open DevTools, it's no longer possible to apply custom CSS to the Slack Window.
-
-We had a good run, goodbye folks and thanks for the fish.
+**mtslack is being revived.** The new launcher works with the Slack desktop app on macOS. Many tweaks and styles predate
+today's Slack interface and may look or behave wrong.
 
 -------------
 
@@ -78,50 +75,26 @@ website. [[Become a sponsor](https://opencollective.com/atom-material-themes-and
 
 # Installation
 
-### Global installation (only for Unix based systems)
+macOS only, with Node 18 or newer.
 
-**You will need node > 16 to use it.**
+This version is not on npm yet (`npm install -g mtslack` installs the old, non-working release). Install it from a clone:
 
-1. Run `npm install -g mtslack` in a terminal (or run `npx mtslack` if you don't want to install it globally)
-2. Run the command `mtslack`
-3. You will be prompted with a menu the following options:
-    - Copy code to clipboard
-    - Show plugin version
+```sh
+npm install
+npm install -g .
+```
 
-4. Select *Copy to clipboard* to copy the code snippet to your clipboard.
-5. Slack will open in dev mode: `export SLACK_DEVELOPER_MENU=true; open -a /Applications/Slack.app`
-6. Go to View -> Developer -> Toggle Dev Tools
-7. In the Dev Tools Console tab, paste the code snippet
-8. ?????
-9. PROFIT!!!!!!!
+Then run `mtslack`. Slack opens with your tweaks, using its own profile
+(`~/Library/Application Support/mtslack`), so you have to sign in once.
 
----- 
+- Keep the terminal open while you use that window. Press Ctrl+C to close it.
+- Start Slack through `mtslack`: opening it normally gives you the untouched app.
+- `mtslack` never modifies Slack.app.
 
 ### Troubleshooting
 
-- I'm getting the following error after updating to version v25+:
-
-```
-internal/modules/run_main.js:54
-    internalBinding('errors').triggerUncaughtException(
-                              ^
-
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package '/usr/local/lib/node_modules/mtslack/node_modules/chalk/source/node_modules/' imported from /usr/local/lib/node_modules/mtslack/node_modules/chalk/source/index.js
-    at packageMainResolve (internal/modules/esm/resolve.js:465:9)
-    at packageResolve (internal/modules/esm/resolve.js:607:14)
-    at moduleResolve (internal/modules/esm/resolve.js:659:14)
-    at Loader.defaultResolve [as _resolve] (internal/modules/esm/resolve.js:752:11)
-    at Loader.resolve (internal/modules/esm/loader.js:97:40)
-    at Loader.getModuleJob (internal/modules/esm/loader.js:242:28)
-    at ModuleWrap.<anonymous> (internal/modules/esm/module_job.js:50:40)
-    at link (internal/modules/esm/module_job.js:49:36) {
-  code: 'ERR_MODULE_NOT_FOUND'
-```
-
--> That means you are using an older version of node. The plugin is now only compatible with ESM Modules, therefore
-older versions are not supported.
-
-Please update to node v16 and reinstall `mtslack`.
+- **The sign-in link opens your normal Slack:** quit the normal Slack, then sign in again from the `mtslack` window.
+- **"Slack closed right away":** another `mtslack` window is probably still open.
 
 ----
 
@@ -205,45 +178,13 @@ Add animations to your Slack window.
 
 This project consists in two parts:
 
-- The CLI, used for applying the styles
-- The Styles, written with Sass (Node-sass)
+- The launcher, which starts Slack and injects the tweaks (`main.js` and `lib`)
+- The styles, written with Sass (`styles`)
 
-The cli is found in the `lib` directory while the styles are found in the `styles` directory.
+Run `npm run styles` to compile the scss files into `dist/slack.min.css`, then restart `mtslack` to see the result.
+`npm run debugStyles` writes a readable `dist/slack.css`.
 
-Then run `npm run styles` or `npm run debugStyles` to compile the scss files in `dist/slack.min.css` or `dist/slack.css`
-
-## Apply the styles
-
-### Using the WebApp
-
-Open Slack on the browser. It has the useful Developer Tools available to them so you can debug with ease.
-
-To test your CSS, install a Stylish-like
-extension (<https://chrome.google.com/webstore/detail/stylish-custom-themes-for/fjnbnpbmkenffdnngjfgmeleoegfcffe?hl=en>)
-then create a new style for slack and paste the CSS inside and save.
-
-You should already see all your styles applied. Please note that there are some differences between the web app and the
-native app.
-
-### Using the Electron app
-
-1. Run `npm run server` to run a local server
-2. Run `watchStyles` or `watchScripts` to watch for changes in styles or code
-3. Run `npm run local` to run `apply` with the styles pointing to localhost
-4. Run `npm run debug`
-
-**IMPORTANT**: Please make sure to have enabled "Disable cache when devtools is open" in Chrome Settings.
-
-Also don't forget to re-apply the production styles before quitting :)
-
-----
-Instead of launching Slack normally, you'll need to enable developer mode to be able to inspect things.
-
-* Mac: `export SLACK_DEVELOPER_MENU=true; open -a /Applications/Slack.app`
-
-* Windows: `export SLACK_DEVELOPER_MENU=true;  ~/AppData/Local/slack.exe`
-
-* Linux: Same as the others, but for Linux (depends whether installed from the Marketplace or from the Web)
+Run the tests with `npm test`.
 
 # License
 

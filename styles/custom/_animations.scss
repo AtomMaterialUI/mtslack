@@ -1,12 +1,11 @@
 .mtslack--animations {
-  @keyframes slide-right {
+  // Uses `scale` because Slack positions sidebar rows with `transform`
+  @keyframes grow-right {
     0% {
-      transform-origin: 0% 50%;
-      transform: scaleX(0) rotate(0deg);
+      scale: 0 1;
     }
     100% {
-      transform-origin: 0% 50%;
-      transform: scale(1) translate(0) rotate(0deg);
+      scale: 1;
     }
   }
 
@@ -43,11 +42,12 @@
   }
 
   .p-channel_sidebar__static_list__item {
-    transform: scaleX(0);
+    scale: 0 1;
+    transform-origin: 0% 50%;
     animation-duration: 0.44s;
     animation-fill-mode: forwards;
     transition: opacity 0.2s ease-in-out;
-    animation-name: slide-right;
+    animation-name: grow-right;
   }
 
   @for $i from 1 to 100 {
