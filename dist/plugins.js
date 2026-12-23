@@ -1,7 +1,7 @@
 const slackPluginsAPI = {
   LOCAL_STORAGE: 'slack_plugins',
   pluginsEnabled: true,
-  version: 'v31.0.1',
+  version: 'v32.0.0',
   // Loaded plugins
   plugins: {
     main: {

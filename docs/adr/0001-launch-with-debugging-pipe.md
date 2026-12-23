@@ -1,0 +1,3 @@
+# Launch Slack with a debugging pipe on a separate profile
+
+mtslack starts Slack with `--remote-debugging-pipe` on its own profile and injects styles and plugins over the Chrome DevTools Protocol, leaving the installed app untouched. Patching the app was rejected because Slack validates the integrity of its archive and is signed, so every update would undo the patch and it would break the signature; the web client with a browser extension was rejected because it gives up the desktop app. Slack refuses remote debugging on its default profiles, which is why the separate profile exists: users sign in once more and must start Slack through mtslack. A pipe is used rather than a port so that no other process can reach the session.
