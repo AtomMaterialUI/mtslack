@@ -3,7 +3,6 @@ import { slackPluginsAPI } from './plugins.ts';
 
 class MonoFontsPlugin extends PluginBase {
   DEFAULT_CUSTOM: string;
-  DEFAULT: string;
   monoFontFamily: string;
   monoFontsEnabled: boolean;
 
@@ -19,7 +18,6 @@ class MonoFontsPlugin extends PluginBase {
 
     // Specific
     this.DEFAULT_CUSTOM = '12px Fira Code,JetBrains Mono,Operator Mono,Monaco,Menlo,Consolas,Courier New,monospace';
-    this.DEFAULT = '12px Monaco,Menlo,Consolas,Courier New,monospace';
 
     this.monoFontFamily = '12px Monaco,Menlo,Consolas,Courier New,monospace';
     this.monoFontsEnabled = false;
@@ -67,30 +65,15 @@ class MonoFontsPlugin extends PluginBase {
     this.applyFonts();
   }
 
-  addNewStyle(newStyle: string) {
-    let styleElement = document.querySelector<HTMLStyleElement>('#styles_js');
-    if (!styleElement) {
-      styleElement = document.createElement('style');
-      styleElement.type = 'text/css';
-      styleElement.id = 'styles_js';
-      document.getElementsByTagName('head')[0].appendChild(styleElement);
-    }
-    styleElement.appendChild(document.createTextNode(newStyle));
-  }
-
   /**
    * Apply fonts
    */
   applyFonts() {
     if (this.monoFontsEnabled) {
-      this.addNewStyle(`pre,code {font: ${this.monoFontFamily} !important;}`);
-      document.dispatchEvent(
-        new CustomEvent('MonoFontChanged', {
-          detail: this.monoFontFamily,
-        })
-      );
+      // The field holds an optional size followed by the families: "12px Fira Code,monospace"
+      const [, size, family] = this.monoFontFamily.trim().match(/^(?:(\d+(?:\.\d+)?(?:px|pt|em|rem))\s+)?(.*)$/)!;
+      document.dispatchEvent(new CustomEvent('MonoFontChanged', { detail: { family, size } }));
     } else {
-      this.addNewStyle(`pre,code {font: ${this.DEFAULT} !important;}`);
       document.dispatchEvent(new CustomEvent('MonoFontReset', {}));
     }
     slackPluginsAPI.saveSettings();

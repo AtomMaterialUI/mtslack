@@ -16,7 +16,7 @@ declare global {
     LinksReset: CustomEvent;
     MainFontChanged: CustomEvent<string>;
     MainFontReset: CustomEvent;
-    MonoFontChanged: CustomEvent<string>;
+    MonoFontChanged: CustomEvent<{ family: string; size?: string }>;
     MonoFontReset: CustomEvent;
   }
 }
@@ -76,8 +76,13 @@ export function listenForChanges() {
   );
   document.addEventListener('MainFontReset', () => removeStyle('slackCustomMainFont'));
 
-  document.addEventListener('MonoFontChanged', ({ detail }) =>
-    replaceStyle('slackCustomMonoFont', `:root { --monoFont: ${detail}; }`)
+  // Slack declares its monospace variable as important, so overriding it has to be too
+  document.addEventListener('MonoFontChanged', ({ detail: { family, size } }) =>
+    replaceStyle(
+      'slackCustomMonoFont',
+      `:root { --monoFont: ${family}; --font-family-monospace: ${family} !important; }
+      ${size ? `pre, code { font-size: ${size} !important; }` : ''}`
+    )
   );
   document.addEventListener('MonoFontReset', () => removeStyle('slackCustomMonoFont'));
 }

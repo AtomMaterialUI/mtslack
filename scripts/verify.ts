@@ -90,7 +90,11 @@ async function pageChecks() {
   const themeLinks = rootVar('--accent2');
   await toggle('links', () => rootVar('--accent2') === '#c679dd' && themeLinks !== '#c679dd');
   await toggle('fonts', () => document.body.style.fontFamily.includes('Roboto'));
-  await toggle('monofonts', () => !!$('#slackCustomMonoFont'));
+  const code = document.createElement('code');
+  code.className = 'c-mrkdwn__code';
+  document.body.append(code);
+  await toggle('monofonts', () => getComputedStyle(code).fontFamily.startsWith('Monaco'));
+  code.remove();
   await toggle('hideAway', () => bodyHas('mtslack--dim'));
   await toggle('overlay', () => bodyHas('mtslack--overlay'));
 
