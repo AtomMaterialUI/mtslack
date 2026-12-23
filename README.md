@@ -174,15 +174,16 @@ Add animations to your Slack window.
 
 # Development
 
-## Building styles
+## Building
 
-This project consists in two parts:
+This project consists in three parts:
 
 - The launcher, which starts Slack and injects the tweaks (`main.js` and `lib`)
-- The styles, written with Sass (`styles`)
+- The plugins (`includes`)
+- The styles (`styles`), plain CSS with native nesting, and the themes (`styles/themes.yml`)
 
-Run `npm run styles` to compile the scss files into `dist/slack.min.css`, then restart `mtslack` to see the result.
-`npm run debugStyles` writes a readable `dist/slack.css`.
+Run `npm install`, then `npm run build` to bundle the plugins, styles and themes into `dist/`, and restart `mtslack` to
+see the result. `npm run watch` rebuilds on every change.
 
 Run the tests with `npm test`.
 
