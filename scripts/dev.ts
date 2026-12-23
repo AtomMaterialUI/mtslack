@@ -1,5 +1,6 @@
 /**
- * Starts Slack with the tweaks, then reloads it with every change to the plugins, styles or themes
+ * Starts Slack with the tweaks, then reloads it with every change to the plugins, styles or themes.
+ * Prints what mtslack's code logs and throws in Slack.
  *
  *   npm run dev
  *
@@ -13,6 +14,7 @@ import type { Send } from '../lib/cdp.ts';
 import { buildSource } from '../lib/injector.ts';
 import { launch } from '../lib/launcher.ts';
 import { getRootName } from '../lib/utils.ts';
+import { formatEvent } from './console.ts';
 
 const root = getRootName();
 const windows = new Map<Send, string>();
@@ -40,7 +42,15 @@ const reload = async () => {
 
 launch(
   () => source,
-  (send, scriptId) => windows.set(send, scriptId)
+  (send, scriptId) => {
+    windows.set(send, scriptId);
+    // Reports console messages and errors, including those from before this call
+    send('Runtime.enable').catch((error) => console.error(`No Slack console: ${error.message}`));
+  },
+  (event) => {
+    const line = formatEvent(event, source);
+    if (line) console.log(line);
+  }
 );
 
 const builder = spawn(process.execPath, [path.join(root, 'scripts/build.ts'), '--watch'], { stdio: 'inherit' });

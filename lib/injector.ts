@@ -3,6 +3,9 @@ import path from 'node:path';
 
 import { getRootName } from './utils.ts';
 
+// Names the injected script in stack traces
+export const SCRIPT_URL = 'mtslack.js';
+
 const readDist = (file: string) => fs.readFileSync(path.join(getRootName(), 'dist', file), 'utf-8');
 
 /**
@@ -23,5 +26,6 @@ export function buildSource() {
     } else {
       run();
     }
-  })();`;
+  })();
+//# sourceURL=${SCRIPT_URL}`;
 }

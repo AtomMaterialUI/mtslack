@@ -110,7 +110,7 @@ See <a href="../adr/0001-launch-with-debugging-pipe.md">the decision record</a>.
   <tr><td><a href="../../styles/index.css">styles/index.css</a></td><td><span class="tag p">in Slack</span></td><td>Imports all the CSS folders (below).</td></tr>
   <tr><td><a href="../../styles/themes.yml">styles/themes.yml</a></td><td><span class="tag b">build</span></td><td>The colors of each theme.</td></tr>
   <tr><td><a href="../../scripts/build.ts">scripts/build.ts</a>, <a href="../../scripts/themes.ts">themes.ts</a></td><td><span class="tag b">build</span></td><td>Produce <code>dist/</code>.</td></tr>
-  <tr><td><a href="../../scripts/dev.ts">scripts/dev.ts</a></td><td><span class="tag l">launcher</span></td><td>Live reload while you work.</td></tr>
+  <tr><td><a href="../../scripts/dev.ts">scripts/dev.ts</a></td><td><span class="tag l">launcher</span></td><td>Live reload while you work, with <a href="../../scripts/console.ts">console.ts</a> printing Slack-side logs and errors.</td></tr>
   <tr><td><a href="../../scripts/verify.ts">scripts/verify.ts</a></td><td><span class="tag l">launcher</span></td><td>End-to-end check in the real Slack.</td></tr>
   <tr><td><code>test/</code></td><td>Node</td><td>Fast tests with a fake Slack.</td></tr>
   <tr><td><code>dist/</code></td><td>generated</td><td>Never edit, not in git. This is all that gets published.</td></tr>
@@ -227,9 +227,10 @@ reflects your last build.</p>
 
 <h2 id="debug">Debugging</h2>
 <div class="aha warn"><b>Do not count on DevTools in this Slack window.</b> Asking Slack to open it over the protocol answers
-<code>Failed to create DevTools window</code>. Also, <code>console.log</code> from in-Slack code does not reach your terminal,
-and an error thrown while the script is injected is silently ignored
-(<a href="../../lib/launcher.ts">launcher.ts:47</a> discards the result). Plan around that.</div>
+<code>Failed to create DevTools window</code>. Use <code>npm run dev</code> instead: it prints in your terminal what mtslack's code logs
+and throws, with the file and line of code.</div>
+<pre><code>[Slack log] dim true
+    at includes/dim.ts: console.log("dim", on);</code></pre>
 
 <h3>First ask: which world is broken?</h3>
 <table>
@@ -248,9 +249,8 @@ and an error thrown while the script is injected is silently ignored
 
 <h3>Debug code inside Slack</h3>
 <ul>
-  <li><b>Make it visible.</b> Temporarily add <code>document.body.style.outline = '4px solid red'</code> where you want to know the code ran; <code>npm run dev</code> shows it right away.</li>
-  <li><b>Show an error on screen.</b> Wrap the suspect code and write the message into the page:
-<pre><code>try { suspect(); } catch (e) { alert(String(e)); }</code></pre></li>
+  <li><b>Log it.</b> <code>console.log</code>, <code>console.warn</code> and uncaught errors from <code>includes/</code> appear in the <code>npm run dev</code> terminal. Slack's own messages are left out.</li>
+  <li><b>Make it visible.</b> Temporarily add <code>document.body.style.outline = '4px solid red'</code> where you want to know the code ran.</li>
   <li><b>Use <code>npm run verify</code>.</b> It prints page errors raised during its checks and saves screenshots in <code>.verify/</code>.</li>
   <li><b>Read the built script.</b> <code>dist/plugins.js</code> is not minified.</li>
   <li><b>Find selectors.</b> Open <code>app.slack.com/client</code> in a normal browser and use its DevTools. The page should be close to the desktop app's, but the two have not been compared.</li>
@@ -299,19 +299,19 @@ const steps = [
   ['You run mtslack', 'l', '<code>main.ts</code> checks you are on macOS and calls <code>buildSource()</code>.',
    'main.ts:19-20'],
   ['The script is assembled', 'l', '<code>injector.ts</code> reads the three files from <code>dist/</code> and wraps them in one string. CSS and themes become a variable, <code>mtslackData</code>, that the plugins can read.',
-   'lib/injector.ts:11-26', "(() => {\n  const run = () => {\n    const mtslackData = { css: \"…\", themes: {…} };\n    /* dist/plugins.js */\n  };\n  // only on app.slack.com, once the page is loaded\n})();"],
+   'lib/injector.ts:14-30', "(() => {\n  const run = () => {\n    const mtslackData = { css: \"…\", themes: {…} };\n    /* dist/plugins.js */\n  };\n  // only on app.slack.com, once the page is loaded\n})();"],
   ['Slack is started', 'l', 'With the debugging pipe and the separate profile. Node gets two extra channels: one to write to Slack, one to read from it.',
    'lib/launcher.ts:25-29', 'Slack --remote-debugging-pipe --user-data-dir=…/mtslack'],
   ['Windows are watched', 'l', '"Tell me about every window." Only pages whose address starts with <code>https://app.slack.com/client</code> are handled, each once.',
-   'lib/launcher.ts:51-72', 'Target.setDiscoverTargets'],
+   'lib/launcher.ts:55-78', 'Target.setDiscoverTargets'],
   ['The script is injected', 'l', 'Twice on purpose: once registered for every future reload, once for the page already open.',
-   'lib/launcher.ts:42-48', 'Target.attachToTarget\nPage.addScriptToEvaluateOnNewDocument   // future loads\nRuntime.evaluate                        // right now'],
+   'lib/launcher.ts:43-53', 'Target.attachToTarget\nPage.addScriptToEvaluateOnNewDocument   // future loads\nRuntime.evaluate                        // right now'],
   ['CSS and default theme', 'p', 'The stylesheet is applied and the <code>oceanic</code> theme is set immediately, so you see colors before the toolbar appears.',
    'includes/index.ts:16-22', 'applyStylesheet(); init(); markRoot(); listenForChanges(); // then ThemeChanged'],
   ['Toolbar and modal', 'p', 'Every second the script looks for the Slack workspace. When it is there, it adds the bolt button, loads your saved settings (including your theme) and creates each plugin button.',
    'includes/plugins.ts:519 (_initSettings)'],
   ['You quit', 'l', 'Ctrl+C in the terminal closes that Slack window. Closing Slack ends the command.',
-   'lib/launcher.ts:91-101'],
+   'lib/launcher.ts:97-107'],
 ];
 let current = 0;
 const dots = document.getElementById('dots');

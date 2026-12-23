@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import type { Readable, Writable } from 'node:stream';
 
-import { connect, type Send } from './cdp.ts';
+import { type CdpEvent, connect, type Send } from './cdp.ts';
 
 const CLIENT_URL = 'https://app.slack.com/client';
 
@@ -35,7 +35,8 @@ export function watchWindows(
   toSlack: Writable,
   fromSlack: Readable,
   getSource: () => string,
-  onWindow: OnWindow = () => {}
+  onWindow: OnWindow = () => {},
+  onEvent: (event: CdpEvent) => void = () => {}
 ) {
   const windows = new Map<string, Promise<void>>();
 
@@ -44,11 +45,16 @@ export function watchWindows(
     await send('Page.enable', {}, sessionId);
     const source = getSource();
     const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId);
-    await send('Runtime.evaluate', { expression: source }, sessionId);
+    const { exceptionDetails } = await send('Runtime.evaluate', { expression: source }, sessionId);
+    if (exceptionDetails) {
+      console.error(`The tweaks failed: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
+    }
     onWindow((method, params) => send(method, params, sessionId), identifier);
   };
 
-  const send = connect(toSlack, fromSlack, ({ method, params }) => {
+  const send = connect(toSlack, fromSlack, (event) => {
+    const { method, params } = event;
+    onEvent(event);
     if (method === 'Target.targetDestroyed') {
       windows.delete(params.targetId);
       return;
@@ -72,7 +78,7 @@ export function watchWindows(
   return send('Target.setDiscoverTargets', { discover: true });
 }
 
-export function launch(getSource: () => string, onWindow?: OnWindow) {
+export function launch(getSource: () => string, onWindow?: OnWindow, onEvent?: (event: CdpEvent) => void) {
   const child = spawnSlack();
   const [, , , toSlack, fromSlack] = child.stdio as [null, null, Readable, Writable, Readable];
   const startedAt = Date.now();
@@ -100,7 +106,7 @@ export function launch(getSource: () => string, onWindow?: OnWindow) {
     process.on(signal, () => child.kill());
   }
 
-  watchWindows(toSlack, fromSlack, getSource, onWindow).catch((error) => {
+  watchWindows(toSlack, fromSlack, getSource, onWindow, onEvent).catch((error) => {
     console.error(`Lost the connection to Slack: ${error.message}`);
   });
 }

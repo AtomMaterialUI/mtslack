@@ -187,6 +187,8 @@ The code is TypeScript. Node runs the launcher, scripts and tests from source; t
 Run `npm install`, then `npm run dev`: it starts Slack with your tweaks and reloads the window with every change to the
 plugins, styles or themes. Close any other `mtslack` window first. Changes to the launcher need a restart.
 
+DevTools cannot be opened in this window, so `npm run dev` prints what `mtslack` code logs and throws in your terminal.
+
 To build without starting Slack, run `npm run build`, or `npm run watch` to rebuild on every change.
 
 ## Checking

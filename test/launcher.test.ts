@@ -42,6 +42,21 @@ test('reassembles split and merged messages, and rejects protocol errors', async
   assert.deepEqual(events, ['E']);
 });
 
+test('reports tweaks that fail to start', async (t) => {
+  const error = t.mock.method(console, 'error', () => {});
+  const slack = fakeSlack();
+  watchWindows(slack.toSlack, slack.fromSlack, () => 'SOURCE');
+
+  slack.target('a', 'https://app.slack.com/client/T1');
+  for (let i = 0; i < 5; i++) {
+    await tick();
+    slack.reply({ sessionId: 's1', exceptionDetails: { text: 'Uncaught', exception: { description: 'boom' } } });
+  }
+  await tick();
+
+  assert.deepEqual(error.mock.calls[0]?.arguments, ['The tweaks failed: boom']);
+});
+
 test('injects each Slack client window once and ignores other pages', async () => {
   const slack = fakeSlack();
   watchWindows(slack.toSlack, slack.fromSlack, () => 'SOURCE');
