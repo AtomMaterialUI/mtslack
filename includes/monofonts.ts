@@ -1,8 +1,12 @@
-// Fonts.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class MonoFontsPlugin extends window.slackPluginsAPI.pluginBase {
+class MonoFontsPlugin extends PluginBase {
+  DEFAULT_CUSTOM: string;
+  DEFAULT: string;
+  monoFontFamily: string;
+  monoFontsEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -44,7 +48,7 @@ class MonoFontsPlugin extends window.slackPluginsAPI.pluginBase {
   }
 
   extraContentOnClick() {
-    const ff = document.getElementById('monoFontFamily').value;
+    const ff = document.querySelector<HTMLInputElement>('#monoFontFamily')!.value;
     if (ff) {
       this.monoFontFamily = ff;
       this.applyFonts();
@@ -63,8 +67,8 @@ class MonoFontsPlugin extends window.slackPluginsAPI.pluginBase {
     this.applyFonts();
   }
 
-  addNewStyle(newStyle) {
-    let styleElement = document.getElementById('styles_js');
+  addNewStyle(newStyle: string) {
+    let styleElement = document.querySelector<HTMLStyleElement>('#styles_js');
     if (!styleElement) {
       styleElement = document.createElement('style');
       styleElement.type = 'text/css';
@@ -89,7 +93,7 @@ class MonoFontsPlugin extends window.slackPluginsAPI.pluginBase {
       this.addNewStyle(`pre,code {font: ${this.DEFAULT} !important;}`);
       document.dispatchEvent(new CustomEvent('MonoFontReset', {}));
     }
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   /**
@@ -116,4 +120,4 @@ class MonoFontsPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.monofonts = new MonoFontsPlugin();
+slackPluginsAPI.plugins.monofonts = new MonoFontsPlugin();

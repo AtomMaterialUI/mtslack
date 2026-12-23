@@ -1,8 +1,10 @@
-// Accent.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class AccentPlugin extends window.slackPluginsAPI.pluginBase {
+class AccentPlugin extends PluginBase {
+  accentColor: string;
+  accentColorEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -49,8 +51,8 @@ class AccentPlugin extends window.slackPluginsAPI.pluginBase {
   }
 
   extraContentOnClick() {
-    const ff = document.getElementById('accentColor').value;
-    const bg = document.getElementById('customAccentColor');
+    const ff = document.querySelector<HTMLInputElement>('#accentColor')!.value;
+    const bg = document.getElementById('customAccentColor')!;
     if (ff) {
       this.accentColor = `#${ff}`;
       bg.style.background = this.accentColor;
@@ -78,7 +80,7 @@ class AccentPlugin extends window.slackPluginsAPI.pluginBase {
   toggleAccent() {
     this.accentColorEnabled = !this.accentColorEnabled;
     this.applyAccent();
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   applyAccent() {
@@ -92,7 +94,7 @@ class AccentPlugin extends window.slackPluginsAPI.pluginBase {
       document.dispatchEvent(new CustomEvent('AccentReset', {}));
     }
 
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   isApplied() {
@@ -100,4 +102,4 @@ class AccentPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.accent = new AccentPlugin();
+slackPluginsAPI.plugins.accent = new AccentPlugin();

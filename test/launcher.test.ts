@@ -2,30 +2,30 @@ import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
 import { test } from 'node:test';
 
-import { connect } from '../lib/cdp.js';
-import { watchWindows } from '../lib/launcher.js';
+import { connect } from '../lib/cdp.ts';
+import { watchWindows } from '../lib/launcher.ts';
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
 function fakeSlack() {
   const toSlack = new PassThrough();
   const fromSlack = new PassThrough();
-  const sent = [];
+  const sent: { id: number; method: string; params: any; sessionId?: string }[] = [];
   toSlack.on('data', (data) => {
     for (const part of String(data).split('\0').filter(Boolean)) {
       sent.push(JSON.parse(part));
     }
   });
-  const emit = (message) => fromSlack.write(`${JSON.stringify(message)}\0`);
+  const emit = (message: object) => fromSlack.write(`${JSON.stringify(message)}\0`);
   const reply = (result = {}) => sent.forEach(({ id }) => emit({ id, result }));
-  const target = (targetId, url, type = 'page') =>
+  const target = (targetId: string, url: string, type = 'page') =>
     emit({ method: 'Target.targetCreated', params: { targetInfo: { targetId, url, type } } });
   return { toSlack, fromSlack, sent, reply, target };
 }
 
 test('reassembles split and merged messages, and rejects protocol errors', async () => {
   const slack = fakeSlack();
-  const events = [];
+  const events: string[] = [];
   const send = connect(slack.toSlack, slack.fromSlack, (event) => events.push(event.method));
   const first = send('A');
   const second = send('B');
@@ -60,6 +60,6 @@ test('injects each Slack client window once and ignores other pages', async () =
     ['c']
   );
   const onLoad = slack.sent.find((m) => m.method === 'Page.addScriptToEvaluateOnNewDocument');
-  assert.deepEqual([onLoad.sessionId, onLoad.params.source], ['s1', 'SOURCE']);
+  assert.deepEqual([onLoad?.sessionId, onLoad?.params.source], ['s1', 'SOURCE']);
   assert.ok(slack.sent.some((m) => m.method === 'Runtime.evaluate' && m.params.expression === 'SOURCE'));
 });

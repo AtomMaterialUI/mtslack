@@ -2,22 +2,24 @@
   "name": "mtslack",
   "version": "32.0.0",
   "description": "Material themes (and others) for Slack!",
-  "main": "main.js",
+  "main": "dist/main.js",
   "type": "module",
   "bin": {
-    "mtslack": "main.js"
+    "mtslack": "dist/main.js"
   },
   "scripts": {
-    "start": "node ./main.js",
+    "start": "node ./main.ts",
     "minor": "npm version minor && npm publish",
     "major": "npm version major && npm publish",
-    "build": "node scripts/build.js",
-    "watch": "node scripts/build.js --watch",
+    "build": "node scripts/build.ts",
+    "watch": "node scripts/build.ts --watch",
     "prepare": "npm run build",
     "pretest": "npm run build",
     "test": "node --test",
     "preverify": "npm run build",
-    "verify": "node scripts/verify.js"
+    "verify": "node scripts/verify.ts",
+    "prestart": "npm run build",
+    "typecheck": "tsc"
   },
   "engines": {
     "node": ">=24"
@@ -34,8 +36,7 @@
     "themes"
   ],
   "files": [
-    "/dist/*",
-    "/lib/*"
+    "/dist/*"
   ],
   "bugs": {
     "url": "https://github.com/mallowigi/mtslack/issues"
@@ -45,6 +46,8 @@
     "access": "public"
   },
   "devDependencies": {
+    "@types/js-yaml": "4.0.9",
+    "@types/node": "24.19.5",
     "esbuild": "0.28.2",
     "eslint": "8.48.0",
     "eslint-config-oclif": "4.0.0",
@@ -54,6 +57,7 @@
     "eslint-plugin-prettier": "5.0.1",
     "highlight.js": "10.7.0",
     "js-yaml": "4.3.3",
-    "prettier": "3.0.3"
+    "prettier": "3.0.3",
+    "typescript": "7.1.2"
   }
 }

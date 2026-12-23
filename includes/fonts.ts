@@ -1,8 +1,12 @@
-// Fonts.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class FontsPlugin extends window.slackPluginsAPI.pluginBase {
+class FontsPlugin extends PluginBase {
+  DEFAULT_CUSTOM: string;
+  DEFAULT: string;
+  fontFamily: string;
+  fontsEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -45,7 +49,7 @@ class FontsPlugin extends window.slackPluginsAPI.pluginBase {
   }
 
   extraContentOnClick() {
-    const ff = document.getElementById('fontFamily').value;
+    const ff = document.querySelector<HTMLInputElement>('#fontFamily')!.value;
     if (ff) {
       this.fontFamily = ff;
       this.applyFonts();
@@ -69,17 +73,17 @@ class FontsPlugin extends window.slackPluginsAPI.pluginBase {
    */
   applyFonts() {
     if (this.fontsEnabled) {
-      document.querySelector('body').style.fontFamily = this.fontFamily;
+      document.body.style.fontFamily = this.fontFamily;
       document.dispatchEvent(
         new CustomEvent('MainFontChanged', {
           detail: this.fontFamily,
         })
       );
     } else {
-      document.querySelector('body').style.fontFamily = this.DEFAULT;
+      document.body.style.fontFamily = this.DEFAULT;
       document.dispatchEvent(new CustomEvent('MainFontReset', {}));
     }
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   /**
@@ -106,4 +110,4 @@ class FontsPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.fonts = new FontsPlugin();
+slackPluginsAPI.plugins.fonts = new FontsPlugin();

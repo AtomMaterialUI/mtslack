@@ -1,8 +1,9 @@
-// Animations.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class ClickToEditPlugin extends window.slackPluginsAPI.pluginBase {
+class ClickToEditPlugin extends PluginBase {
+  tweakEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -28,21 +29,22 @@ class ClickToEditPlugin extends window.slackPluginsAPI.pluginBase {
     this.applyClickToEdit();
   }
 
-  doEdit(e) {
-    if (e.target.classList.contains('p-rich_text_section')) {
-      const container = e.target.closest('.c-message_kit__actions');
+  doEdit(e: MouseEvent) {
+    const target = e.target as Element;
+    if (target.classList.contains('p-rich_text_section')) {
+      const container = target.closest('.c-message_kit__actions');
       if (!container) return;
 
-      const toolbar = container.querySelector('[aria-label="More actions"]');
+      const toolbar = container.querySelector<HTMLElement>('[aria-label="More actions"]');
       if (!toolbar) return;
 
       toolbar.click();
 
-      let editItem = document.querySelector('[data-qa="edit_message"]');
+      const editItem = document.querySelector<HTMLElement>('[data-qa="edit_message"]');
       if (editItem) {
         editItem.click();
       } else {
-        let copyItem = document.querySelector('[data-qa="copy_link"]');
+        const copyItem = document.querySelector<HTMLElement>('[data-qa="copy_link"]');
         copyItem && copyItem.click();
       }
     }
@@ -57,7 +59,7 @@ class ClickToEditPlugin extends window.slackPluginsAPI.pluginBase {
     } else {
       document.removeEventListener('dblclick', (e) => this.doEdit(e));
     }
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   /**
@@ -82,4 +84,4 @@ class ClickToEditPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.clickToEdit = new ClickToEditPlugin();
+slackPluginsAPI.plugins.clickToEdit = new ClickToEditPlugin();

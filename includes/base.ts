@@ -1,21 +1,33 @@
-// Base.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { slackPluginsAPI, type Plugin, type Settings } from './plugins.ts';
 
-class PluginBase {
+export abstract class PluginBase implements Plugin {
+  // Mandatory parameters
+  name: string;
+  longDescription: string; // Description to show in the settings
+  enabled: boolean; //Whether the plugin is enabled
+  shortcut: string; // Assign a shortcut key
+  icon: string; // Icon to put on the toolbar
+
+  // Toolbar button
+  $el!: HTMLButtonElement;
+  $tooltip?: HTMLElement | null;
+  $settingEl?: HTMLElement;
+
+  // Extra content for settings
+  extraContentId: string | null;
+
+  shortCutListener: (e: KeyboardEvent) => void;
+
+  // An accessor rather than a field, so that a plugin can compute its description
+  #desc = '';
+
   constructor() {
-    // Mandatory parameters
     this.name = 'pluginBase';
     this.desc = 'A plugin description';
     this.longDescription = 'Description to show in the settings';
-    this.enabled = true; //Whether the plugin is enabled
-    this.shortcut = ''; // Assign a shortcut key
-    this.icon = ''; // Icon to put on the toolbar
-
-    // Toolbar button
-    this.$el = null;
-
-    // Extra content for settings
+    this.enabled = true;
+    this.shortcut = '';
+    this.icon = '';
     this.extraContentId = null;
 
     this.shortCutListener = (e) => {
@@ -29,10 +41,18 @@ class PluginBase {
     };
   }
 
+  get desc() {
+    return this.#desc;
+  }
+
+  set desc(desc: string) {
+    this.#desc = desc;
+  }
+
   /**
    * Action to run when clicking on the toolbar button
    */
-  callback() {
+  callback(enabled?: boolean) {
     this.toggle();
   }
 
@@ -50,7 +70,7 @@ class PluginBase {
     this.$el = $toolbarBtn;
 
     // First remove lingering elements
-    let $oldEl = document.getElementById($toolbarBtn.id);
+    const $oldEl = document.getElementById($toolbarBtn.id);
     if ($oldEl) {
       $oldEl.remove();
     }
@@ -63,11 +83,11 @@ class PluginBase {
       this.addIcon();
     });
     // Add tooltip
-    window.slackPluginsAPI.addTooltip(this);
+    slackPluginsAPI.addTooltip(this);
 
-    let $header = document.querySelector('.p-classic_nav__right_header');
-    let $newHeader = document.querySelector('.p-top_nav__right');
-    let $newNewHeader = document.querySelector('.p-ia4_top_nav__right_container');
+    const $header = document.querySelector('.p-classic_nav__right_header');
+    const $newHeader = document.querySelector('.p-top_nav__right');
+    const $newNewHeader = document.querySelector('.p-ia4_top_nav__right_container');
 
     if ($header) {
       // Add buttons
@@ -81,7 +101,7 @@ class PluginBase {
     }
 
     // Show or hide the toolbar button according to settings
-    this.toggleDisplay($toolbarBtn);
+    this.toggleDisplay();
 
     // Apply preferences
     this.apply();
@@ -98,17 +118,15 @@ class PluginBase {
 
   /**
    * What to do on toolbar click
-   * @abstract
    */
   onToolbarClick() {
-    // to be implemented
     // Send event on change
     document.dispatchEvent(
       new CustomEvent('pluginOnChange', {
         detail: {
           plugin: this,
         },
-      }),
+      })
     );
   }
 
@@ -116,13 +134,12 @@ class PluginBase {
    * Toggle this plugin
    */
   toggle() {
-    this.toggleDisplay(this.$el);
-    window.slackPluginsAPI.saveSettings();
+    this.toggleDisplay();
+    slackPluginsAPI.saveSettings();
   }
 
   /**
    * Show or hide the toolbar button
-   * @param button
    */
   toggleDisplay() {
     if (this.enabled) {
@@ -134,32 +151,26 @@ class PluginBase {
 
   /**
    * Load settings for this plugin
-   * @param settings
    */
-  loadSettings(settings = {}) {
+  loadSettings(settings: Settings = {}) {
     Object.assign(this, settings);
   }
 
   /**
    * Return settings to save
-   * @abstract
    */
-  saveSettings() {
-    throw Error('To be implemented');
-  }
+  abstract saveSettings(): Settings;
 
   /**
    * Change the enabled state
-   * @param enabled
    */
-  switch(enabled) {
+  switch(enabled: boolean) {
     this.enabled = enabled;
     this.toggle();
   }
 
   /**
    * Add icon to the toolbar button
-   * @param button
    */
   addIcon() {
     this.$el.innerHTML = `
@@ -169,11 +180,8 @@ class PluginBase {
 
   /**
    * Apply the plugin
-   * @abstract
    */
-  apply() {
-    throw Error('to be implemented');
-  }
+  abstract apply(): void;
 
   /**
    * Return the html code for the extra content
@@ -189,9 +197,5 @@ class PluginBase {
     // to be implemented
   }
 
-  isApplied() {
-    // to be implemented
-  }
+  abstract isApplied(): boolean;
 }
-
-window.slackPluginsAPI.pluginBase = PluginBase;

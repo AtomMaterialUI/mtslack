@@ -4,7 +4,13 @@
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 
-const toTheme = (theme) => {
+interface ThemeSource {
+  name: string;
+  className: string;
+  [color: string]: string;
+}
+
+const toTheme = (theme: ThemeSource) => {
   return {
     name: theme.name,
     id: theme.className,
@@ -47,7 +53,7 @@ const toTheme = (theme) => {
   };
 };
 
-const generateCSS = (theme) => {
+const generateCSS = (theme: ReturnType<typeof toTheme>) => {
   return `
 :root {
   /* Modify these to change your theme colors: */
@@ -91,8 +97,8 @@ const generateCSS = (theme) => {
 `;
 };
 
-export const buildThemes = (file) => {
-  const { material, other } = yaml.load(fs.readFileSync(file, 'utf-8'));
+export const buildThemes = (file: string) => {
+  const { material, other } = yaml.load(fs.readFileSync(file, 'utf-8')) as Record<string, ThemeSource[]>;
   return Object.fromEntries(
     [...material, ...other].filter(Boolean).map((theme) => [theme.className, generateCSS(toTheme(theme))])
   );

@@ -1,8 +1,9 @@
-// Animations.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class AnimationsPlugin extends window.slackPluginsAPI.pluginBase {
+class AnimationsPlugin extends PluginBase {
+  tweakEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -37,7 +38,7 @@ class AnimationsPlugin extends window.slackPluginsAPI.pluginBase {
     } else {
       document.body.classList.remove('mtslack--animations');
     }
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   /**
@@ -62,4 +63,4 @@ class AnimationsPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.animations = new AnimationsPlugin();
+slackPluginsAPI.plugins.animations = new AnimationsPlugin();

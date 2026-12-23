@@ -1,8 +1,9 @@
-// Fonts.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class DimPlugin extends window.slackPluginsAPI.pluginBase {
+class DimPlugin extends PluginBase {
+  tweakEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -37,7 +38,7 @@ class DimPlugin extends window.slackPluginsAPI.pluginBase {
     } else {
       document.body.classList.remove('mtslack--dim');
     }
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   /**
@@ -62,4 +63,4 @@ class DimPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.hideAway = new DimPlugin();
+slackPluginsAPI.plugins.hideAway = new DimPlugin();

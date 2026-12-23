@@ -1,8 +1,14 @@
-// Fonts.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import hljs from './hljs.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class HighlightPlugin extends window.slackPluginsAPI.pluginBase {
+class HighlightPlugin extends PluginBase {
+  interval: ReturnType<typeof setInterval> | undefined;
+  DEFAULT: string;
+  theme: string;
+  highlightEnabled: boolean;
+  styleTagId: string;
+
   constructor() {
     super();
     // Mandatory
@@ -33,7 +39,7 @@ class HighlightPlugin extends window.slackPluginsAPI.pluginBase {
       clearInterval(this.interval);
     }
     if (document.getElementById(this.styleTagId)) {
-      document.getElementById(this.styleTagId).remove();
+      document.getElementById(this.styleTagId)!.remove();
     }
   }
 
@@ -44,11 +50,10 @@ class HighlightPlugin extends window.slackPluginsAPI.pluginBase {
     }
 
     const styles = [`https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.0/styles/${this.theme}.min.css`];
-    styles.map((src, index) => {
+    styles.map((src) => {
       let style = fetch(src).then((response) => response.text());
       style.then((css) => {
         const element = document.createElement('style');
-        element.rel = 'stylesheet';
         element.innerHTML = css;
         element.id = `hljs-style`;
         document.head.appendChild(element);
@@ -62,22 +67,18 @@ class HighlightPlugin extends window.slackPluginsAPI.pluginBase {
   }
 
   highlightMessages() {
-    if (!window.hljs) {
-      return;
-    }
-
-    Array.from(document.querySelectorAll('.c-mrkdwn__pre:not(.hljs)')).forEach((element) => {
+    document.querySelectorAll<HTMLElement>('.c-mrkdwn__pre:not(.hljs)').forEach((element) => {
       const text = element.innerText;
       // If the first line contains the language
       let [firstLine, ...code] = text.split('\n') || [];
       if (firstLine) {
         firstLine = firstLine.replace('"', '');
-        if (!firstLine.includes(' ') && window.hljs.getLanguage(firstLine)) {
+        if (!firstLine.includes(' ') && hljs.getLanguage(firstLine)) {
           element.innerText = code.join('\n');
           element.classList.add(firstLine);
         }
       }
-      window.hljs.highlightBlock(element);
+      hljs.highlightBlock(element);
     });
   }
 
@@ -105,7 +106,7 @@ class HighlightPlugin extends window.slackPluginsAPI.pluginBase {
   extraContentOnClick() {
     this.unloadLibrary();
 
-    const theme = document.getElementById('hljsThemeValue').value;
+    const theme = document.querySelector<HTMLInputElement>('#hljsThemeValue')!.value;
     if (theme) {
       this.theme = theme;
       this.applyHighlight();
@@ -134,7 +135,7 @@ class HighlightPlugin extends window.slackPluginsAPI.pluginBase {
       document.dispatchEvent(new CustomEvent('HighlightReset', {}));
       document.body.classList.remove('mtslack--hljs');
     }
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   apply() {
@@ -154,4 +155,4 @@ class HighlightPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.highlight = new HighlightPlugin();
+slackPluginsAPI.plugins.highlight = new HighlightPlugin();

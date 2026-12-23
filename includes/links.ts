@@ -1,8 +1,10 @@
-// Links.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class LinksPlugin extends window.slackPluginsAPI.pluginBase {
+class LinksPlugin extends PluginBase {
+  linksColor: string;
+  linksColorEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -49,8 +51,8 @@ class LinksPlugin extends window.slackPluginsAPI.pluginBase {
   }
 
   extraContentOnClick() {
-    const ff = document.getElementById('linksColor').value;
-    const bg = document.getElementById('customLinksColor');
+    const ff = document.querySelector<HTMLInputElement>('#linksColor')!.value;
+    const bg = document.getElementById('customLinksColor')!;
     if (ff) {
       this.linksColor = `#${ff}`;
       bg.style.background = this.linksColor;
@@ -78,7 +80,7 @@ class LinksPlugin extends window.slackPluginsAPI.pluginBase {
   toggleLinksColor() {
     this.linksColorEnabled = !this.linksColorEnabled;
     this.applyLinksColor();
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   applyLinksColor() {
@@ -92,7 +94,7 @@ class LinksPlugin extends window.slackPluginsAPI.pluginBase {
       document.dispatchEvent(new CustomEvent('LinksReset', {}));
     }
 
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   isApplied() {
@@ -100,4 +102,4 @@ class LinksPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.links = new LinksPlugin();
+slackPluginsAPI.plugins.links = new LinksPlugin();

@@ -1,8 +1,11 @@
-// Sounds.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+// Not part of the bundle yet: index.ts does not import it
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class SoundsPlugin extends window.slackPluginsAPI.pluginBase {
+class SoundsPlugin extends PluginBase {
+  sounds: string;
+  soundsEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -22,7 +25,7 @@ class SoundsPlugin extends window.slackPluginsAPI.pluginBase {
   }
 
   extraContentOnClick() {
-    const ff = document.getElementById('sounds').value;
+    const ff = document.querySelector<HTMLInputElement>('#sounds')!.value;
     if (ff) {
       this.sounds = ff;
       this.applySounds();
@@ -47,12 +50,12 @@ class SoundsPlugin extends window.slackPluginsAPI.pluginBase {
   applySounds() {
     const $targetNode = document.querySelector('.c-virtual_list__scroll_container');
     const config = { childList: true, subtree: true };
-    const callback = async (mutationsList, observer) => {
+    const callback = async (mutationsList: MutationRecord[]) => {
       for (let mutation of mutationsList) {
         if (mutation.type === 'childList') {
           for (let node of mutation.addedNodes) {
             console.log('node', node);
-            if (node.classList.contains('c-virtual_list__item')) {
+            if ((node as Element).classList.contains('c-virtual_list__item')) {
               await this.playAudio();
             }
           }
@@ -60,8 +63,8 @@ class SoundsPlugin extends window.slackPluginsAPI.pluginBase {
       }
     };
     const observer = new MutationObserver(callback);
-    observer.observe($targetNode, config);
-    window.slackPluginsAPI.saveSettings();
+    observer.observe($targetNode!, config);
+    slackPluginsAPI.saveSettings();
   }
 
   /**
@@ -94,4 +97,4 @@ class SoundsPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.sounds = new SoundsPlugin();
+slackPluginsAPI.plugins.sounds = new SoundsPlugin();

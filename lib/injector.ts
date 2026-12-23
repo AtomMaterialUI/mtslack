@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { getRootName } from './utils.ts';
+
+const readDist = (file: string) => fs.readFileSync(path.join(getRootName(), 'dist', file), 'utf-8');
+
+/**
+ * The script to run in a Slack client window, once per document
+ */
+export function buildSource() {
+  return `(() => {
+    const run = () => {
+      if (window.mtslackInjected) return;
+      window.mtslackInjected = true;
+      const mtslackData = { css: ${JSON.stringify(readDist('slack.min.css'))}, themes: ${readDist('themes.json')} };
+      ${readDist('plugins.js')}
+    };
+
+    if (window.top !== window || location.hostname !== 'app.slack.com') return;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run, { once: true });
+    } else {
+      run();
+    }
+  })();`;
+}

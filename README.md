@@ -178,14 +178,16 @@ Add animations to your Slack window.
 
 This project consists in three parts:
 
-- The launcher, which starts Slack and injects the tweaks (`main.js` and `lib`)
+- The launcher, which starts Slack and injects the tweaks (`main.ts` and `lib`)
 - The plugins (`includes`)
 - The styles (`styles`), plain CSS with native nesting, and the themes (`styles/themes.yml`)
 
-Run `npm install`, then `npm run build` to bundle the plugins, styles and themes into `dist/`, and restart `mtslack` to
-see the result. `npm run watch` rebuilds on every change.
+The code is TypeScript. Node runs the launcher, scripts and tests from source; the published package is bundled JavaScript.
 
-Run the tests with `npm test`.
+Run `npm install`, then `npm run build` to bundle everything into `dist/`, and restart `mtslack` to see the result.
+`npm run watch` rebuilds on every change.
+
+Run the type check with `npm run typecheck` and the tests with `npm test`.
 
 # License
 

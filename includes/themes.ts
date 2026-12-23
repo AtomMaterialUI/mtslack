@@ -1,8 +1,11 @@
-// Themes.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
+import { themes } from './runtime.ts';
 
-class NextThemePlugin extends window.slackPluginsAPI.pluginBase {
+class NextThemePlugin extends PluginBase {
+  themes: string[];
+  currentTheme: number;
+
   constructor() {
     super();
     // Mandatory
@@ -49,7 +52,7 @@ class NextThemePlugin extends window.slackPluginsAPI.pluginBase {
     return `Loop over installed themes (current: ${this.themes[this.currentTheme]})`;
   }
 
-  set desc(v) {}
+  set desc(_: string) {}
 
   get currentThemeName() {
     return this.themes[this.currentTheme || 0];
@@ -85,11 +88,11 @@ class NextThemePlugin extends window.slackPluginsAPI.pluginBase {
       new CustomEvent('ThemeChanged', {
         detail: {
           name: this.themes[this.currentTheme],
-          css: window.themePresets[this.themes[this.currentTheme]],
+          css: themes[this.themes[this.currentTheme]],
         },
       }),
     );
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   isApplied() {
@@ -97,4 +100,4 @@ class NextThemePlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.nextTheme = new NextThemePlugin();
+slackPluginsAPI.plugins.nextTheme = new NextThemePlugin();

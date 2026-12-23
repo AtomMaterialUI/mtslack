@@ -1,4 +1,5 @@
 // The common highlight.js languages only, to keep the injected script small
+/// <reference types="highlight.js" />
 import hljs from 'highlight.js/lib/core';
 import apache from 'highlight.js/lib/languages/apache';
 import bash from 'highlight.js/lib/languages/bash';
@@ -84,4 +85,4 @@ const languages = {
 };
 Object.entries(languages).forEach(([name, language]) => hljs.registerLanguage(name, language));
 
-window.hljs = hljs;
+export default hljs;

@@ -1,8 +1,9 @@
-// Fonts.js
-window.slackPluginsAPI = window.slackPluginsAPI || {};
-window.slackPluginsAPI.plugins = window.slackPluginsAPI.plugins || {};
+import { PluginBase } from './base.ts';
+import { slackPluginsAPI } from './plugins.ts';
 
-class OverlayPlugin extends window.slackPluginsAPI.pluginBase {
+class OverlayPlugin extends PluginBase {
+  tweakEnabled: boolean;
+
   constructor() {
     super();
     // Mandatory
@@ -38,7 +39,7 @@ class OverlayPlugin extends window.slackPluginsAPI.pluginBase {
     else {
       document.body.classList.remove('mtslack--overlay');
     }
-    window.slackPluginsAPI.saveSettings();
+    slackPluginsAPI.saveSettings();
   }
 
   /**
@@ -63,4 +64,4 @@ class OverlayPlugin extends window.slackPluginsAPI.pluginBase {
   }
 }
 
-window.slackPluginsAPI.plugins.overlay = new OverlayPlugin();
+slackPluginsAPI.plugins.overlay = new OverlayPlugin();

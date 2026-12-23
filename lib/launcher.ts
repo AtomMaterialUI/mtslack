@@ -2,8 +2,9 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import type { Readable, Writable } from 'node:stream';
 
-import { connect } from './cdp.js';
+import { connect, type Send } from './cdp.ts';
 
 const CLIENT_URL = 'https://app.slack.com/client';
 
@@ -27,10 +28,15 @@ export function spawnSlack() {
   });
 }
 
-export function watchWindows(toSlack, fromSlack, source, onWindow = () => {}) {
-  const windows = new Map();
+export function watchWindows(
+  toSlack: Writable,
+  fromSlack: Readable,
+  source: string,
+  onWindow: (send: Send) => void = () => {}
+) {
+  const windows = new Map<string, Promise<void>>();
 
-  const inject = async (targetId) => {
+  const inject = async (targetId: string) => {
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     await send('Page.enable', {}, sessionId);
     await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId);
@@ -62,12 +68,12 @@ export function watchWindows(toSlack, fromSlack, source, onWindow = () => {}) {
   return send('Target.setDiscoverTargets', { discover: true });
 }
 
-export function launch(source) {
+export function launch(source: string) {
   const child = spawnSlack();
-  const [, , stderr, toSlack, fromSlack] = child.stdio;
+  const [, , , toSlack, fromSlack] = child.stdio as [null, null, Readable, Writable, Readable];
   const startedAt = Date.now();
 
-  stderr.on('data', (data) => {
+  child.stderr!.on('data', (data) => {
     const refusal = String(data).match(/Refusing to launch.*/);
     if (refusal) {
       console.error(refusal[0]);

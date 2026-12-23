@@ -1,27 +1,56 @@
-const slackPluginsAPI = {
+import type { PluginBase } from './base.ts';
+
+declare const __VERSION__: string;
+
+export type Settings = Record<string, unknown>;
+
+export interface Plugin {
+  name: string;
+  desc: string;
+  enabled: boolean;
+  longDescription?: string;
+  $settingEl?: HTMLElement;
+  extraContentId?: string | null;
+  extraContent?(): string;
+  extraContentOnClick?(): void;
+  callback(enabled: boolean): void;
+  init?(): void;
+  switch?(enabled: boolean): void;
+  loadSettings?(settings: Settings): void;
+  saveSettings?(): Settings;
+}
+
+const main: Plugin = {
+  name: 'main',
+  desc: 'Enable custom plugins',
+  enabled: true,
+  callback() {
+    slackPluginsAPI.togglePlugins();
+  },
+};
+
+export const slackPluginsAPI = {
   LOCAL_STORAGE: 'slack_plugins',
   pluginsEnabled: true,
   version: __VERSION__,
   // Loaded plugins
-  plugins: {
-    main: {
-      name: 'main',
-      desc: 'Enable custom plugins',
-      enabled: true,
-      callback() {
-        window.slackPluginsAPI.togglePlugins();
-      },
-    },
-  },
+  plugins: { main } as Record<string, Plugin>,
+
+  pluginsUI: undefined as HTMLDivElement | undefined,
+  interval: undefined as ReturnType<typeof setInterval> | undefined,
+  clientLoaded: false,
+  $workspace: undefined as Element | undefined,
+  $tooltipText: undefined as Element | null | undefined,
+  $tooltipContainer: undefined as HTMLDivElement | undefined,
 
   /**
    * Toggle all plugins
    */
   togglePlugins() {
     this.pluginsEnabled = !this.pluginsEnabled;
-    Object.entries(this.plugins).forEach(([pluginName, plugin]) => {
+    Object.values(this.plugins).forEach((plugin) => {
       // Activate/Disable the plugin
-      plugin.switch && plugin.switch(this.pluginsEnabled);
+      plugin.switch?.(this.pluginsEnabled);
 
       // Disable options
       if (plugin.$settingEl) {
@@ -36,7 +65,7 @@ const slackPluginsAPI = {
 
   _insertTooltip() {
     const $tooltipContainer = document.createElement('div');
-    $tooltipContainer.style = 'display: none;';
+    $tooltipContainer.style.cssText = 'display: none;';
     $tooltipContainer.className = 'mtslack-tooltip';
     $tooltipContainer.innerHTML = `
     <div class="ReactModalPortal2">
@@ -75,17 +104,17 @@ const slackPluginsAPI = {
     $fabButton.id = 'pluginsSection';
     $fabButton.innerHTML = `<button class='p-fab c-icon c-icon--bolt-filled'></button>`;
     $fabButton.addEventListener('mouseover', () => {
-      this.$tooltipContainer.style.display = 'block';
+      this.$tooltipContainer!.style.display = 'block';
     });
     $fabButton.addEventListener('mouseout', () => {
-      this.$tooltipContainer.style.display = 'none';
+      this.$tooltipContainer!.style.display = 'none';
     });
     $fabButton.addEventListener('click', () => {
       this._showPluginsUI();
     });
 
     // Add on the top
-    this.$workspace.append($fabButton);
+    this.$workspace!.append($fabButton);
   },
 
   /**
@@ -97,13 +126,13 @@ const slackPluginsAPI = {
     }
     document.body.append(this.pluginsUI);
     document.body.classList.add('ReactModal__Body--open');
-    document.getElementsByClassName('p-client_container')[0].setAttribute('aria-hidden', true);
+    document.getElementsByClassName('p-client_container')[0].setAttribute('aria-hidden', 'true');
   },
 
   /**
    * Generate the plugin settings UI.
    */
-  _createPluginsUI() {
+  _createPluginsUI(): HTMLDivElement {
     // Modal
     const $reactModal = document.createElement('div');
     $reactModal.className = 'ReactModalPortal';
@@ -127,7 +156,7 @@ const slackPluginsAPI = {
     $closeBtn.addEventListener('keydown', ({ keyCode }) => {
       if (keyCode === 13) {
         requestAnimationFrame(() => {
-          this.pluginsUI.remove();
+          this.pluginsUI!.remove();
           delete this.pluginsUI;
         });
       }
@@ -136,7 +165,7 @@ const slackPluginsAPI = {
       document.body.classList.remove('ReactModal__Body--open');
       document.getElementsByClassName('p-client_container')[0].removeAttribute('aria-hidden');
       requestAnimationFrame(() => {
-        this.pluginsUI.remove();
+        this.pluginsUI!.remove();
         delete this.pluginsUI;
       });
     });
@@ -184,7 +213,7 @@ const slackPluginsAPI = {
     $settings.append($settingsWrapper);
 
     // Get the placeholder for content
-    const $content = $settingsWrapper.querySelector('.c-sk-modal_content_section');
+    const $content = $settingsWrapper.querySelector('.c-sk-modal_content_section')!;
 
     // Plugins List
     const $pluginList = document.createElement('div');
@@ -204,7 +233,7 @@ const slackPluginsAPI = {
     $content.append($pluginList);
 
     // Placeholder for plugins
-    const $pluginListInner = $pluginList.querySelector('.c-plugins_list');
+    const $pluginListInner = $pluginList.querySelector('.c-plugins_list')!;
     // Header
     const $pluginListHeader = document.createElement('div');
     $pluginListHeader.className = 'mtslack-settings_plugins-list__header c-virtual_list__item';
@@ -223,7 +252,7 @@ const slackPluginsAPI = {
    * @param $container
    * @private
    */
-  _addPlugins($container) {
+  _addPlugins($container: Element) {
     for (let [pluginName, plugin] of Object.entries(this.plugins)) {
       if (!plugin) {
         continue;
@@ -270,7 +299,7 @@ const slackPluginsAPI = {
   /**
    * Generate an option checkbox
    */
-  _createOptionCheckbox(plugin) {
+  _createOptionCheckbox(plugin: Plugin) {
     const $wrapper = document.createElement('div');
 
     // Label
@@ -292,7 +321,7 @@ const slackPluginsAPI = {
 
     // Listen to events
     $cb.addEventListener('change', (event) => {
-      const enabled = !!event.target.checked;
+      const enabled = !!(event.target as HTMLInputElement).checked;
       // this.setPluginState(name, enabled);
       plugin.enabled = enabled;
 
@@ -301,12 +330,12 @@ const slackPluginsAPI = {
       plugin.callback(enabled);
 
       if (plugin.extraContentId) {
-        const $extraContent = document.getElementById(plugin.extraContentId);
+        const $extraContent = document.getElementById(plugin.extraContentId)!;
         for (const child of $extraContent.children) {
           if (plugin.enabled) {
             child.removeAttribute('disabled');
           } else {
-            child.setAttribute('disabled', true);
+            child.setAttribute('disabled', 'true');
           }
         }
       }
@@ -321,7 +350,7 @@ const slackPluginsAPI = {
    * @returns {HTMLDivElement}
    * @private
    */
-  _createTooltip(plugin) {
+  _createTooltip(plugin: PluginBase) {
     // Modal
     const $reactModal = document.createElement('div');
     $reactModal.className = 'ReactModalPortal';
@@ -368,7 +397,7 @@ const slackPluginsAPI = {
    * @param plugin
    * @private
    */
-  _showPluginTooltip(plugin) {
+  _showPluginTooltip(plugin: PluginBase) {
     if (plugin.$tooltip) {
       return;
     }
@@ -381,8 +410,8 @@ const slackPluginsAPI = {
    * @param plugin
    * @private
    */
-  _removePluginTooltip(plugin) {
-    plugin.$tooltip && plugin.$tooltip.remove();
+  _removePluginTooltip(plugin: PluginBase) {
+    plugin.$tooltip?.remove();
     plugin.$tooltip = null;
   },
 
@@ -390,7 +419,7 @@ const slackPluginsAPI = {
    * Create the plugin tooltip
    * @param plugin
    */
-  addTooltip(plugin) {
+  addTooltip(plugin: PluginBase) {
     plugin.$el.addEventListener('mouseover', () => {
       this._showPluginTooltip(plugin);
 
@@ -412,9 +441,9 @@ const slackPluginsAPI = {
     const $newWorkspace = document.querySelector('.p-ia4_home_header_menu__team_name');
 
     if ($workspace) {
-      workspaceName = $workspace.textContent;
+      workspaceName = $workspace.textContent!;
     } else if ($newWorkspace) {
-      workspaceName = $newWorkspace.textContent;
+      workspaceName = $newWorkspace.textContent!;
     }
     return workspaceName;
   },
@@ -431,11 +460,11 @@ const slackPluginsAPI = {
         savedSettings = localStorage.getItem(`${this.LOCAL_STORAGE}`);
       }
       if (savedSettings) {
-        savedSettings = JSON.parse(savedSettings);
+        const parsed = JSON.parse(savedSettings);
 
-        Object.keys(this.plugins).forEach((key) => {
-          if (this.plugins[key] && this.plugins[key].loadSettings && savedSettings[key]) {
-            this.plugins[key].loadSettings(savedSettings[key]);
+        Object.entries(this.plugins).forEach(([key, plugin]) => {
+          if (plugin.loadSettings && parsed[key]) {
+            plugin.loadSettings(parsed[key]);
           }
         });
       }
@@ -450,14 +479,14 @@ const slackPluginsAPI = {
   saveSettings() {
     const workspaceName = this.getWorkspaceName();
 
-    const settings = {};
+    const settings: Record<string, Settings> = {};
     settings.main = {
       pluginsEnabled: this.pluginsEnabled,
     };
 
-    Object.keys(this.plugins).forEach((key) => {
-      if (this.plugins[key] && this.plugins[key].saveSettings) {
-        settings[key] = this.plugins[key].saveSettings();
+    Object.entries(this.plugins).forEach(([key, plugin]) => {
+      if (plugin.saveSettings) {
+        settings[key] = plugin.saveSettings();
       }
     });
 
@@ -500,7 +529,7 @@ const slackPluginsAPI = {
       this.clientLoaded = !!getWorkspace();
 
       if (this.clientLoaded) {
-        this.$workspace = getWorkspace();
+        this.$workspace = getWorkspace()!;
         this._insertPluginSection();
         this._insertTooltip();
         this.loadSettings();
@@ -514,17 +543,13 @@ const slackPluginsAPI = {
    * Init plugins
    */
   initPlugins() {
-    Object.entries(this.plugins).forEach(([pluginName, plugin]) => {
-      plugin.init && plugin.init();
-    });
+    Object.values(this.plugins).forEach((plugin) => plugin.init?.());
 
     // When a plugin triggers a change, rebuild tooltip
     document.addEventListener('pluginOnChange', (e) => {
-      const plugin = e.detail.plugin;
+      const { plugin } = (e as CustomEvent<{ plugin: PluginBase }>).detail;
       this._removePluginTooltip(plugin);
       this._showPluginTooltip(plugin);
     });
   },
 };
-
-window.slackPluginsAPI = slackPluginsAPI;

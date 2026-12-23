@@ -1,0 +1,83 @@
+/**
+ * Applies the stylesheet, themes and custom colors and fonts to the Slack document
+ */
+
+// Provided by the injector, in the scope surrounding the bundle
+declare const mtslackData: { css: string; themes: Record<string, string> };
+
+export const { themes } = mtslackData;
+
+declare global {
+  interface DocumentEventMap {
+    ThemeChanged: CustomEvent<{ name: string; css: string }>;
+    AccentChanged: CustomEvent<string>;
+    AccentReset: CustomEvent;
+    LinksChanged: CustomEvent<string>;
+    LinksReset: CustomEvent;
+    MainFontChanged: CustomEvent<string>;
+    MainFontReset: CustomEvent;
+    MonoFontChanged: CustomEvent<string>;
+    MonoFontReset: CustomEvent;
+  }
+}
+
+export function applyStylesheet() {
+  // A constructed stylesheet is not subject to Slack's Content Security Policy
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(mtslackData.css);
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+}
+
+export function markRoot() {
+  document.body.parentElement!.id = 'mtslack';
+
+  if (document.title === 'Server Error | Slack' || document.title === 'Slack System Status') {
+    document.body.style.backgroundColor = 'var(--bg)';
+  }
+}
+
+const removeStyle = (id: string) => document.getElementById(id)?.remove();
+
+function replaceStyle(id: string, css: string) {
+  removeStyle(id);
+  const style = document.createElement('style');
+  style.type = 'text/css';
+  style.id = id;
+  style.innerHTML = css;
+  document.head.appendChild(style);
+}
+
+export function listenForChanges() {
+  document.addEventListener('ThemeChanged', ({ detail: { css, name } }) => {
+    removeStyle('slackCustomStyle');
+    document.body.classList.remove('mtslack');
+    document.body.parentElement!.id = '';
+
+    if (!name || name === 'default') {
+      return;
+    }
+    replaceStyle('slackCustomStyle', css);
+    document.body.classList.add('mtslack', `mtslack--${name}`);
+    document.body.parentElement!.id = 'mtslack';
+  });
+
+  document.addEventListener('AccentChanged', ({ detail }) =>
+    replaceStyle('slackCustomAccent', `:root { --accent: ${detail}; --accentT: ${detail}; }`)
+  );
+  document.addEventListener('AccentReset', () => removeStyle('slackCustomAccent'));
+
+  document.addEventListener('LinksChanged', ({ detail }) =>
+    replaceStyle('slackCustomLinks', `:root { --accent2: ${detail}; --accent2T: ${detail}; }`)
+  );
+  document.addEventListener('LinksReset', () => removeStyle('slackCustomLinks'));
+
+  document.addEventListener('MainFontChanged', ({ detail }) =>
+    replaceStyle('slackCustomMainFont', `:root { --fontFamily: ${detail}; }`)
+  );
+  document.addEventListener('MainFontReset', () => removeStyle('slackCustomMainFont'));
+
+  document.addEventListener('MonoFontChanged', ({ detail }) =>
+    replaceStyle('slackCustomMonoFont', `:root { --monoFont: ${detail}; }`)
+  );
+  document.addEventListener('MonoFontReset', () => removeStyle('slackCustomMonoFont'));
+}
