@@ -1,0 +1,142 @@
+#mtslack {
+  .p-sonic_deluxe_toast {
+    background: var(--notif);
+    color: var(--fg);
+
+    .c-button--focus-visible:focus,
+    .c-link--focus-visible:focus,
+    .focus-ring {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-sonic_deluxe_toast__close {
+    background: var(--notif);
+    color: var(--fg);
+
+    &:active,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  button:focus > .p-sonic_deluxe_toast__close {
+    color: var(--primary);
+  }
+
+  a.p-sonic_deluxe_toast__link {
+    color: var(--fg);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-workflow_builder_deluxe_toast {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-workflow_builder_deluxe_toast__close {
+    background: var(--notif);
+    color: var(--fg);
+
+    &:active,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  button:focus > .p-workflow_builder_deluxe_toast__close {
+    color: var(--accent);
+  }
+
+  .c-button--focus-visible:focus .p-workflow_builder_deluxe_toast__close {
+    box-shadow: 0 0 0 1px var(--accent),
+    0 0 0 5px var(--accentT);
+  }
+
+  .p-workflow_builder_deluxe_toast__img {
+    background-color: var(--accent2);
+  }
+
+  a.p-workflow_builder_deluxe_toast__link {
+    color: var(--primary);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-workflowtoken__channel :global .c-link--button,
+  .p-workflowtoken__text :global .c-link--button,
+  .p-workflowtoken__user :global .c-link--button {
+    color: var(--primary);
+  }
+
+  .p-workflowtoken__user {
+    .c-link--button {
+      color: var(--primary);
+    }
+  }
+
+  .p-workflowtoken__missing {
+    color: var(--red);
+    background: var(--secondBg);
+  }
+
+  .p-workflow_details__subtitle {
+    color: var(--text);
+  }
+
+  .p-workflow_config__input_button {
+    border-bottom: 2px dashed var(--accent);
+  }
+
+  .p-workflow_config__input_button--warning {
+    border-bottom-color: var(--orange);
+  }
+
+  .p-workflow_config_modal__content_section {
+    background-color: var(--contrast);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-workflow_config_modal__trigger_preview_icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+
+    &:before {
+      background-color: var(--accent);
+    }
+  }
+
+  .p-workflow_config_modal__step_preview_icon {
+    background-color: var(--contrast);
+    color: var(--text);
+  }
+
+  .p-workflow_config_modal__trigger_button {
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+  }
+
+  .p-workflow_config_modal__trigger_button--selected {
+    background-color: var(--tree);
+    border-color: var(--accent);
+  }
+
+  .p-workflow_config_modal__trigger_icon {
+    color: var(--fg);
+  }
+
+  .p-workflow_config_modal__trigger_container {
+    background-color: var(--secondBg);
+  }
+}

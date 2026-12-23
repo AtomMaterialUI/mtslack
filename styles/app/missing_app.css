@@ -1,0 +1,18 @@
+#mtslack {
+  .c-missing_app--unknown {
+    background: var(--excluded);
+  }
+
+  .c-missing_app--non_existent {
+    border: 1px solid var(--excluded);
+  }
+
+  .c-missing_app--unknown_inverted {
+    background-color: var(--bg);
+    color: var(--primary);
+  }
+
+  .c-missing_app--non_existent_inverted {
+    border: 1px solid var(--bg);
+  }
+}

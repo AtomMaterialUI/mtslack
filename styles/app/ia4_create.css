@@ -1,0 +1,64 @@
+#mtslack {
+  .sk-client-theme--dark .p-ia4_create_menu__pro_badge.p-pro_badge--purple,
+  .p-ia4_create_menu__pro_badge.p-pro_badge--purple {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-ia4_create_menu {
+    background-color: var(--secondBg);
+
+    .c-menu_item__button--highlighted {
+      background-color: var(--tree);
+      position: relative;
+
+      &:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background-color: var(--accent);
+        border-radius: 6px;
+      }
+    }
+  }
+
+  .p-ia4_create_menu__header {
+    color: var(--fg);
+  }
+
+  .p-ia4_create_menu__item__icon {
+    background-color: var(--button);
+    color: var(--text);
+  }
+
+  .p-ia4_create_menu__item__icon--compose,
+  .p-ia4_create_menu__item__icon--canvas,
+  .p-ia4_create_menu__item__icon--huddle {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .p-ia4_create_menu__item__icon--invite {
+    background-color: initial;
+  }
+
+  .p-ia4_create_menu__item__label__title {
+    color: var(--fg);
+  }
+
+  .p-ia4_create_menu__item__label__title__badge {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .p-ia4_create_menu__item__label__subtitle {
+    color: var(--text);
+  }
+
+  .p-ia4_create_menu__item__shortcut {
+    color: var(--text);
+  }
+}

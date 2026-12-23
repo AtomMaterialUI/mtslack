@@ -1,0 +1,77 @@
+#mtslack {
+  .p-zoom__box {
+    background: var(--button);
+    border: 1px solid var(--active);
+  }
+
+  .p-zoom__control_group {
+    background: var(--button);
+    border: 1px solid var(--active);
+    color: var(--fg);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-zoom__slider {
+    &::-moz-range-thumb {
+      background: var(--accent);
+    }
+
+    &::-moz-range-thumb:hover {
+      transition: transform 0.4s ease;
+      transform: scale(1.5);
+    }
+
+    &::-moz-range-track {
+      background: var(--fg);
+    }
+
+    &::-moz-range-track:hover {
+      background: var(--primary);
+    }
+
+    &::-webkit-slider-thumb {
+      background: var(--accent);
+    }
+
+    &::-webkit-slider-thumb:hover {
+      transition: transform 0.4s ease;
+      transform: scale(1.5);
+    }
+
+    &::-webkit-slider-runnable-track {
+      background: var(--fg);
+    }
+
+    &::-webkit-slider-runnable-track:hover {
+      background: var(--primary);
+    }
+
+    &::-ms-thumb {
+      background: var(--accent);
+    }
+
+    &::-ms-thumb:hover {
+      transition: transform 0.4s ease;
+      transform: scale(1.5);
+    }
+
+    &::-ms-track {
+      background: var(--fg);
+    }
+
+    &::-ms-track:hover {
+      background: var(--primary);
+    }
+  }
+
+  .p-pdf_viewer {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-pdf_viewer__error {
+    background-color: var(--bg);
+  }
+}

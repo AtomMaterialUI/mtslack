@@ -1,0 +1,61 @@
+#mtslack {
+  .p-huddle_troubleshooting_panel__metric-line-status .p-huddle_troubleshooting_panel__metric-line-divider:after {
+    color: var(--border);
+  }
+
+  .p-huddle_troubleshooting_panel__metric-line-value {
+    color: var(--green);
+  }
+
+  .p-huddle_troubleshooting_panel__metric-line-value--poor {
+    color: var(--red);
+  }
+
+  .p-huddle_troubleshooting_panel__metric-line-content p {
+    color: var(--text);
+  }
+
+  .p-huddle_troubleshooting_panel__container {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 4px 12px 0 #0000001f;
+  }
+
+  .p-huddle_troubleshooting_panel__status-text {
+    color: var(--fg);
+  }
+
+  .p-huddle_troubleshooting_panel__status-text-tips-intro {
+    color: var(--text);
+  }
+
+  .p-huddle_troubleshooting_panel__status-text-tips-line {
+    color: var(--text);
+
+    &:before {
+      color: var(--text);
+    }
+  }
+
+  .p-huddle_troubleshooting_panel__status-text-summary {
+    color: var(--fg);
+  }
+
+  .p-huddle_troubleshooting_panel__status-audio-only-mode {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    color: var(--fg);
+
+    .p-huddle_troubleshooting_panel__status-text {
+      color: var(--text);
+    }
+  }
+
+  .p-huddle_troubleshooting_panel__warning-icon {
+    color: var(--orange);
+  }
+
+  .p-huddle_troubleshooting_panel__support-link-container {
+    color: var(--text);
+  }
+}

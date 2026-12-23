@@ -1,0 +1,89 @@
+@keyframes messagePaneDragOverlayOverlayTransition {
+  0% {
+    background: hsla(0, 0%, 100%, 0);
+    opacity: 0;
+  }
+
+  to {
+    background: var(--bg);
+    opacity: 1;
+  }
+}
+
+#mtslack {
+  .p-message_pane_drag_overlay {
+    background: var(--bg);
+    animation: messagePaneDragOverlayOverlayTransition 0.12s;
+  }
+
+  .p-message_pane_drag_overlay__subtitle {
+    color: var(--text);
+  }
+
+  .p-message_pane_drag_overlay__anim_readonly {
+    &:before {
+      color: var(--disabled);
+    }
+  }
+
+  .p-thread_drag_overlay {
+    background: var(--bg);
+  }
+
+  .p-thread_drag_overlay__anim_locked,
+  .p-thread_drag_overlay__anim_readonly {
+    &:before {
+      color: var(--disabled);
+    }
+  }
+
+  .p-thread_drag_overlay__subtitle {
+    color: var(--text);
+  }
+
+  .p-drag_layer__board_item {
+    color: var(--fg);
+    background-color: var(--bg);
+    border: 1px solid var(--accentT);
+  }
+
+  .p-drag_layer__board_item__overflow_footer {
+    background: linear-gradient(0deg, var(--bg) 10%, transparent);
+  }
+
+  .p-channel_sidebar--channel_dragging
+  .p-channel_sidebar__drop_target_indicator--channel_above.p-channel_sidebar__drop_target_indicator--channel_sides {
+    box-shadow: inset -4px 0 0 0 var(--primary),
+    inset 4px 0 0 0 var(--primary),
+    inset 0 4px 0 0 var(--primary),
+    inset -5px 0 0 0 var(--primaryT),
+    inset 5px 0 0 0 var(--primaryT),
+    inset 0 5px 0 0 var(--primaryT);
+  }
+
+  .p-channel_sidebar--channel_dragging .p-channel_sidebar__drop_target_indicator--channel_sides {
+    box-shadow: inset -4px 0 0 0 var(--primary),
+    inset 4px 0 0 0 var(--primary),
+    inset -5px 0 0 0 var(--primaryT),
+    inset 5px 0 0 0 var(--primaryT);
+  }
+
+  .p-drag_layer__sidebar_channels,
+  .p-drag_layer__sidebar_section_heading {
+    color: var(--fg);
+    background: var(--active) !important;
+  }
+
+  .p-ia4_client--theming .p-drag_layer__sidebar_channels,
+  .p-drag_layer__sidebar_channels {
+    box-shadow: 0 0 0 1px var(--bg);
+    color: var(--text);
+    background: var(--contrast);
+  }
+
+  .p-ia4_client--theming .p-drag_layer__sidebar_section_heading,
+  .p-drag_layer__sidebar_section_heading {
+    color: var(--text);
+    background: var(--contrast);
+  }
+}

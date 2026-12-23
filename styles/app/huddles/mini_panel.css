@@ -1,0 +1,144 @@
+#mtslack {
+  .p-huddle_mini_panel {
+    background: var(--bg);
+    color: var(--fg);
+
+    &.p-huddle_mini_panel--always-on-exp {
+      color: var(--fg);
+      background: var(--secondBg);
+    }
+
+    .p-huddle_activity__headset_container {
+      border: 2px solid var(--accentT);
+    }
+  }
+
+  .p-huddle_mini_panel__border {
+    box-shadow: 0 0 0 2px var(--selectFg2);
+  }
+
+  .p-huddle_mini_panel__headset_container {
+    border: 1px solid var(--active);
+  }
+
+  .p-huddle_mini_panel__headset {
+    fill: var(--fg);
+  }
+
+  .p-huddle_mini_panel__button {
+    background-color: var(--button);
+    color: var(--fg);
+
+    &:hover {
+      background-color: var(--hl);
+    }
+  }
+
+  .p-huddle_mini_panel__button--mute .p-huddle_mic_icon__microphone--input_level {
+    background-color: var(--button);
+  }
+
+  .p-huddle_mini_panel__button--stop-screen-share,
+  .p-huddle_mini_panel__button--leave {
+    background-color: var(--accent);
+    color: var(--fg);
+
+    .p-huddle_sidebar_footer_buttons__label,
+    .p-huddle_sidebar_footer_buttons__label_icon {
+      color: var(--selectFg2);
+    }
+
+    &:hover {
+      background-color: var(--excluded);
+    }
+  }
+
+  .p-huddle_mini_panel__button--stop-screen-share,
+  .p-huddle_mini_panel__button--leave {
+    .p-huddle_sidebar_footer_buttons__label,
+    .p-huddle_sidebar_footer_buttons__label_icon {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-huddle_mini_panel--always-on-exp .p-huddle_mini_panel__button {
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: var(--fg);
+
+    &:hover {
+      background-color: var(--hl);
+      border: 1px solid var(--hl);
+    }
+  }
+
+  .p-huddle_mini_panel__button {
+    &:focus-visible {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-huddle_mini_panel__button--active {
+    background-color: var(--active);
+    color: var(--selectFg2);
+    border: 1px solid var(--primaryT);
+
+    &:hover {
+      background-color: var(--hl);
+      border: 1px solid var(--primary);
+    }
+  }
+
+  .p-huddle_mini_panel--always-on-exp .p-huddle_mini_panel__button--active {
+    background-color: var(--active);
+    color: var(--selectFg2);
+    border: 1px solid var(--primaryT);
+
+    &:hover {
+      background-color: var(--hl);
+      border: 1px solid var(--primary);
+    }
+  }
+
+  .p-huddle_mini_panel--always-on-exp .p-huddle_mini_panel__button--mute .p-huddle_mic_icon__microphone--input_level {
+    background-color: var(--fg);
+  }
+
+  .p-huddle_mini_panel--always-on-exp {
+    .p-huddle_mini_panel__button--leave,
+    .p-huddle_mini_panel__button--stop-screen-share {
+      background-color: var(--accentT);
+      border: 1px solid var(--accentT);
+      color: var(--selectFg2);
+    }
+
+    .p-huddle_mini_panel__button--leave:hover,
+    .p-huddle_mini_panel__button--stop-screen-share:hover {
+      background-color: var(--accent);
+      border: 1px solid var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-huddle_mini_panel--always-on-exp {
+    .p-huddle_mini_panel__button--stop-screen-share,
+    .p-huddle_mini_panel__button--leave {
+      .p-huddle_sidebar_footer_buttons__label,
+      .p-huddle_sidebar_footer_buttons__label_icon {
+        color: var(--fg);
+      }
+    }
+
+    .p-huddle_mini_panel__button--stop-screen-share {
+      .p-huddle_sidebar_footer_buttons__label,
+      .p-huddle_sidebar_footer_buttons__label_icon {
+        color: var(--fg);
+      }
+    }
+  }
+
+  .p-huddle_mini_panel__icon--slash {
+    color: var(--red);
+  }
+}

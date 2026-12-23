@@ -1,0 +1,35 @@
+#mtslack {
+  .c-timestamp {
+    color: var(--text);
+
+    &:hover,
+    &:link {
+      color: var(--fg);
+    }
+  }
+
+  .c-timestamp__label {
+    color: var(--text);
+  }
+
+  .c-time_picker__selected-option-wrapper {
+    .c-time_picker__option-icon {
+      color: var(--primary);
+    }
+  }
+
+  .c-time_picker__timezone-caption {
+    color: var(--primary);
+  }
+
+  .p-file_link_button--link {
+    color: var(--fg);
+
+    &.c-link--button,
+    &.c-link--focus-visible:focus,
+    &:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}

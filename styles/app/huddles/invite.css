@@ -1,0 +1,72 @@
+#mtslack {
+  .p-huddle_invite {
+    background: var(--bg);
+  }
+
+  .p-huddle_invite__content {
+    background: var(--notif);
+    color: var(--selectFg2);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-huddle_invite__button {
+    background: var(--button);
+    color: var(--selectFg2);
+    border: var(--border);
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-huddle_invite__button--accept {
+    background: var(--accentT);
+    color: var(--fg);
+
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+
+      > * {
+        color: var(--selectFg2);
+      }
+
+      .p-huddle_invite__icon--join {
+        fill: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-huddle_invite__icon--join {
+    fill: var(--fg);
+  }
+
+  .p-huddle_invite__button--accept:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-huddle_invite_modal_footer_banner {
+    background-color: var(--secondBg);
+  }
+
+  .sk-client-theme--dark .p-huddle_invite_modal_footer_banner {
+    background-color: var(--secondBg);
+  }
+
+  .p-huddle_invite_suggestion_tabs__menu_item_button__list_entity:hover {
+    background: var(--hl);
+  }
+
+  .p-huddle_invite_suggestion_tabs__menu_item__pending_status_container {
+    color: var(--text);
+  }
+
+  .p-huddle_start_suggestion_tabs__menu_item_button__list_entity:hover {
+    background: var(--hl);
+  }
+}

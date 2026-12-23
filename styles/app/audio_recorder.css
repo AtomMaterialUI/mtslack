@@ -1,0 +1,99 @@
+#mtslack {
+  .p-audio_only_animation {
+    background: var(--bg);
+
+    &:before {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-media_viewer_modal .p-audio_only_animation {
+    background: var(--contrast);
+  }
+
+  .c-audio_player_play_button--disabled {
+    background: var(--button);
+    color: var(--disabled);
+    opacity: 0.3;
+  }
+
+  .p-audio_waveform__dot {
+    background: var(--bg);
+  }
+
+  .p-audio_waveform__dot--blue,
+  .p-audio_waveform__dot--highlight {
+    background: var(--accent);
+  }
+
+  .p-audio_waveform__dot--red {
+    background: var(--red);
+  }
+
+  .c-audio_player_scrubber--with-waveform-focus {
+    box-shadow: 0 0 0 1px var(--accent),
+    0 0 0 5px var(--accentT);
+  }
+
+  .c-audio_player_scrubber__waveform_elapsed_wrapper {
+    .p-audio_waveform__dot {
+      background: var(--accent);
+    }
+  }
+
+  .c-audio_player--audio_message {
+    .c-audio_player_play_button {
+      background: var(--accentT);
+      color: var(--selectFg2);
+
+      &:active,
+      &:hover {
+        background: var(--accent);
+      }
+    }
+
+    .c-audio_player_play_button--disabled {
+      background: var(--button);
+      color: var(--disabled);
+
+      &:hover {
+        background: var(--button);
+        color: var(--fg);
+      }
+    }
+  }
+
+  .c-audio_player--audio_message .c-audio_player__time {
+    color: var(--fg);
+  }
+
+  .c-audio_player .p-media_controls__control--playback-speed {
+    color: var(--text);
+  }
+
+  .c-audio_player--flat .c-audio_player_play_button--disabled {
+    background: var(--disabled);
+
+    &:hover {
+      background: var(--fg);
+    }
+  }
+
+  .c-audio_player--flat .c-audio_player_play_button {
+    background: var(--accentT);
+    color: var(--selectFg2);
+
+    &:active,
+    &:hover {
+      background: var(--accent);
+    }
+  }
+
+  .p-audio_recorder_modal__cancel {
+    color: var(--text);
+  }
+
+  .p-media_viewer_controls--dark {
+    color: var(--selectFg2);
+  }
+}

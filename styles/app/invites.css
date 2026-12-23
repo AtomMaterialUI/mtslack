@@ -1,0 +1,129 @@
+#mtslack {
+  .invites-carousel__card_name_tooltip {
+    border: 1px solid var(--border);
+    background-color: var(--notif);
+  }
+
+  .invites-carousel__card_subtext {
+    color: var(--text);
+  }
+
+  .invites-carousel__arrow_button {
+    background-color: var(--button);
+  }
+
+  .invites-carousel__placeholders_container__overlay {
+    box-shadow: inset -48px 0 19px -28px var(--active);
+  }
+
+  .invites-carousel__card {
+    background-color: var(--notif);
+    border: 1px solid var(--active);
+  }
+
+  .invites-carousel__card--placeholder {
+    background-color: var(--active);
+  }
+
+  .sk-client-theme--dark .invites-carousel__card--placeholder {
+    background-color: var(--active);
+  }
+
+  .p-invite_type_select__two_extra_options__option:nth-last-child(2),
+  .p-invite_type_select__option:last-child {
+    border-top: solid 1px var(--active);
+  }
+
+  .c-select_options_list__option--active .p-invite_type_select_option_link {
+    color: var(--selectFg2);
+  }
+
+  .p-invite_type_select_option_icon {
+    color: var(--fg);
+  }
+
+  .c-select_options_list__option--active .p-invite_type_select_option_icon {
+    color: var(--selectFg2);
+  }
+
+  .p-comprehensible_invites_mixed_interim_small_text {
+    color: var(--text);
+  }
+
+  .p-comprehensible_invites_mixed_interim_email_icon {
+    background-color: var(--button);
+  }
+
+  .p-comprehensible_invites_invite_type_modal_body {
+    background-color: var(--bg);
+    border-top: 1px solid var(--active);
+  }
+
+  .p-comprehensible_invites__type__label .p-invite_type_radio_label__image_wrapper,
+  .sk-client-theme--dark .p-comprehensible_invites__type__label .p-invite_type_radio_label__image_wrapper,
+  .p-comprehensible_invites__type_external__label .p-invite_type_radio_label__image_wrapper,
+  .sk-client-theme--dark .p-comprehensible_invites__type_external__label .p-invite_type_radio_label__image_wrapper,
+  .p-comprehensible_invites__type_internal__label .p-invite_type_radio_label__image_wrapper,
+  .sk-client-theme--dark .p-comprehensible_invites__type_internal__label .p-invite_type_radio_label__image_wrapper {
+    background-color: var(--active);
+  }
+
+  .p-comprehensible_invites_invite_note_email_label {
+    color: var(--text);
+  }
+
+  .p-comprehensible_invites__trial_speedbump {
+    background-color: var(--bg);
+
+    .p-trials_gold_color {
+      color: var(--primary);
+    }
+  }
+
+  .sk-client-theme--dark .p-comprehensible_invites__trial_speedbump {
+    background-color: var(--bg);
+
+    .p-trials_gold_color {
+      color: var(--primary);
+    }
+  }
+
+  .p-comprehensible_invites_invite_type_modal_footer {
+    background-color: var(--bg);
+  }
+
+  .p-invite_type_radio_label__radio {
+    background-color: var(--bg);
+    border: 1px solid var(--accentT);
+  }
+
+  .p-invite_type_radio_label--focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primaryT);
+  }
+
+  .p-invite_type_radio_label__disabled_text {
+    background-color: var(--bg);
+    color: var(--disabled);
+  }
+
+  .p-invite_type_radio_label__icon--disabled {
+    color: var(--text);
+  }
+
+  .p-invite_type_radio_label__icon {
+    color: var(--text);
+  }
+
+  .p-discount_seats_promo_header {
+    background-color: var(--contrast);
+  }
+
+  .p-discount_seats_promo_people_banner {
+    background-color: var(--notif);
+  }
+
+  .p-discount_seats_promo_people_banner__secondary_text {
+    color: var(--text);
+  }
+}

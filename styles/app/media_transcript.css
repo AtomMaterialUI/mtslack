@@ -1,0 +1,38 @@
+#mtslack {
+  .p-media_transcript {
+    background: var(--bg);
+    color: var(--fg);
+
+    .c-timestamp__label {
+      color: var(--fg);
+    }
+  }
+
+  .p-workspace_row_item__icon--inactive .p-workspace_row_item__text,
+  .p-custom_approval_settings__caption {
+    color: var(--text);
+  }
+
+  .p-media_transcript__timestamp {
+    color: var(--text);
+  }
+
+  .p-media_transcript__text {
+    color: var(--fg);
+  }
+
+  .p-media_transcript--popover {
+    box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 var(--primaryT);
+  }
+
+  .p-media_transcript__line--current {
+    .p-media_transcript__text,
+    .p-media_transcript__timestamp {
+      color: var(--primary);
+    }
+  }
+
+  .p-media_transcript__preview {
+    color: var(--text);
+  }
+}

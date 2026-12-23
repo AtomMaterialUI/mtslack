@@ -1,0 +1,62 @@
+#mtslack {
+  .p-channel_awareness_suggest_message_container {
+    background: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-channel_awareness_suggest_message_container {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-channel_awareness_suggest_message_container .p-channel_awareness_suggest_message {
+    .p-setup_suggest_message__btn {
+      background-color: var(--button);
+      color: var(--fg);
+    }
+  }
+
+  .sk-client-theme--dark
+  .p-channel_awareness_suggest_message_container
+  .p-channel_awareness_suggest_message
+  .p-setup_suggest_message__btn {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .p-channel_awareness_suggest_message_container
+  .p-channel_awareness_suggest_message
+  .p-channel_awareness_suggest_message_dismissal
+  .p-channel_awareness_suggest_message_dismissal_icon {
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark
+  .p-channel_awareness_suggest_message_container
+  .p-channel_awareness_suggest_message
+  .p-channel_awareness_suggest_message_dismissal
+  .p-channel_awareness_suggest_message_dismissal_icon {
+    color: var(--selectFg2);
+  }
+
+  .p-channel_awareness_banner {
+    background-color: var(--notif);
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-channel_awareness_banner {
+    background-color: var(--notif);
+
+    .p-channel_awareness_banner__btn {
+      background-color: var(--fg);
+      color: var(--button);
+    }
+  }
+
+  .p-channel_awareness_banner .c-banner__close {
+    color: var(--fg);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+}

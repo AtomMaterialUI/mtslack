@@ -1,0 +1,22 @@
+#mtslack {
+  .sk-client-theme--dark .c-joiner_launchpad__header-highlight,
+  .c-joiner_launchpad__header-highlight {
+    color: var(--accent);
+  }
+
+  .c-joiner_launchpad__section-subtitle {
+    color: var(--text);
+  }
+
+  .c-joiner_launchpad__people-carousel-card {
+    &:active,
+    &:focus,
+    &:hover {
+      background-color: var(--active);
+    }
+  }
+
+  .c-joiner_launchpad__people-carousel-view-everyone-card-content {
+    color: var(--accent);
+  }
+}

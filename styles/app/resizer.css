@@ -1,0 +1,38 @@
+#mtslack {
+  .p-resizer {
+    &.p-resizer--dragging:after,
+    &.p-resizer--focused:after,
+    &:hover:after {
+      background-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    &.p-resizer--default.p-resizer--dragging:after {
+      background-color: var(--primary);
+      animation: p-resizer-pulse 0.5s;
+    }
+  }
+
+  .p-ia4_client__resizer {
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+  }
+
+  .p-resizer--inset.p-resizer--inspector {
+    box-shadow: 0 1px var(--button),
+    0 -1px var(--button);
+  }
+}
+
+@keyframes p-resizer-pulse {
+  0% {
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+
+  50% {
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+
+  to {
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+}

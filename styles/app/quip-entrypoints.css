@@ -1,0 +1,18 @@
+#mtslack {
+  .p-quip_entrypoints__button {
+    color: var(--accent);
+    border-color: var(--border);
+    box-shadow: 0 0 0 1px var(--border);
+
+    &:active,
+    &:hover {
+      border-color: var(--accentT);
+      box-shadow: 0 0 0 1px var(--accentT);
+    }
+  }
+
+  .p-quip_entrypoints__button__icon {
+    background: var(--button);
+    color: var(--accent);
+  }
+}

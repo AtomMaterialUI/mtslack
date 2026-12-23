@@ -1,0 +1,50 @@
+#mtslack {
+  .p-team_row--actionable {
+    &.p-team_row--active,
+    &:active,
+    &:focus,
+    &:hover {
+      background-color: var(--active);
+    }
+  }
+
+  .p-team_row__additional_info {
+    color: var(--text);
+  }
+
+  .p-team_row__disconnect_button {
+    background-color: var(--button);
+  }
+
+  .p-team_row--muted {
+    color: var(--text);
+  }
+
+  .p-team_row__team_info_separator {
+    color: var(--active);
+  }
+
+  .p-team_row__team_verified_icon {
+    color: var(--green);
+  }
+
+  .sk-client-theme--dark .p-team_row__team_verified_icon {
+    color: var(--green);
+  }
+
+  .p-team_row__remove_menu_item:not(.c-menu_item__button--highlighted) {
+    color: var(--red);
+  }
+
+  .p-team_row__manage_item:not(.c-menu_item__button--highlighted) {
+    color: var(--red);
+  }
+
+  .p-rename_team_modal_icon {
+    color: var(--text);
+  }
+
+  .c-menu_item__li--highlighted .p-classic_nav__team_menu__blurb__sub {
+    color: var(--primary);
+  }
+}

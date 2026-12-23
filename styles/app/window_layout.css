@@ -1,0 +1,17 @@
+#mtslack {
+  .p-window_layout_wrapper {
+    background: var(--bg);
+
+    .p-view_contents {
+      background-color: var(--bg);
+    }
+  }
+
+  .p-window_layout_wrapper__secondary {
+    border-left: 1px solid var(--border);
+  }
+
+  .p-window_layout_wrapper--multi-view {
+    box-shadow: 0 0 0 1px var(--border);
+  }
+}

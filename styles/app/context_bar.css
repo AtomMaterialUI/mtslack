@@ -1,0 +1,47 @@
+#mtslack {
+  .p-context_bar {
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  .p-context_bar__icon_container {
+    .p-context_bar__icon + .p-context_bar__icon {
+      box-shadow: -2px 0 0 var(--bg),
+      -2px 1px 0 var(--bg),
+      -2px -1px 0 var(--bg);
+    }
+  }
+
+  .p-context_bar__link.c-link--button {
+    color: var(--primary);
+  }
+
+  .p-context_bar__prog_disc_tip .p-context_bar__prog_disc_tip_flag {
+    background: var(--primary);
+    color: var(--selectFg2);
+  }
+
+  .p-context_bar__govslack__icon {
+    color: var(--accent);
+  }
+
+  .p-context_bar__prog_disc_tip .p-context_bar__prog_disc_tip_flag {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-context_bar__composer-nux {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-context_bar__divider {
+    color: var(--border);
+  }
+
+  .sk-client-theme--dark .p-context_bar__prog_disc_tip .p-context_bar__prog_disc_tip_flag,
+  .p-context_bar__prog_disc_tip .p-context_bar__prog_disc_tip_flag {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+}

@@ -1,0 +1,188 @@
+#mtslack {
+  .c-team_entity__verified_icon {
+    color: var(--green);
+  }
+
+  .sk-client-theme--dark .c-team_entity__verified_icon,
+  .c-team_entity__verified_link {
+    color: var(--green);
+  }
+
+  .sk-client-theme--dark .c-team_entity__verified_icon {
+    &:hover {
+      color: var(--green);
+    }
+  }
+
+  .c-team_entity__verified_link {
+    &:hover {
+      color: var(--green);
+    }
+  }
+
+  .sk-client-theme--dark .c-team_entity__verified_icon {
+    color: var(--green);
+  }
+
+  .p-org_card_container {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+    background-color: var(--contrast);
+    box-shadow: 0 0 0 1px var(--contrast),
+    0 4px 12px 0 rgba(0, 0, 0, 0.08);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-org_card_header__verified_icon {
+    color: var(--green);
+  }
+
+  .sk-client-theme--dark .p-org_card_header__verified_icon {
+    color: var(--green);
+  }
+
+  .p-org_card_footer_expanded {
+    background-color: var(--secondBg);
+  }
+
+  .p-org_card_footer_icon {
+    color: var(--green);
+  }
+
+  .sk-client-theme--dark .p-org_card_footer_icon {
+    color: var(--green);
+  }
+
+  .p-org_card_footer_text {
+    color: var(--text);
+  }
+
+  .p-add_approved_org_modal__learn_more {
+    color: var(--text);
+
+    .p-add_approved_org_modal__learn_more_link {
+      color: var(--accent2);
+    }
+  }
+
+  .p-org_card {
+    background-color: var(--secondBg);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    &:not(.p-org_card--loading) {
+      &:active,
+      &:hover {
+        box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+        &:hover {
+          box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+        }
+      }
+    }
+  }
+
+  .p-show_all_contacts__copy {
+    color: var(--text);
+  }
+
+  .p-load_more_button {
+    background-color: var(--button);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    &:active,
+    &:hover {
+      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+
+  .p-organization__page_header {
+    background-color: var(--bg);
+  }
+
+  .p-organization__banner {
+    background-color: var(--secondBg);
+  }
+
+  .p-organization__banner_image {
+    background-color: var(--secondBg);
+  }
+
+  .p-organization__team_icon {
+    border: 4px solid var(--button);
+    background-color: var(--button);
+  }
+
+  .p-organization__header {
+    color: var(--text);
+  }
+
+  .p-organizations__conversations {
+    background-color: var(--bg);
+  }
+
+  .p-organization__verified_icon {
+    color: var(--accent);
+  }
+
+  .p-org_card_cta,
+  .p-org_card_cta:active,
+  .p-org_card_cta:hover {
+    background-color: var(--secondBg);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .p-org_card_cta {
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-org_card_cta:active,
+  .p-org_card_cta:hover {
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-conversation_row {
+    border-bottom: 1px solid var(--active);
+
+    &:active,
+    &:hover {
+      color: var(--primary);
+      background-color: var(--active);
+    }
+
+    &:focus {
+      border-bottom: 1px solid var(--bg);
+    }
+
+    &:last-of-type {
+      border-bottom: 0;
+    }
+  }
+
+  .p-org_card_cta--disabled {
+    background: var(--secondBg);
+    border-color: var(--secondBg);
+    color: var(--disabled);
+
+    &:hover {
+      background: var(--tree);
+    }
+  }
+}

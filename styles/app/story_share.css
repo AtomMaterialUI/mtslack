@@ -1,0 +1,29 @@
+#mtslack {
+  .p-story_share__thumb {
+    background-color: #000;
+  }
+
+  .p-story_share__icon {
+    background: #fff;
+  }
+
+  .p-small_story_reply {
+    box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--secondBg);
+
+    &:hover {
+      box-shadow: 0 0 0 6px var(--primary), 0 0 0 7px var(--primaryT);
+    }
+  }
+
+  .p-small_story_reply--active {
+    box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--active);
+
+    &:hover {
+      box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--active);
+    }
+  }
+
+  .p-small_story_reply__icon {
+    color: var(--selectFg2);
+  }
+}

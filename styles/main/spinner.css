@@ -1,0 +1,28 @@
+#mtslack {
+  .c-infinite_spinner__bg {
+    stroke: var(--primary);
+  }
+
+  .c-infinite_spinner--button-white {
+    .c-infinite_spinner__bg,
+    .c-infinite_spinner__path {
+      stroke: var(--bg);
+    }
+  }
+
+  .c-infinite_spinner--white .c-infinite_spinner__path {
+    stroke: var(--bg);
+  }
+
+  .c-infinite_spinner--blue .c-infinite_spinner__path {
+    stroke: var(--accent);
+  }
+
+  .c-message_list__spinner {
+    color: var(--hl);
+  }
+
+  .c-infinite_spinner--floating {
+    background: var(--primary);
+  }
+}

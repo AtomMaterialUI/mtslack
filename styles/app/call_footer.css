@@ -1,0 +1,27 @@
+#mtslack {
+  .p-call_footer_blurb__alert {
+    .p-call_footer_blurb__link {
+      color: var(--accent2);
+    }
+  }
+
+  .p-call_footer_blurb__caret {
+    fill: var(--accent);
+  }
+
+  .p-call_subtype {
+    border: 1px solid var(--active);
+    background-color: var(--secondBg);
+  }
+
+  .p-call_subtype__icon {
+    color: var(--selectFg2);
+    background-color: var(--accent);
+  }
+
+  .p-call_subtype__body,
+  .p-call_subtype__footer {
+    border-top: 1px solid var(--active);
+    background-color: var(--secondBg);
+  }
+}

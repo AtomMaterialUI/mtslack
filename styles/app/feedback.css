@@ -1,0 +1,27 @@
+#mtslack {
+  .p-feedback_drag_overlay__anim_readonly,
+  .p-feedback_drag_overlay__anim_locked {
+    &:before {
+      color: var(--text);
+    }
+  }
+
+  .p-feedback_drag_overlay__subtitle {
+    color: var(--text);
+  }
+
+  .p-feedback_summary_buttons {
+    .p-feedback_summary_buttons__label {
+      color: var(--text);
+    }
+
+    .p-feedback_summary_buttons__button {
+      border: 1px solid var(--active);
+      color: var(--fg);
+
+      &.p-feedback_summary_buttons__button--selected {
+        background-color: var(--active);
+      }
+    }
+  }
+}

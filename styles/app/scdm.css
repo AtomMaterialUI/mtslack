@@ -1,0 +1,56 @@
+#mtslack {
+  .p-scdm_education_launcher {
+    background-color: var(--button);
+    color: var(--accent2);
+  }
+
+  .p-scdm_education_launcher:hover {
+    background-color: var(--hl);
+    color: var(--selectFg2);
+  }
+
+  .p-scdm_education_launcher__icon_close i {
+    color: var(--accent2);
+  }
+
+  .sk-client-theme--dark .p-scdm_education_launcher {
+    background-color: var(--button);
+    color: var(--accent2);
+  }
+
+  .sk-client-theme--dark .p-scdm_education_launcher:hover {
+    background-color: var(--hl);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-scdm_education_launcher__icon_close i {
+    color: var(--accent2);
+  }
+
+  .p-escape_hatch__group_label {
+    color: var(--text);
+  }
+
+  .p-escape_hatch__icon {
+    color: var(--accent);
+  }
+
+  .p-escape_hatch__subheading {
+    color: var(--text);
+  }
+
+  .c-select_options_list__option--active {
+    .p-escape_hatch__icon,
+    .p-escape_hatch__subheading {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-send_admin_message_dialog__icon_container {
+    background-color: var(--secondBg);
+
+    .c-icon {
+      color: var(--primary);
+    }
+  }
+}

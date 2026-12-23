@@ -1,0 +1,34 @@
+#mtslack {
+  .sk-client-theme--dark .p-start_trial_modal_speedbump__container,
+  .p-start_trial_modal_speedbump__container {
+    background-color: var(--secondBg);
+    border-top: 1px solid var(--secondBg);
+  }
+
+  .p-slack_connect_dm_trial_base_banner {
+    background: var(--bg);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+
+    .p-slack_connect_dm_trial_base_banner__link {
+      color: var(--accent2);
+
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_trial_base_banner__alert {
+    background-color: var(--secondBg);
+    border-color: var(--secondBg);
+  }
+
+  .p-slack_connect_dm_invite_success_modal__icon {
+    background-color: var(--notif);
+    color: var(--green);
+  }
+}

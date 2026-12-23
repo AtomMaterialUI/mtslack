@@ -1,0 +1,287 @@
+#mtslack {
+  .c-coachmark {
+    background: var(--notif);
+    box-shadow: 2px 4px 6px black;
+  }
+
+  .c-coachmark--refurbish.c-coachmark--top-right {
+    &:after {
+      border-top-color: var(--notif);
+    }
+
+    &:before {
+      border-top-color: var(--active);
+    }
+  }
+
+  .c-coachmark--top-left,
+  .c-coachmark--top {
+    &:after {
+      border-top-color: var(--notif);
+    }
+
+    &:before {
+      border-top-color: var(--active);
+    }
+  }
+
+  .c-coachmark--refurbish.c-coachmark--bottom-left,
+  .c-coachmark--refurbish.c-coachmark--bottom-right {
+    &:after {
+      border-bottom-color: var(--notif);
+    }
+
+    &:before {
+      border-bottom-color: var(--active);
+    }
+  }
+
+  .c-coachmark--bottom {
+    &:after {
+      border-bottom-color: var(--notif);
+    }
+
+    &:before {
+      border-bottom-color: var(--active);
+    }
+  }
+
+  .c-coachmark--bottom-left {
+    &:after {
+      border-bottom-color: var(--notif);
+    }
+
+    &:before {
+      border-bottom-color: var(--active);
+    }
+  }
+
+  .c-coachmark--refurbish.c-coachmark--left-bottom {
+    &:after {
+      border-left-color: var(--notif);
+    }
+
+    &:before {
+      border-left-color: var(--active);
+    }
+  }
+
+  .c-coachmark--left-top,
+  .c-coachmark--left {
+    &:after {
+      border-left-color: var(--notif);
+    }
+
+    &:before {
+      border-left-color: var(--active);
+    }
+  }
+
+  .c-coachmark--refurbish.c-coachmark--right-bottom,
+  .c-coachmark--refurbish.c-coachmark--right-top {
+    &:after {
+      border-right-color: var(--notif);
+    }
+
+    &:before {
+      border-right-color: var(--active);
+    }
+  }
+
+  .c-coachmark--right {
+    &:after {
+      border-right-color: var(--notif);
+    }
+
+    &:before {
+      border-right-color: var(--active);
+    }
+  }
+
+  .c-coachmark__overlay {
+    background-color: transparent;
+  }
+
+  .p-shared_channels_coachmark_div {
+    background: var(--bg);
+
+    .coachmark_interior,
+    .p-coachmark__skip_button {
+      color: var(--fg);
+    }
+
+    .p-coachmark__continue_button {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .p-coachmark__callout {
+      background-color: var(--bg);
+    }
+  }
+
+  .p-shared_channels_coachmark_title {
+    color: var(--fg);
+  }
+
+  .p-shared_channels_coachmark_subtitle {
+    color: var(--fg);
+  }
+
+  .p-coachmark {
+    color: var(--selectFg2);
+    background-color: var(--accent);
+  }
+
+  .p-coachmark__callout {
+    background-color: var(--accent);
+  }
+
+  .p-coachmark__close_btn {
+    color: var(--selectFg2);
+  }
+
+  .p-coachmark__skip_link_button {
+    color: var(--fg);
+  }
+
+  .p-coachmark__skip_button {
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--active);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-coachmark__continue_button {
+    color: var(--accent);
+    background-color: var(--button);
+
+    &:hover {
+      color: var(--accent);
+      background-color: var(--button);
+      box-shadow: inset 0 0 0 1px var(--button);
+    }
+  }
+
+  .p-setup_create_channel_coachmark {
+    background: var(--notif);
+    box-shadow: 0 0 0 1px var(--contrast),
+    0 18px 48px 0 var(--contrast);
+
+    &.c-coachmark--right {
+      &:after,
+      &:before {
+        border-right-color: var(--notif);
+      }
+    }
+  }
+
+  .p-setup_create_channel_coachmark__header {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-setup_create_channel_coachmark__header_highlighted {
+    color: var(--accent);
+  }
+
+  .p-setup_create_channel_coachmark__body {
+    color: var(--text);
+  }
+
+  .p-setup_create_channel_coachmark__channels {
+    .p-setup_create_channel_coachmark__channel {
+      color: var(--fg);
+    }
+
+    .p-setup_create_channel_coachmark__channel_icon {
+      background: var(--button);
+
+      .c-icon {
+        color: var(--fg);
+      }
+    }
+
+    .p-setup_create_channel_coachmark__channel--active {
+      color: var(--selectFg2);
+
+      .p-setup_create_channel_coachmark__channel_icon {
+        background: var(--hl);
+      }
+
+      .c-icon {
+        color: var(--hl);
+      }
+    }
+  }
+
+  .p-setup_create_channel_coachmark__illustrations {
+    .msg-bubble {
+      color: var(--fg);
+      background: var(--excluded);
+    }
+  }
+
+  .p-setup_create_channel_coachmark__skip_link {
+    color: var(--accent2);
+
+    &:hover {
+      color: var(--accent2);
+      border-bottom: 1px solid var(--accent2);
+    }
+  }
+
+  .sk-client-theme--dark {
+    .p-setup_create_channel_coachmark {
+      background: var(--notif);
+
+      &.c-coachmark--right {
+        &:after,
+        &:before {
+          border-right-color: var(--notif);
+        }
+      }
+    }
+
+    .p-setup_create_channel_coachmark__channel--active {
+      color: var(--selectFg2);
+
+      .p-setup_create_channel_coachmark__channel_icon {
+        background: var(--hl);
+      }
+
+      .c-icon {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-directory_buttons_coachmark {
+    background-color: var(--secondBg);
+
+    &:after {
+      border-top: 12px solid var(--secondBg);
+    }
+  }
+
+  .p-introductions_education__coachmark_icon_container {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-introductions_education__coachmark_icon_container {
+    background-color: var(--notif);
+  }
+
+  .c-coachmarkv2 {
+    background: var(--notif);
+  }
+
+  .c-coachmarkv2__title {
+    color: var(--fg);
+  }
+
+  .c-coachmarkv2__body {
+    color: var(--text);
+  }
+}

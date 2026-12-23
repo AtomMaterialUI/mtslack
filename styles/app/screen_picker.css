@@ -1,0 +1,15 @@
+#mtslack {
+  .p-screen_picker__screen:hover {
+    background: var(--secondBg);
+  }
+
+  .p-video_recorder_screen_picker_tile:hover:not(.p-video_recorder_screen_picker_tile--selected) {
+    background-color: var(--tree);
+    border-color: var(--tree);
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-video_recorder_screen_picker_tile:hover:not(.p-video_recorder_screen_picker_tile--selected) {
+    color: var(--fg);
+  }
+}

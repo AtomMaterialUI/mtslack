@@ -1,0 +1,36 @@
+#mtslack {
+  [data-docs-editor='true'] {
+    .p-shortcuts_flexpane__shortcut {
+      border-color: var(--border);
+    }
+
+    .p-shortcuts_flexpane__shortcut_title {
+      color: var(--fg);
+    }
+
+    .p-shortcuts_flexpane__tip {
+      color: var(--text);
+    }
+
+    .p-shortcuts_flexpane__shortcut_heading {
+      border-color: var(--active);
+      color: var(--fg);
+    }
+
+    .p-shortcuts_flexpane__shortcut_sub_heading {
+      color: var(--text);
+    }
+
+    .p-shortcuts_flexpane {
+      border-left: 1px solid var(--border);
+    }
+
+    .p-shortcuts_flexpane__shortcut ul[data-checked='true'] > li:before {
+      color: var(--accent);
+    }
+  }
+
+  .p-keyboard_shortcuts_flexpane .p-shortcuts_flexpane__shortcut_sub_heading {
+    color: var(--text);
+  }
+}

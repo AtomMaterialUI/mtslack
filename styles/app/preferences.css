@@ -1,0 +1,258 @@
+#mtslack {
+  .p-prefs_modal__radiogroup {
+    label {
+      border: 1px solid var(--border);
+
+      &.p-prefs_modal__radiogroup--selected {
+        background: var(--selectBg);
+        border-color: var(--accent);
+      }
+    }
+
+    .p-prefs_modal__radio_decorator {
+      background: var(--bg);
+
+      &.p-prefs_modal__radio_decorator--light {
+        background-color: var(--bg);
+      }
+
+      &.p-prefs_modal__radio_decorator--dark {
+        background-color: var(--bg);
+      }
+    }
+
+    &:disabled .p-prefs_modal__radiogroup--selected {
+      background: var(--button);
+      border-color: var(--primaryT);
+    }
+  }
+
+  .p-prefs_modal__notification_example {
+    &.p-prefs_modal__notification_example--mac {
+      background: var(--notif);
+      color: var(--fg);
+
+      &.p-prefs_modal__notification_example--dark {
+        border: 1px solid var(--border);
+      }
+    }
+
+    &.p-prefs_modal__notification_example--linux {
+      background: var(--notif);
+      color: var(--fg);
+
+      &.p-prefs_modal__notification_example--dark {
+        border: 1px solid var(--border);
+      }
+    }
+
+    &.p-prefs_modal__notification_example--windows {
+      background: var(--notif);
+      color: var(--fg);
+
+      &.p-prefs_modal__notification_example--dark {
+        border: 1px solid var(--border);
+      }
+    }
+  }
+
+  .p-prefs_modal__channel_overrides_row {
+    background: var(--excluded);
+    border: 1px solid var(--active);
+
+    &:hover {
+      background: var(--tree);
+      border: 1px solid var(--active);
+      box-shadow: none;
+    }
+
+    &:hover + .p-prefs_modal__channel_overrides_row,
+    + .p-prefs_modal__channel_overrides_row {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-prefs_modal__channel_overrides_row--isDm {
+    &:hover {
+      border: 1px solid var(--active);
+
+      &.p-prefs_modal__channel_overrides_row--last {
+        border: 1px solid var(--active);
+      }
+
+      + .p-prefs_modal__channel_overrides_row {
+        border: 1px solid var(--active);
+      }
+    }
+  }
+
+  .p-prefs_modal__channel_overrides_row--last {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-prefs_modal__channel_overrides_row__name--muted,
+  .p-prefs_modal__channel_overrides_row__setting {
+    color: var(--text);
+  }
+
+  .p-prefs_modal__channel_overrides_row__setting {
+    color: var(--disabled);
+  }
+
+  .p-prefs_dialog {
+    .p-prefs_modal__channel_overrides_row {
+      background: var(--excluded);
+      border: 1px solid var(--active);
+
+      &:hover {
+        background: var(--tree);
+        border: 1px solid var(--active);
+        box-shadow: none;
+      }
+
+      &:hover + .p-prefs_modal__channel_overrides_row,
+      + .p-prefs_modal__channel_overrides_row {
+        border: 1px solid var(--active);
+      }
+    }
+
+    .p-prefs_modal__channel_overrides_row--isDm {
+      &:hover {
+        border: 1px solid var(--active);
+
+        &.p-prefs_modal__channel_overrides_row--last {
+          border: 1px solid var(--active);
+        }
+
+        + .p-prefs_modal__channel_overrides_row {
+          border: 1px solid var(--active);
+        }
+      }
+    }
+
+    .p-prefs_modal__channel_overrides_row--last {
+      border-bottom: 1px solid var(--active);
+    }
+
+    .p-prefs_modal__channel_overrides_row__name--muted {
+      color: var(--text);
+    }
+
+    .p-prefs_modal__channel_overrides_row__setting {
+      color: var(--disabled);
+    }
+
+    .p-prefs_modal__radiogroup--theme .p-prefs_modal__radio_decorator {
+      &.p-prefs_modal__radio_decorator--light {
+        background-color: var(--bg);
+      }
+
+      &.p-prefs_modal__radio_decorator--dark {
+        background-color: var(--bg);
+      }
+    }
+  }
+
+  .p-prefs_modal__message_example {
+    &.p-prefs_modal__message_example--light {
+      .c-message__sender,
+      .c-timestamp,
+      .p-prefs_modal__message_example__message_body,
+      .p-prefs_modal__message_example__message_content {
+        color: var(--text);
+      }
+    }
+
+    &.p-prefs_modal__message_example--dark {
+      .c-message__sender,
+      .c-timestamp,
+      .p-prefs_modal__message_example__message_body,
+      .p-prefs_modal__message_example__message_content {
+        color: var(--text);
+      }
+    }
+  }
+
+  .p-prefs_dialog {
+    .p-prefs_dialog__message_example_label,
+    .p-prefs_dialog__spellcheck_system_prefs_hint {
+      color: var(--text);
+    }
+
+    .p-prefs_dialog__spellcheck_system_prefs_hint {
+      color: var(--text);
+    }
+
+    .p-prefs_dialog__message_example_pillow--hovered-example {
+      background: var(--notif);
+    }
+  }
+
+  .p-prefs_dialog__page_options__label--home-dot .p-sidebar_prefs__label__icon:after {
+    background-color: var(--accent);
+  }
+
+  .p-prefs_dialog__content:after {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-prefs_dialog__section {
+    &:hover {
+      background: var(--bg);
+    }
+  }
+
+  .p-prefs_dialog__section:not(.is_active) .p-prefs_dialog__section__icon {
+    color: var(--primary);
+  }
+
+  .p-prefs_dialog__section__emoji {
+    border: 1px solid var(--border);
+  }
+
+  .p-prefs_dialog__section__description {
+    color: var(--text);
+  }
+
+  .p-prefs_dialog__layout {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-prefs_dialog__menu {
+    border-right: 1px solid var(--active);
+
+    .c-tabs__tab:not(.c-tabs__tab--active) .c-tabs__tab_icon--left {
+      color: var(--text);
+    }
+  }
+
+  .p-prefs_modal__radio {
+    box-shadow: 0 0 0 1px var(--hl), 0 1px 3px 0 var(--hl);
+    color: var(--fg);
+  }
+
+  .p-prefs_modal__radio--selected {
+    box-shadow: 0 1px 3px 0 var(--accent), 0 0 0 1px var(--accentT);
+    color: var(--primary);
+  }
+
+  .p-prefs_modal__radio__image {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-prefs_modal__radio--selected .p-prefs_modal__radio__image {
+    border-color: var(--accent);
+  }
+
+  .p-prefs_modal__radio--selected .p-prefs_modal__radio__content {
+    background: var(--active);
+  }
+
+  .p-prefs_modal--video_audio_camera_video {
+    background-color: var(--secondBg);
+  }
+
+  .p-block_kit_max_selected_items__info {
+    color: var(--fg);
+  }
+}

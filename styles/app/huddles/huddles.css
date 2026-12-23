@@ -1,0 +1,298 @@
+#mtslack {
+  .p-huddles_participants_facepile .c-avatar__additional_overlay {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-huddles_active_tile {
+    background-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+    color: var(--selectFg2);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+
+    &.p-huddles_active_tile--joined {
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+
+    &.p-huddles_active_tile--invited {
+      border: 2px solid var(--selectFg2);
+    }
+  }
+
+  .p-huddles_active_tile__header {
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+
+    .p-huddles_active_tile__facepile .c-avatar__additional_overlay {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-huddles_active_tile__button_container .p-huddles_active_tile__button {
+    background-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--border),
+    0 4px 12px 0 #00000014;
+
+    &:focus {
+      --saf-0: $accent;
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+  }
+
+  .p-huddles_active_tile--joined {
+    .p-huddles_active_tile__secondary .c-timestamp__label {
+      color: var(--fg);
+    }
+
+    .p-huddles_active_tile__button_container .p-huddles_active_tile__button {
+      background-color: var(--button);
+      color: var(--text);
+    }
+  }
+
+  .p-huddles_active_tile--invited .p-huddles_active_tile__button_container .p-huddles_active_tile__button {
+    background-color: var(--bg);
+    color: var(--accent);
+  }
+
+  .p-huddles_active_list_item {
+    background-color: var(--bg);
+    border-left: 1px solid var(--button);
+    border-right: 1px solid var(--button);
+    box-shadow: inset 0 -1px var(--button);
+
+    &.p-huddles_active_list_item__first_item {
+      box-shadow: inset 0 -1px var(--button),
+      inset 0 1px var(--button);
+    }
+  }
+
+  .p-huddles_active_list_item__icon_column .p-huddles_active_list_item__icon_background {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-huddles_active_section__emptystate {
+    background-color: var(--contrast);
+    color: var(--fg);
+  }
+
+  .p-ia4_client--theming .p-huddles_active_section__emptystate {
+    color: var(--contrast);
+  }
+
+  .p-huddles_active_section__emptystate
+  .p-huddles_active_section__emptystate__text
+  .p-huddles_active_section__emptystate__button {
+    color: var(--text);
+  }
+
+  .p-ia4_client--theming
+  .p-huddles_active_section__emptystate
+  .p-huddles_active_section__emptystate__text
+  .p-huddles_active_section__emptystate__button {
+    color: var(--text);
+  }
+
+  .p-huddles_scheduled_list_item {
+    background-color: var(--bg);
+    border-left: 1px solid var(--button);
+    border-right: 1px solid var(--button);
+    box-shadow: inset 0 -1px var(--button);
+
+    &.p-huddles_scheduled_list_item__first_item {
+      box-shadow: inset 0 -1px var(--button),
+      inset 0 1px var(--button);
+    }
+  }
+
+  .p-huddles_scheduled_list_item__icon_column .p-huddles_scheduled_list_item__icon_background {
+    background-color: var(--tree);
+  }
+
+  .p-huddles_scheduled_list_item__participants_column
+  .p-huddles_scheduled_list_item__facepile
+  .c-avatar:last-child
+  .c-avatar__additional_overlay {
+    color: var(--text);
+  }
+
+  .p-huddles_thread_open_button__badge_circle {
+    background: var(--accent);
+    border: 2px solid var(--accent);
+  }
+
+  .p-huddles_history_list_item {
+    background-color: var(--bg);
+    border-left: 1px solid var(--button);
+    border-right: 1px solid var(--button);
+    box-shadow: inset 0 -1px var(--button);
+
+    &.p-huddles_history_list_item__first_item {
+      box-shadow: inset 0 -1px var(--button),
+      inset 0 1px var(--button);
+    }
+  }
+
+  .p-huddles_history_list_item__icon_column .p-huddles_history_list_item__icon_background {
+    background-color: var(--tree);
+  }
+
+  .p-huddles_history_list_item__participants_column
+  .p-huddles_history_list_item__facepile
+  .c-avatar:last-child
+  .c-avatar__additional_overlay,
+  .p-huddles_history_list_item__notes_column button,
+  .p-huddles_history_list_item__thread_column button {
+    color: var(--text);
+  }
+
+  .p-huddles_history_list_item__notes_column button:hover,
+  .p-huddles_history_list_item__thread_column button:hover {
+    background-color: var(--hl);
+    color: var(--fg);
+  }
+
+  .p-huddles_history_section__loading {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 4px 12px 0 #00000014;
+  }
+
+  .p-huddles_page {
+    background-color: var(--secondBg);
+  }
+
+  .p-huddles_page__live_section {
+    color: var(--text);
+  }
+
+  .p-huddles_page__section_header {
+    color: var(--text);
+
+    .p-huddles_page__section_header__button {
+      color: var(--fg);
+    }
+
+    .p-huddles_page__section_header__divider {
+      background-color: var(--border);
+    }
+  }
+
+  .p-huddles_scheduled_section__loading {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 4px 12px 0 #00000014;
+  }
+
+  .p-huddles_alert_banner_base--default_background {
+    background-color: var(--notif);
+    color: var(--fg);
+
+    &.p-huddles_alert_banner_base__lounge_music--mini_player {
+      border: 1px solid var(--border);
+    }
+  }
+
+  .p-huddles_alert_banner_base__warning_banner .c-banner__close {
+    color: var(--selectFg2);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-huddles_alert_banner_base__icon_container .p-huddle_lounge_music_icon {
+    fill: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-huddles_alert_banner_base--lounge_music,
+  .p-ia4_client--theming .p-huddles_alert_banner_base--lounge_music,
+  .p-huddles_alert_banner_base--lounge_music {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-huddle_lounge_music_icon--lottie path {
+    fill: var(--fg);
+    stroke: var(--fg);
+  }
+
+  .p-huddle_lounge_music_banner .p-huddle_lounge_music_icon--lottie path {
+    fill: var(--selectFg2);
+    stroke: var(--selectFg2);
+  }
+
+  .p-huddle_lounge_music_banner__icon .p-huddle_lounge_music_icon {
+    fill: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-huddle_lounge_music_banner__icon .p-huddle_lounge_music_icon--lottie path {
+    fill: var(--fg);
+    stroke: var(--fg);
+  }
+
+  .p-huddle_lounge_music_banner__divider--bottom {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-huddles_temporary_control_banner_transcript__icon__record {
+    color: var(--red);
+  }
+
+  .p-huddle_quick_emoji_picker {
+    background-color: var(--bg);
+  }
+
+  .p-huddle_quick_emoji_picker__reaction_panel_subtitle {
+    color: var(--text);
+  }
+
+  .p-huddle_quick_emoji_picker__reaction_emoji_wrapper,
+  .p-huddle_quick_emoji_picker__sticker_emoji_wrapper {
+    background: var(--secondBg);
+  }
+
+  .p-huddle_quick_emoji_picker__reaction_emoji_wrapper:hover,
+  .p-huddle_quick_emoji_picker__sticker_emoji_wrapper:hover {
+    background-color: var(--hl);
+  }
+
+  .p-huddle_quick_emoji_picker__reaction_emoji_wrapper {
+    &.p-huddle_quick_emoji_picker__reaction_emoji_wrapper--selected,
+    &.p-huddle_quick_emoji_picker__sticker_emoji_wrapper--selected {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-huddle_quick_emoji_picker__sticker_emoji_wrapper {
+    &.p-huddle_quick_emoji_picker__reaction_emoji_wrapper--selected,
+    &.p-huddle_quick_emoji_picker__sticker_emoji_wrapper--selected {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-huddle_quick_emoji_picker__reaction_emoji_wrapper {
+    &.p-huddle_quick_emoji_picker__reaction_emoji_wrapper--selected:hover,
+    &.p-huddle_quick_emoji_picker__sticker_emoji_wrapper--selected:hover {
+      background-color: var(--accentT);
+    }
+  }
+
+  .p-huddle_quick_emoji_picker__sticker_emoji_wrapper {
+    &.p-huddle_quick_emoji_picker__reaction_emoji_wrapper--selected:hover,
+    &.p-huddle_quick_emoji_picker__sticker_emoji_wrapper--selected:hover {
+      background-color: var(--accentT);
+    }
+  }
+}

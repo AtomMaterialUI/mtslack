@@ -1,0 +1,185 @@
+#mtslack {
+  .p-share_dialog_message_input {
+    border: 1px solid var(--active);
+    color: var(--fg);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--excluded);
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-share_dialog_message_input {
+    &.ql-disabled {
+      background: var(--excluded);
+    }
+  }
+
+  .p-shared_invite_link {
+    color: var(--primary);
+
+    .p-edit_settings_button_container {
+      color: var(--text);
+    }
+
+    .p-edit_settings_link_button {
+      color: var(--text);
+    }
+  }
+
+  .p-shared_invite_link--disabled {
+    color: var(--disabled);
+  }
+
+  .p-confirmation_modal {
+    .p-confirmation_modal_content {
+      color: var(--fg);
+    }
+  }
+
+  .p-shared_invite_link_form {
+    color: var(--fg);
+
+    .p-shared_invite_link_form_caption {
+      color: var(--text);
+    }
+
+    .p-shared_invite_link_form_label {
+      color: var(--fg);
+    }
+  }
+
+  .p-share_dialog__already_shared_text {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-share_dialog__already_shared_text_list {
+    li {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  .p-share_workflow_block__container {
+    border: 1px solid var(--border);
+  }
+
+  .p-share_workflow_block__caption {
+    color: var(--text);
+  }
+
+  .p-share_workflow_block__pill {
+    background-color: var(--button);
+    color: var(--accent2);
+  }
+
+  .p-share_dialog_send_to_huddle__share {
+    color: var(--accent);
+  }
+
+  .p-share_dialog_share_locations__conversation_entity {
+    .c-base_list_entity__secondary_content,
+    .c-member__details,
+    .c-small_channel_entity__inline_name_suffix {
+      color: var(--text);
+    }
+  }
+
+  .p-share_dialog_share_locations__base_entity .c-base_entity__text-contents {
+    color: var(--text);
+  }
+
+  .p-share_dialog_share_locations__revoke_button {
+    border: 1px solid var(--disabled);
+  }
+
+  .p-share_dialog_share_locations__add_member_button {
+    &:hover {
+      background-color: var(--tree);
+    }
+
+    &:active {
+      background-color: var(--hl);
+    }
+  }
+
+  .p-share_dialog_share_locations__add_member_icon {
+    background: var(--tree);
+    color: var(--primary);
+  }
+
+  .p-share_dialog_share_locations__tabs--channels .c-scrollbar,
+  .p-share_dialog_share_locations__tabs--people .c-scrollbar {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-share_dialog_share_locations__tabs--channels .c-scrollbar--hidden,
+  .p-share_dialog_share_locations__tabs--people .c-scrollbar--hidden {
+    border-bottom: none;
+  }
+
+  .p-share_dialog_share_locations__tabs--settings {
+    background-color: var(--secondBg);
+
+    .c-scrollbar {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  .p-share_dialog_share_locations__settings_group:not(:empty) {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-share_dialog_share_locations__settings_slack_connect_text {
+    color: var(--text);
+  }
+
+  .p-canvas_access_management_select__option--danger {
+    &.c-select_options_list__option {
+      color: var(--red);
+    }
+
+    &.c-select_options_list__option--active {
+      background-color: var(--red);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-share_dialog__private_message_forwarding_coachmark--light {
+    background-color: var(--secondBg);
+  }
+
+  .p-share_dialog__private_message_forwarding_coachmark--dark {
+    background-color: var(--secondBg);
+    color: var(--fg);
+  }
+
+  .p-share_dialog__private_message_forwarding_coachmark_icon,
+  .p-share_dialog__private_message_forwarding_coachmark_icon--light {
+    color: var(--accent);
+  }
+
+  .p-share_dialog__private_message_forwarding_coachmark_icon--dark {
+    color: var(--accent);
+  }
+
+  .p-share_dialog__private_message_forwarding_coachmark_learn_more_link--light {
+    color: var(--accent);
+  }
+
+  .p-share_dialog__private_message_forwarding_coachmark_learn_more_link--dark {
+    color: var(--accent);
+  }
+}

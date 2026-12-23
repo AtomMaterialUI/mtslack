@@ -1,0 +1,69 @@
+#mtslack {
+  .p-member_profile_hover_card__container {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+    background: var(--notif);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-member_profile_hover_card__title {
+    color: var(--fg);
+  }
+
+  .p-member_profile_hover_card__pronouns {
+    color: var(--text);
+  }
+
+  .p-member_profile_hover_card__custom_status {
+    color: var(--text);
+  }
+
+  .p-select_members_banner {
+    background-color: var(--secondBg);
+  }
+
+  .p-selected_member_entities {
+    .c-member {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-member_profile_hover_card__secondary {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-member_profile_hover_card__banner {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-member_profile_hover_card__primary .p-app_external_team_banner {
+    background: var(--notif);
+  }
+
+  .p-member_profile_hover_card__container_deleted {
+    box-shadow: 0 0 0 1px var(--border),
+    0 4px 12px 0 #00000014;
+    background: var(--excluded);
+    color: var(--disabled);
+  }
+
+  .p-member_profile_hover_card__banner_dark,
+  .p-member_profile_hover_card__banner_light {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-member_profile_hover_card__banner_deactivated_light,
+  .p-member_profile_hover_card__banner_deactivated_dark {
+    background: var(--notif);
+    color: var(--disabled);
+  }
+
+  .p-member_profile_hover_card__share_canvas_banner {
+    background-color: var(--notif);
+    color: var(--text);
+  }
+}

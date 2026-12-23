@@ -1,0 +1,47 @@
+#mtslack {
+  .p-first_channel_foreword {
+    background: var(--notif);
+
+    &:after {
+      border-top-color: var(--notif);
+    }
+  }
+
+  .p-first_channel_foreword__header {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+    color: var(--fg);
+  }
+
+  .p-first_channel_foreword__body {
+    color: var(--fg);
+
+    .p-first_channel_foreword__foreword__notification_setting,
+    .p-first_channel_foreword__foreword__notification_warning {
+      color: var(--text);
+    }
+  }
+
+  .p-first_channel_foreword__invite-prompt {
+    color: var(--text);
+  }
+
+  .sk-client-theme--dark {
+    .p-first_channel_foreword {
+      background: var(--notif);
+      border: 1px solid var(--notif);
+
+      &:after {
+        border-top-color: var(--notif);
+      }
+
+      &:before {
+        border-top-color: var(--notif);
+        border-top-color: var(--notif);
+      }
+    }
+
+    .p-first_channel_foreword__body {
+      color: var(--fg);
+    }
+  }
+}

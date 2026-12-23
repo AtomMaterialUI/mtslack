@@ -1,0 +1,1177 @@
+#mtslack {
+  .p-slack_connect_dm_modal__url_container {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  .p-slack_connect_dm_modal__url_input {
+    background-color: transparent;
+  }
+
+  .p-slack_connect_dm_email_modal__learn_more {
+    color: var(--text);
+
+    .link {
+      color: var(--accent2);
+    }
+  }
+
+  .p-slack_connect_channel {
+    background: var(--secondBg);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    &:hover {
+      background: var(--secondBg);
+
+      .p-slack_connect_channel__shared_icon_lock {
+        border-color: var(--hl);
+      }
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-slack_connect_channel--focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_channel__primary {
+    color: var(--primary);
+  }
+
+  .p-slack_connect_channel__shared_icon {
+    background-color: var(--secondBg);
+    border-radius: 4px;
+  }
+
+  .p-slack_connect_channel__shared_icon_lock {
+    background-color: var(--secondBg);
+    border: 2px solid var(--hl);
+  }
+
+  .p-slack_connect_channels_list {
+    background: var(--secondBg);
+  }
+
+  .p-slack_connect_channels_list__divider {
+    background: var(--hl);
+  }
+
+  .p-slack_connect_channels_tab__loading {
+    background: var(--bg);
+  }
+
+  .p-slack_connect_empty_landing_page__security_info__description {
+    color: var(--text);
+  }
+
+  .p-slack_connect_empty_landing_page__shared_workspace_stack {
+    color: var(--text);
+  }
+
+  .p-slack_connect_hub_cta,
+  .p-slack_connect_empty_landing_page__cta {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    &.c-card_container {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 1px 3px 0 var(--primaryT);
+    }
+
+    &:focus,
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 4px 12px 0 var(--primaryT);
+    }
+
+    &:focus .p-slack_connect_empty_landing_page__link_icon,
+    &:hover .p-slack_connect_empty_landing_page__link_icon {
+      color: var(--selectFg2);
+      background-color: var(--primary);
+    }
+  }
+
+  .p-slack_connect_hub_cta--disabled.c-card_container {
+    color: var(--disabled);
+
+    .p-slack_connect_hub_cta__icon {
+      color: var(--disabled);
+    }
+
+    .p-slack_connect_hub_cta__disabled_text {
+      color: var(--disabled);
+    }
+  }
+
+  .p-slack_connect_empty_landing_page__link_icon {
+    color: var(--primary);
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_invite_sequence_pending_approval__info_row {
+    color: var(--text);
+  }
+
+  .p-slack_connect_invite_sequence {
+    background: var(--bg);
+
+    &:hover {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-slack_connect_invite_sequence--focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_invite_sequence {
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+
+    &:hover .p-slack_connect_invite_sequence__shared_icon_lock {
+      border-color: var(--hl);
+    }
+  }
+
+  .p-slack_connect_invite_sequence__icon {
+    background-color: var(--excluded);
+    color: var(--accent);
+  }
+
+  .p-slack_connect_invite_sequence__icon--approved {
+    background-color: var(--excluded);
+    color: var(--green);
+  }
+
+  .p-slack_connect_invite_sequence__icon--rejected {
+    background-color: var(--excluded);
+    color: var(--red);
+  }
+
+  .p-slack_connect_invite_sequence__primary {
+    color: var(--fg);
+  }
+
+  .p-slack_connect_invite_sequence__step {
+    color: var(--text);
+  }
+
+  .p-slack_connect_invite_sequence__step_items {
+    border-left: 1px solid var(--hl);
+  }
+
+  .p-slack_connect_invite_sequence__step_item_icon {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
+
+  .p-slack_connect_invite_sequence__shared_icon {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_invite_sequence__shared_icon_lock {
+    background-color: var(--secondBg);
+    border: 2px solid var(--hl);
+  }
+
+  .p-slack_connect_invite_subway_pending_admin_approval__info {
+    color: var(--text);
+  }
+
+  .p-slack_connect_invite_subway {
+    background: var(--bg);
+
+    &:hover {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-slack_connect_invite_subway--focus,
+  .p-slack_connect_invite_subway:focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_invite_subway__icon {
+    background-color: var(--excluded);
+    color: var(--accent);
+  }
+
+  .p-slack_connect_invite_subway__icon--approved {
+    background-color: var(--excluded);
+    color: var(--green);
+  }
+
+  .p-slack_connect_invite_subway__icon--rejected {
+    background-color: var(--excluded);
+    color: var(--red);
+  }
+
+  .p-slack_connect_invite_subway__primary {
+    color: var(--fg);
+  }
+
+  .p-slack_connect_invite_subway__icon--checked {
+    color: var(--accent);
+  }
+
+  .p-slack_connect_invite_subway__icon--in-progress {
+    color: var(--accent);
+    text-shadow: 0 0 3px var(--accentT);
+  }
+
+  .p-slack_connect_invite_subway__icon--next-step {
+    color: var(--text);
+  }
+
+  .p-slack_connect_invite_subway__line {
+    border-top: 1px solid var(--hl);
+  }
+
+  .p-slack_connect_invite_subway__status--description__subtext {
+    color: var(--text);
+  }
+
+  .p-slack_connect_invite_subway__icon--connected {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+    box-shadow: 0 0 4px 1px var(--accentT);
+  }
+
+  .p-slack_connect_invite {
+    background: var(--bg);
+
+    &:hover {
+      background: var(--hl);
+    }
+  }
+
+  .p-slack_connect_invite--focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_invite {
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+
+    &:hover .p-slack_connect_invite__shared_icon_lock {
+      border-color: var(--hl);
+    }
+  }
+
+  .p-slack_connect_invite__primary {
+    color: var(--primary);
+  }
+
+  .p-slack_connect_invite__shared_icon {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_invite__shared_icon_lock {
+    background-color: var(--secondBg);
+    border: 2px solid var(--hl);
+  }
+
+  .p-slack_connect_empty_landing_page__header {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_empty_landing_page__header_subtext {
+    color: var(--text);
+  }
+
+  .p-slack_connect_empty_landing_page__learn_more {
+    border: 1px solid var(--hl);
+    background-color: var(--button);
+
+    &:active,
+    &:focus,
+    &:hover {
+      background-color: var(--hl);
+      border: 1px solid var(--hl);
+    }
+  }
+
+  .p-slack_connect_empty_landing_page__learn_more__link {
+    color: var(--accent2);
+  }
+
+  .p-slack_connect_hub_cta__content_container__subtitle--user-hub {
+    color: var(--text);
+  }
+
+  .p-slack_connect_hub_cta__icon--user-hub {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_hub_cta__icon--user-hub {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-slack_connect_hub_cta__icon--disabled,
+  .sk-client-theme--dark .p-slack_connect_hub_cta__icon--disabled {
+    background-color: var(--button);
+    color: var(--disabled);
+  }
+
+  .p-slack_connect_hub_cta--user-hub {
+    border: 1px solid var(--active);
+
+    &.p-slack_connect_hub_cta--disabled {
+      background-color: var(--button);
+    }
+
+    &:active {
+      border-color: var(--primary);
+    }
+  }
+
+  .p-slack_connect_hub_cta__icon,
+  .p-slack_connect_empty_landing_page__cta__icon {
+    color: var(--primary);
+  }
+
+  .p-slack_connect_manage_menu__menu:hover .p-slack_connect_manage_menu__trigger__button,
+  .p-slack_connect_manage_menu__trigger__button--hover {
+    color: var(--fg);
+  }
+
+  .p-slack_connect_manage_menu__trigger__button {
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-slack_connect_header__channel_button,
+  .p-slack_connect_header__dm_button {
+    border: 1px solid var(--button);
+  }
+
+  .p-slack_connect_header__channel_button:active,
+  .p-slack_connect_header__dm_button:active {
+    border-color: var(--hl);
+  }
+
+  .p-slack_connect_header__channel_button__icon,
+  .p-slack_connect_header__dm_button__icon {
+    color: var(--text);
+  }
+
+  .p-slack_connect_manage_menu__trigger__button {
+    color: var(--text);
+  }
+
+  .p-slack_connect_edu_modal__step {
+    color: var(--text);
+  }
+
+  .p-slack_connect_edu_modal__content_description {
+    color: var(--text);
+  }
+
+  .p-slack_connect_edu_modal__content_section {
+    background: var(--bg);
+    border-top-color: var(--border);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_edu_modal__image,
+  .p-slack_connect_edu_modal__image {
+    background-color: var(--bg);
+  }
+
+  .p-slack_connect_edu_modal__footer_tip {
+    color: var(--text);
+  }
+
+  .p-slack_connect_edu_modal .c-sk-modal__close_button {
+    background-color: var(--button);
+    box-shadow: none;
+    border-color: var(--hl);
+
+    &:hover {
+      background-color: var(--accent);
+    }
+  }
+
+  .p-slack_connect_edu_banner {
+    background-color: var(--secondBg);
+    border-color: var(--active);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-slack_connect_edu_modal__content_title {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-slack_connect_edu_banner__header {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-slack_connect_edu_banner__content {
+    color: var(--text);
+  }
+
+  .p-slack_connect_empty_landing_page__footer--empty-state {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  .p-slack_connect_empty_landing_page__setup_container__content__description {
+    color: var(--text);
+  }
+
+  .p-slack_connect_empty_landing_page__setup-illo {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_simple_populated_page__list {
+    background: var(--bg);
+  }
+
+  .p-slack_connect_footer {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-slack_connect_hub_cta__icon {
+    color: var(--accent);
+  }
+
+  .p-slack_connect_dm_email_modal__header_container {
+    background-color: var(--contrast);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_email_modal__header_container {
+    background-color: var(--contrast);
+  }
+
+  .p-slack_connect_dm_email_modal__learn_more,
+  .p-slack_connect_dm_email_modal__learn_more .link {
+    color: var(--accent2);
+  }
+
+  .p-slack_connect_dm_email_modal__success_icon {
+    color: var(--green);
+    background-color: var(--bg);
+  }
+
+  .p-slack_connect_edu_modal__banner {
+    background-color: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-slack_connect_edu_modal__image_1 {
+    background-color: var(--notif);
+  }
+
+  .p-slack_connect_edu_modal__image_2 {
+    background-color: var(--notif);
+  }
+
+  .p-slack_connect_edu_modal__image_3 {
+    background-color: var(--notif);
+  }
+
+  .p-slack_connect_edu_modal__image_4 {
+    background-color: var(--notif);
+  }
+
+  .p-view_header__slack_connect_team_icons {
+    .c-team_icon {
+      box-shadow: 0 0 0 2px var(--secondBg);
+    }
+  }
+
+  .p-view_header__menu .c-menu_item__button--highlighted .c-team_icon {
+    box-shadow: 0 0 0 2px var(--primaryT);
+  }
+
+  .p-slack_connect_edu_modal__content--bg_color_light_green {
+    background-color: var(--notif);
+  }
+
+  .p-slack_connect_edu_modal__content--bg_color_light_blue {
+    background-color: var(--notif);
+  }
+
+  .p-slack_connect_edu_modal__content--bg_color_light_purple {
+    background-color: var(--notif);
+  }
+
+  .p-slack_connect_edu_modal__content--bg_color_light_yellow {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_edu_modal__content {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_edu_modal__content.p-slack_connect_edu_modal__content--intro,
+  .p-slack_connect_edu_modal__image.p-slack_connect_edu_modal__image_intro--user_hub_v1 {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark {
+    .p-slack_connect_edu_modal__content.p-slack_connect_edu_modal__content--intro,
+    .p-slack_connect_edu_modal__image.p-slack_connect_edu_modal__image_intro--user_hub_v1 {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .sk-client-theme--dark .p-slack_connect_empty_landing_page__header {
+    background-color: var(--secondBg);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_empty_landing_page__learn_more {
+    border-color: var(--active);
+
+    &:active,
+    &:focus,
+    &:hover {
+      border-color: var(--primary);
+    }
+  }
+
+  .p-slack_connect_empty_landing_page__cta_container_prompt__link {
+    color: var(--accent2);
+  }
+
+  .p-slack_connect_card_buttons__card_button_container {
+    &:hover {
+      background-color: var(--tree);
+    }
+  }
+
+  .p-slack_connect_card_buttons__card_button__icon_container {
+    background-color: var(--tree);
+  }
+
+  .p-slack_connect_card_buttons__card_button__content_container {
+    .c-truncate {
+      color: var(--text);
+    }
+  }
+
+  .p-slack_connect_card_buttons__card_button__link_icon {
+    color: var(--text);
+  }
+
+  .p-slack_connect_card_buttons__card_button__icon {
+    color: var(--text);
+  }
+
+  .p-slack_connect_social_proof_banner {
+    color: var(--text);
+  }
+
+  .p-slack_connect_social_proof_banner_icon__icon + .p-slack_connect_social_proof_banner_icon__icon {
+    box-shadow: -2px 0 0 var(--bg),
+    -2px 1px 0 var(--bg),
+    -2px -1px 0 var(--bg);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_edu_banner {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_edu_banner--focus,
+  .p-slack_connect_edu_banner:focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_multi_avatar__icon--front {
+    border-color: var(--bg);
+  }
+
+  .p-slack_connect_channel:hover .p-slack_connect_multi_avatar__icon--front {
+    border-color: var(--secondBg);
+  }
+
+  .p-slack_connect_multi_avatar__icon--multi {
+    background-color: var(--hl);
+    color: var(--fg);
+  }
+
+  .p-slack_connect_channel--first {
+    box-shadow: none;
+  }
+
+  .p-slack_connect_channel--focus,
+  .p-slack_connect_channel:focus {
+    box-shadow: none;
+  }
+
+  .p-slack_connect_simple_populated_page__connected_channels_header {
+    color: var(--fg);
+  }
+
+  .p-slack_connect_simple_populated_page__footer {
+    border-top: 1px solid var(--active);
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  .p-slack_connect_invite__wrapper {
+    background: var(--bg);
+    border: 1px solid var(--active);
+  }
+
+  .p-slack_connect_invite__wrapper_header {
+    color: var(--text);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-slack_connect_invite {
+    background: var(--bg);
+
+    &:hover {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-slack_connect_invite--focus,
+  .p-slack_connect_invite:focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_invite--first-of-group {
+    border-bottom: 1px solid var(--active) !important;
+  }
+
+  .p-slack_connect_invite__avatar--dm-icon,
+  .p-slack_connect_invite__avatar--shared-channel-icon {
+    background-color: var(--excluded);
+    color: var(--accent);
+  }
+
+  .p-slack_connect_invite__avatar--link-icon {
+    background-color: var(--excluded);
+    color: var(--primary);
+  }
+
+  .p-slack_connect_invite__actions_list {
+    border: 1px solid var(--active);
+    background-color: var(--bg);
+  }
+
+  .p-slack_connect_invite__status {
+    color: var(--text);
+  }
+
+  .p-slack_connect_invite__status--connected {
+    color: var(--green);
+  }
+
+  .p-slack_connect_invite__status_icon--expired,
+  .p-slack_connect_invite__status_icon--rejected,
+  .p-slack_connect_invite__status_icon--revoked {
+    color: var(--red);
+  }
+
+  .p-slack_connect_list {
+    background: var(--bg);
+  }
+
+  .p-slack_connect_list__header {
+    color: var(--fg);
+  }
+
+  .p-slack_connect_tab_empty_state__subtitle {
+    color: var(--text);
+  }
+
+  .p-slack_connect_tab_empty_state__divider {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-slack_connect_tab_empty_state__sent_steps {
+    color: var(--text);
+  }
+
+  .p-slack_connect_tab_empty_state_footer {
+    background-color: var(--bg);
+    border-top: 1px solid var(--active);
+  }
+
+  .p-slack_connect_tab_empty_state_footer__title {
+    color: var(--text);
+  }
+
+  .p-slack_connect_tab_empty_state_footer__button__icon {
+    color: var(--accent);
+  }
+
+  .p-slack_connect_tab_empty_state_footer__button {
+    border: 1px solid var(--active);
+
+    &:active {
+      border-color: var(--primaryT);
+    }
+  }
+
+  .p-slack_connect_tab__loading {
+    background: var(--bg);
+  }
+
+  .p-slack_connect_tab__empty {
+    background-color: var(--bg);
+  }
+
+  .p-slack_connect_channel_modal__description {
+    color: var(--text);
+  }
+
+  .p-slack_connect_empty_landing_page__premium_alert {
+    color: var(--primary);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_empty_landing_page__premium_alert {
+    color: var(--primary);
+    background-color: var(--excluded);
+    border: none;
+  }
+
+  .p-slack_connect_empty_landing_page__premium_alert--trial_ineligible {
+    color: var(--red);
+    background-color: var(--excluded);
+    border: none;
+  }
+
+  .sk-client-theme--dark .p-slack_connect_empty_landing_page__premium_alert--trial_ineligible {
+    color: var(--red);
+    background-color: var(--excluded);
+  }
+
+  .p-slack_connect_hub_cta--user-hub:hover .p-slack_connect_empty_landing_page__premium_alert--trial_ineligible {
+    background-color: var(--excluded);
+  }
+
+  .sk-client-theme--dark
+  .p-slack_connect_hub_cta--user-hub:hover
+  .p-slack_connect_empty_landing_page__premium_alert--trial_ineligible {
+    background-color: var(--excluded);
+  }
+
+  .sk-client-theme--dark {
+    .p-slack_connect_empty_landing_page__premium_icon {
+      color: var(--primary);
+    }
+
+    .p-slack_connect_empty_landing_page__premium_icon--trial_ineligible {
+      color: var(--red);
+    }
+  }
+
+  .p-slack_connect_hub_cta__contents {
+    border: none;
+  }
+
+  .p-slack_connect_hub_cta__contents:active {
+    border-color: var(--active);
+  }
+
+  .p-team_icon_pile__icon + .p-team_icon_pile__icon {
+    box-shadow: -2px 0 0 var(--bg),
+    -2px 1px 0 var(--bg),
+    -2px -1px 0 var(--bg);
+  }
+
+  .p-slack_connect_invite_actions__icon_actions {
+    background: var(--button);
+    box-shadow: 0 0 0 1px var(--button),
+    0 1px 3px 0 var(--button);
+  }
+
+  .p-slack_connect_card {
+    background: var(--secondBg);
+    color: var(--text);
+  }
+
+  .p-slack_connect_card__interactive {
+    &:hover {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .p-slack_connect_card--focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_card__unread_marker {
+    background-color: var(--accent);
+  }
+
+  .p-slack_connect_card__header {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-slack_connect_card__body,
+  .p-slack_connect_card__header {
+    border-right: 1px solid var(--active);
+    border-left: 1px solid var(--active);
+  }
+
+  .p-slack_connect_card__body {
+    &:first-child {
+      border-top: 1px solid var(--active);
+    }
+
+    &:last-child {
+      border-bottom: 1px solid var(--active);
+    }
+  }
+
+  .p-slack_connect_card__primary {
+    color: var(--fg);
+  }
+
+  .p-slack_connect_card__footer {
+    border: 1px solid var(--active);
+  }
+
+  .p-slack_connect_card__footer--accepted {
+    border-color: var(--green);
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_card__footer--rejected {
+    border-color: var(--red);
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_card__footer--inactive {
+    border-color: var(--button);
+    background-color: var(--button);
+  }
+
+  .p-slack_connect_sent_email_invite__footer_icon--approved {
+    color: var(--green);
+  }
+
+  .p-slack_connect_sent_email_invite__footer_icon--rejected {
+    color: var(--red);
+  }
+
+  .p-slack_connect_sent_email_invite__footer_icon--warning {
+    color: var(--text);
+  }
+
+  .p-slack_connect_sent_email_invite__member_entity {
+    color: var(--fg);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-slack_connect_sent_channel_link_invite__icon {
+    background-color: var(--secondBg);
+    color: var(--primary);
+  }
+
+  .p-slack_connect_sent_channel_link_invite__accepted_users_link {
+    color: var(--text);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-slack_connect_sent_dm_link_invite__icon--dm {
+    background-color: var(--secondBg);
+    color: var(--accent);
+  }
+
+  .p-slack_connect_sent_dm_link_invite__footer_icon--approved {
+    color: var(--green);
+  }
+
+  .p-slack_connect_sent_dm_link_invite__member_entity {
+    color: var(--text);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-slack_connect_received_channel_invite__member_entity {
+    color: var(--text);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-slack_connect_received_dm_invite__icon--dm {
+    background-color: var(--secondBg);
+    color: var(--green);
+  }
+
+  .p-slack_connect_received_dm_invite__footer_icon--approved {
+    color: var(--green);
+  }
+
+  .p-slack_connect_received_dm_invite__footer_icon--rejected {
+    color: var(--red);
+  }
+
+  .p-connected_accounts_app {
+    .p-connected_accounts_app_info_container {
+      .p-connected_accounts_app__info {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .p-connected_accounts_banner {
+    background-color: var(--secondBg);
+    color: var(--text);
+  }
+
+  .p-connected_accounts_disconnected_caption {
+    color: var(--text);
+  }
+
+  .p-connected_accounts__disconnect_modal__info_box,
+  .p-connected_accounts__turnoff_modal__info_box {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_hub_header__button {
+    color: var(--fg);
+
+    &:hover {
+      background: var(--hl);
+      color: var(--primary);
+    }
+
+    &:active {
+      background: var(--active);
+    }
+  }
+
+  .p-slack_connect_select_workspace_modal__workspace {
+    &:hover {
+      border: 1px solid var(--accent);
+      background: var(--hl);
+    }
+  }
+
+  .p-slack_connect_select_workspace_modal__workspace--selected {
+    border: 1px solid var(--primary);
+    background: var(--hl);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-slack_connect_accept_channel_invite_modal__text {
+    color: var(--text);
+  }
+
+  .p-slack_connect_accept_channel_invite_modal__trial_banner {
+    background-color: var(--excluded);
+    border-top: 1px solid var(--active);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_accept_channel_invite_modal__trial_banner {
+    background-color: var(--secondBg);
+    border-color: var(--accentT);
+    color: var(--accent);
+  }
+
+  .p-slack_connect_accept_channel_invite_modal__trial_icon {
+    color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_accept_channel_invite_modal__trial_icon {
+    color: var(--accent);
+  }
+
+  .p-slack_connect_accept_channel_invite_modal__team_selection_escape_hatch {
+    color: var(--text);
+  }
+
+  .p-slack_connect_accept_channel_invite_modal__ctas--with_trial {
+    background-color: var(--excluded);
+  }
+
+  .p-slack_connect_confirm_trust_modal__header {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_confirm_trust_modal__header--suspicious {
+    background-color: var(--excluded);
+  }
+
+  .p-slack_connect_confirm_trust_modal__suspicious_icon {
+    color: var(--red);
+  }
+
+  .p-slack_connect_confirm_trust_modal__created_at {
+    color: var(--text);
+  }
+
+  .p-slack_connect_sent_email_invite__icon--channel,
+  .p-slack_connect_sent_email_invite__icon--dm {
+    background-color: var(--excluded);
+    color: var(--green);
+  }
+
+  .p-slack_connect_received_channel_invite__sponsored_connections_info {
+    border-right-color: var(--border);
+  }
+
+  .p-slack_connect_received_channel_invite__teams_in_channel_link {
+    color: var(--text);
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .p-slack_connect_received_channel_invite__channel_name_button {
+    &:hover {
+      background-color: var(--button);
+    }
+  }
+
+  .p-slack_connect_received_dm_invite__footer_icon--warning {
+    color: var(--text);
+  }
+
+  .p-slack_connect_received_dm_invite__member_entity {
+    color: var(--fg);
+
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-slack_connect_hub_edu_banner {
+    background-color: var(--secondBg);
+    border: 1px solid var(--active);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .sk-client-theme--dark .p-slack_connect_hub_edu_banner {
+    background-color: var(--secondBg);
+  }
+
+  .p-slack_connect_hub_edu_banner--focus,
+  .p-slack_connect_hub_edu_banner:focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-slack_connect_hub_edu_banner__content {
+    color: var(--text);
+  }
+
+  .p-slack_connect_edu_banner__image_icon {
+    color: var(--accent);
+  }
+
+  .p-slack_connect_multi_avatar--clickable:hover {
+    .p-slack_connect_multi_avatar__icon--back,
+    .p-slack_connect_multi_avatar__icon--front {
+      border-color: var(--border);
+    }
+  }
+
+  .p-slack_connect_page {
+    background-color: var(--bg);
+  }
+
+  .p-slack_connect_hub_body {
+    background-color: var(--bg);
+  }
+
+  .p-connected_workflow_accounts_app__info,
+  .p-connected_workflow_accounts_confirmation_modal_title_account {
+    color: var(--disabled);
+  }
+
+  .p-connected_workflow_accounts_confirmation_modal_list_item_note {
+    color: var(--disabled);
+  }
+
+  .p-slack_connect_trial_offer_modal__video_border {
+    border-color: var(--primary);
+  }
+
+  .p-slack_connect_start_free_trial_modal__image {
+    background-color: var(--bg);
+  }
+
+  .p-slack_connect_accept_channel_invite_modal__footer_stepper,
+  .p-slack_connect_accept_channel_invite_modal__privacy_warning,
+  .p-slack_connect_accept_channel_invite_modal__select_option--secondary_content {
+    color: var(--text);
+  }
+
+  .p-slack_connect_accept_channel_invite_modal__free_trial_note {
+    background-color: var(--excluded);
+  }
+
+  .p-slack_connect_pending_in_another_workspace_modal__confirmation_illustration_container {
+    background-color: var(--excluded);
+  }
+
+  .p-slack_connect_pending_in_another_workspace_modal__bottom_content {
+    background-color: var(--excluded);
+    border: 1px solid var(--border);
+  }
+
+  .p-lightbulb_icon--dark {
+    color: var(--yellow);
+  }
+
+  .p-slack_connect_hub_edu_banner__image_icon {
+    color: var(--primary);
+  }
+
+  .p-slack_connect_hub_cta__icon--hub-next {
+    background-color: var(--button);
+    color: var(--text);
+  }
+}

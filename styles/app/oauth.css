@@ -1,0 +1,58 @@
+#mtslack {
+  .p-oauth_scope_info__spacer_icon {
+    color: var(--accent2);
+  }
+
+  .p-oauth_scope_info__dangerous_scopes,
+  .p-oauth_scope_info__safe_scopes {
+    border-bottom: 1px solid var(--secondBg);
+  }
+
+  .p-oauth_scope_info__dangerous_scopes {
+    border-left: 5px solid var(--accent2);
+    border-top: 1px solid var(--secondBg);
+    border-right: 1px solid var(--secondBg);
+  }
+
+  .p-oauth_scope_info__dangerous_scope:not(:first-child),
+  .p-oauth_scope_info__safe_scope {
+    border-top: 1px solid var(--secondBg);
+  }
+
+  .c-third_party_auth {
+    &:active,
+    &:hover {
+      background-color: var(--bg);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-oauth_account_picker__icon-container {
+    background-color: var(--secondBg);
+  }
+
+  .p-oauth_account_picker__sub-label {
+    color: var(--text);
+  }
+
+  .p-oauth_account_select_modal__list_item {
+    border-top: 1px solid var(--active);
+
+    &:last-of-type {
+      border-bottom: 1px solid var(--active);
+    }
+  }
+
+  .p-data_sources_info_modal--oauth_picker {
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-connect_salesforce_data_source--container {
+    background-color: var(--bg);
+  }
+}

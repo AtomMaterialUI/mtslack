@@ -1,0 +1,87 @@
+#mtslack {
+  .c-search_message__sender {
+    color: var(--fg);
+
+    a {
+      color: var(--fg);
+    }
+  }
+
+  .c-search_message__body {
+    color: var(--fg);
+
+    a,
+    pre {
+      box-shadow: inset -63px 0 35px -30px var(--bg);
+    }
+  }
+
+  .c-search_message--light {
+    .c-search_message__sender .c-search_message__sender_link {
+      color: var(--fg);
+    }
+  }
+
+  .c-search_message--dense {
+    .c-search_message__content_header .c-custom_status {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .c-search_message__reactions {
+    color: var(--text);
+  }
+
+  .c-search__input_and_close {
+    background: var(--contrast);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .c-search__input_and_close__close {
+    color: var(--text);
+    padding: 10px;
+
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+      border-radius: 25px;
+    }
+  }
+
+  .c-search_message__justification_sparkles {
+    color: var(--accent);
+  }
+
+  .c-search_message__justification_vline {
+    border-left: thin solid var(--active);
+  }
+
+  .c-search__back_to_filters__button--v2,
+  .c-search__back_to_filters--v2_button {
+    background: var(--contrast);
+    box-shadow: 0 0 0 1px var(--hl),
+    0 1px 3px 0 var(--hl);
+    color: var(--fg);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 1px 3px 0 var(--primaryT);
+      color: var(--primary);
+    }
+  }
+
+  .c-search_message_hidden__body {
+    color: var(--text);
+  }
+
+  .c-search_message__attachments {
+    a,
+    pre {
+      box-shadow: inset -63px 0 35px -30px var(--bg);
+    }
+  }
+
+  .c-search_message__file_container:after {
+    box-shadow: inset -63px 0 35px -30px var(--bg);
+  }
+}

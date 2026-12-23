@@ -1,0 +1,131 @@
+#mtslack {
+  .p-event {
+    border: 1px solid var(--active);
+    background-color: var(--bg);
+
+    &:active,
+    &:focus,
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 1px 3px 0 var(--primaryT);
+    }
+  }
+
+  .p-event--focused {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 1px 3px 0 var(--primaryT);
+  }
+
+  .p-event_icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-event_datetime {
+    color: var(--fg);
+  }
+
+  .p-event_event-details {
+    border-top: 1px solid var(--active);
+    background-color: var(--bg);
+  }
+
+  .p-event_copy-to-calendar,
+  .p-event_event-join-call,
+  .p-event_event-rsvp {
+    border-top: 1px solid var(--active);
+    background-color: var(--bg);
+  }
+
+  .p-event .p-event_rsvp_icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-event_icon_accepted {
+    color: var(--selectFg2);
+    background-color: var(--green);
+  }
+
+  .p-event_icon_declined {
+    background-color: var(--red);
+    color: var(--selectFg2);
+  }
+
+  .p-event_icon_tentative {
+    color: var(--selectFg2);
+    background-color: var(--accent2);
+  }
+
+  .p-event_action_options--action {
+    border: 1px solid var(--active);
+  }
+
+  .p-event-rsvp_count {
+    color: var(--accent2);
+  }
+
+  .p-event-avatar_wrapper {
+    .c-icon:before {
+      background-color: var(--accent);
+      border: 1px solid var(--bg);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-event_title {
+    color: var(--fg);
+  }
+
+  .p-event_info-icon {
+    color: var(--text);
+  }
+
+  .p-event_video--pulse {
+    color: var(--accent);
+  }
+
+  .p-event_status-in-flight {
+    background-color: var(--secondBg);
+    color: var(--accent);
+  }
+
+  .p-event_status-ended {
+    background-color: var(--excluded);
+    color: var(--text);
+  }
+
+  .p-event_rsvp--selection,
+  .p-event_rsvp-choice {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-event_rsvp-options {
+    button {
+      &:not(.p-event_rsvp--selection):hover {
+        background-color: var(--hl);
+      }
+
+      &.p-event_rsvp--selection:hover {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-event_join_call_text {
+    color: var(--accent);
+  }
+
+  .p-event_join_call_text_no_meeting {
+    color: var(--text);
+  }
+
+  .p-event_past_event_meeting_link {
+    color: var(--text);
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}

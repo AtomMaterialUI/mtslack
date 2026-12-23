@@ -1,0 +1,74 @@
+#mtslack {
+  .c-accessible_multi_select_input {
+    border: 1px solid var(--active);
+    background-color: var(--contrast);
+    color: var(--fg);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--secondBg);
+      border: 1px solid var(--active);
+    }
+  }
+
+  .c-accessible_multi_select_input--disabled {
+    background: var(--secondBg);
+  }
+
+  .c-accessible_multi_select_input--focused {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+
+    &:-moz-placeholder,
+    &:-ms-input-placeholder,
+    &::-moz-placeholder,
+    &::-webkit-input-placeholder {
+      color: var(--disabled);
+    }
+  }
+
+  .c-accessible_multi_select_input--invalid {
+    border-color: var(--red);
+
+    &:focus,
+    &:focus-within {
+      box-shadow: 0 0 0 1px var(--red), 0 0 0 5px var(--red2);
+    }
+
+    &.c-accessible_multi_select_input--focused {
+      box-shadow: 0 0 0 1px var(--red), 0 0 0 5px var(--red2);
+      border-radius: 4px;
+    }
+  }
+
+  .c-accessible_multi_select_input__placeholder {
+    color: var(--disabled);
+  }
+
+  .c-accessible_multi_select_input__remove_token {
+    color: var(--text);
+
+    &:hover {
+      color: var(--selectFg2);
+      background-color: var(--button);
+    }
+  }
+
+  .c-accessible_multi_select_input .c-token--selected .c-accessible_multi_select_input__remove_token {
+    color: var(--text);
+
+    &:hover {
+      color: var(--selectFg2);
+      background-color: var(--button);
+    }
+  }
+}

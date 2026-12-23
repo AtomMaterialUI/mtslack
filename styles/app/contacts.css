@@ -1,0 +1,26 @@
+#mtslack {
+  .p-prompt_to_search {
+    color: var(--text);
+  }
+
+  .p-contacts--with_background {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-contacts__input_hint {
+    border-right: 1px solid var(--active);
+    color: var(--text);
+  }
+
+  .p-contacts__input_container--has_error {
+    .c-filter_input:not(.c-filter_input--active) {
+      border-color: var(--accent);
+    }
+
+    .c-filter_input--active {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+  }
+}

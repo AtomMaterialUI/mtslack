@@ -1,0 +1,57 @@
+#mtslack {
+  .p-manage_slack_connect_request_channel_card {
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-manage_slack_connect_request_header {
+    background-color: var(--secondBg);
+  }
+
+  .p-manage_slack_connect_request_header_copy_color {
+    color: var(--text);
+  }
+
+  .p-manage_slack_connect_request_footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-manage_slack_connect_request_request_date {
+    color: var(--text);
+  }
+
+  .p-manage_slack_connect_request_acted_on_state,
+  .p-manage_slack_connect_request_acted_on_state__approved_orgs {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-manage_slack_connect_request_acted_on_subtext {
+    color: var(--text);
+  }
+
+  .p-manage_slack_connect_request_accept_icon,
+  .p-manage_slack_connect_request_accept_icon__approved_orgs {
+    color: var(--green);
+  }
+
+  .p-manage_slack_connect_request_decline_icon {
+    color: var(--red);
+  }
+
+  .p-requests_view__empty {
+    background-color: var(--contrast);
+  }
+
+  .p-manage_slack_connect_modal_row__revoked_invites,
+  .p-manage_slack_connect_modal_row__revoked_text {
+    color: var(--text);
+  }
+
+  .p-manage_slack_connect_modal__inline_channel_entity {
+    color: var(--fg);
+  }
+}

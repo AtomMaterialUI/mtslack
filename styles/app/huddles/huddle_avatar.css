@@ -1,0 +1,170 @@
+#mtslack {
+  .p-huddle_avatar_stack__icon_container {
+    background-color: var(--accent2);
+    color: var(--bg);
+  }
+
+  .p-channel_sidebar__channel:not(.p-channel_sidebar__channel--selected):hover .p-huddle_avatar_stack__icon_container {
+    background-color: var(--primary);
+    color: var(--bg);
+  }
+
+  .p-huddle_avatar_stack__icon_container.p-huddle_avatar_stack--multiple-members {
+    background-color: var(--accent2);
+    color: var(--bg);
+  }
+
+  .p-channel_sidebar__channel--selected .p-huddle_avatar_stack__icon_container {
+    background-color: var(--primary);
+    color: var(--bg);
+
+    &.p-huddle_avatar_stack--multiple-members {
+      background-color: var(--primary);
+      color: var(--bg);
+    }
+  }
+
+  .p-huddle_antenna_icon__outer_wave--text_color {
+    fill: var(--bg);
+  }
+
+  .p-huddle_antenna_icon__inner_wave--text_color {
+    fill: var(--bg);
+  }
+
+  .p-huddle_antenna_icon__antenna--text_color {
+    fill: var(--bg);
+  }
+
+  .p-huddle_antenna_icon__outer_wave--active_item_text {
+    fill: var(--bg);
+  }
+
+  .p-huddle_antenna_icon__inner_wave--active_item_text {
+    fill: var(--bg);
+  }
+
+  .p-huddle_antenna_icon__antenna--active_item_text,
+  .p-huddle_antenna_icon__antenna--active_item_text_all,
+  .p-huddle_antenna_icon__inner_wave--active_item_text_all,
+  .p-huddle_antenna_icon__outer_wave--active_item_text_all {
+    fill: var(--bg);
+  }
+
+  .p-huddle_antenna_icon__antenna--text_color_all,
+  .p-huddle_antenna_icon__inner_wave--text_color_all,
+  .p-huddle_antenna_icon__outer_wave--text_color_all {
+    fill: var(--bg);
+  }
+
+  .p-huddle_antenna_icon__antenna--text_color_opacity_50,
+  .p-huddle_antenna_icon__inner_wave--text_color_opacity_50,
+  .p-huddle_antenna_icon__outer_wave--text_color_opacity_50 {
+    fill: var(--bg);
+  }
+
+  .p-huddle_sidebar_footer--join_non_active:hover {
+    .p-huddle_antenna_icon__outer_wave {
+      fill: var(--bg);
+    }
+
+    .p-huddle_antenna_icon__inner_wave {
+      fill: var(--bg);
+    }
+
+    .p-huddle_antenna_icon__antenna {
+      fill: var(--bg);
+    }
+  }
+
+  .p-huddle_avatar_stack {
+    &.p-huddle_avatar_stack--not-last {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-channel_sidebar__channel--selected .p-huddle_avatar_stack.p-huddle_avatar_stack--not-last {
+    background-color: var(--secondBg);
+  }
+
+  .p-huddle_antenna_icon__antenna--sk_sapphire_blue,
+  .p-huddle_antenna_icon__inner_wave--sk_sapphire_blue,
+  .p-huddle_antenna_icon__outer_wave--sk_sapphire_blue {
+    fill: var(--accent);
+  }
+
+  .p-huddle_antenna_icon__antenna--sk_true_white,
+  .p-huddle_antenna_icon__inner_wave--sk_true_white,
+  .p-huddle_antenna_icon__outer_wave--sk_true_white {
+    fill: var(--bg);
+  }
+
+  .p-huddle_avatar_stack__avatars_container {
+    &.p-huddle_avatar_stack__quick_switcher_icon {
+      background: var(--accent);
+      color: var(--accent);
+
+      &.p-huddle_avatar_stack__avatars_container--selected {
+        background: var(--accent);
+        color: var(--bg);
+      }
+    }
+  }
+
+  .p-huddle_msg_avatar {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .p-huddle_msg_avatar--live {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-ia4_client--theming .p-huddle_msg_avatar--live {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-huddle_msg_avatar--scheduled {
+    background: var(--secondBg);
+    color: var(--accent);
+  }
+
+  .p-assistant_thread_avatar {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .p-list_edit_avatar__icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+    outline: 2px solid var(--bg);
+  }
+
+  .p-huddle_msg_join_button__container .p-huddle_msg_join_button {
+    border: 1px solid var(--primaryT);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-ia4_client--theming .p-huddle_msg_join_button__container .p-huddle_msg_join_button {
+    border: 1px solid var(--primaryT);
+  }
+}
+
+@keyframes p-huddle_msg_join_button__animation_pulsing {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}

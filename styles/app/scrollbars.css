@@ -1,0 +1,70 @@
+#mtslack {
+  .c-scrollbar__bar {
+    background: var(--accent);
+  }
+
+  .c-scrollbar--monkey {
+    .c-scrollbar__track {
+      background: var(--contrast);
+    }
+
+    .c-scrollbar__bar {
+      background: var(--accent);
+      box-shadow: 0 3px 0 var(--border), 0 -3px 0 var(--active);
+    }
+  }
+
+  .supports_custom_scrollbar .p-composer_page__message_input .p-message_input_field .ql-editor {
+    &:hover {
+      &::-webkit-scrollbar-thumb {
+        background: var(--accent);
+      }
+    }
+  }
+
+  .supports_custom_scrollbar .p-dm_browser_dialog__contents .c-select_options_list__virtual_list--slack_scrollbar {
+    &:hover {
+      &::-webkit-scrollbar-thumb {
+        color: var(--accent);
+      }
+
+      &::-webkit-scrollbar-track {
+        color: var(--bg);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--accent);
+      }
+
+      &::-webkit-scrollbar-corner {
+        background: var(--bg);
+      }
+
+      &::-webkit-scrollbar-thumb,
+      &::-webkit-scrollbar-track {
+        border-left: 4px solid var(--bg);
+        border-right: 4px solid var(--bg);
+      }
+    }
+  }
+
+  .supports_custom_scrollbar .p-welcome-place {
+    &::-webkit-scrollbar-thumb {
+      color: var(--accent);
+    }
+
+    &:hover {
+      &::-webkit-scrollbar-thumb {
+        color: var(--accent);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--accent);
+      }
+    }
+  }
+
+  .c-scrollbar2__thumb {
+    background: var(--accent);
+  }
+}

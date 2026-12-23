@@ -1,0 +1,19 @@
+#mtslack {
+  .c-launchpad-inviter__inviter_card {
+    border: 1px solid var(--active);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .c-launchpad-inviter_skip {
+    color: var(--text);
+
+    &:active,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+}

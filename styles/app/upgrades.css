@@ -1,0 +1,235 @@
+#mtslack {
+  .p-upgrades_icon {
+    color: var(--primary);
+  }
+
+  .p-upgrades_icon_container {
+    background-color: var(--hl);
+  }
+
+  .p-upgrades_modal__icon_container {
+    background-color: var(--hl);
+
+    > i {
+      color: var(--primary);
+    }
+  }
+
+  .p-upgrades_icon--light_purple,
+  .p-upgrades_icon--purple {
+    color: var(--purple);
+  }
+
+  .sk-client-theme--dark {
+    .p-upgrades_icon--light_purple,
+    .p-upgrades_icon--purple {
+      color: var(--purple);
+    }
+  }
+
+  .p-upgrades_icon_container--purple {
+    background-color: var(--notif);
+
+    .p-upgrades_icon--purple {
+      color: var(--accent2);
+    }
+  }
+
+  .sk-client-theme--dark .p-upgrades_icon_container--purple {
+    background-color: var(--notif);
+
+    .p-upgrades_icon--purple {
+      color: var(--accent2);
+    }
+  }
+
+  .p-upgrades_icon_container--light_purple {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-upgrades_icon_container--light_purple {
+    background-color: var(--notif);
+
+    .p-upgrades_icon--light_purple {
+      color: var(--accent2);
+    }
+  }
+
+  .p-upgrades_icon--error {
+    color: var(--red);
+  }
+
+  .p-upgrades_icon_container--error {
+    background-color: var(--notif);
+  }
+
+  .p-pro_badge--purple {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-pro_badge--purple {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .c-menu_item__li--highlighted .p-pro_badge--purple {
+    background-color: var(--selectBg);
+    color: var(--purple);
+  }
+
+  .sk-client-theme--dark .c-menu_item__li--highlighted .p-pro_badge--purple {
+    color: var(--purple);
+  }
+
+  .p-pro_badge--white {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-upgrades_modal_with_banner--close_button_light .c-icon_button {
+    color: var(--fg);
+
+    &:hover {
+      background: var(--button);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-upgrades_modal_with_banner--close_button_dark .c-icon_button {
+    color: var(--fg);
+
+    &:hover {
+      background: var(--button);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-upgrades_modal_with_banner--close_button_gold .c-icon_button {
+    color: var(--yellow);
+
+    &:hover {
+      background: var(--button);
+      color: var(--selectFg2);
+    }
+  }
+
+  @media screen and (max-height: 600px), screen and (max-width: 450px) {
+    .p-upgrades_modal_with_banner--close_button .c-icon_button {
+      color: var(--fg);
+
+      &:hover {
+        background: var(--button);
+        color: var(--selectFg2);
+      }
+    }
+
+    .sk-client-theme--dark .p-upgrades_modal_with_banner--close_button .c-icon_button {
+      color: var(--fg);
+
+      &:hover {
+        background: var(--button);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-upgrades_alert_banner--blue,
+  .p-upgrades_alert_banner--purple {
+    background-color: var(--notif);
+    border-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-upgrades_alert_banner--blue,
+  .sk-client-theme--dark .p-upgrades_alert_banner--purple {
+    background-color: var(--notif);
+    border-color: var(--notif);
+  }
+
+  .p-upgrades_alert_banner__body .c-link,
+  .p-upgrades_alert_banner__body .c-link--button {
+    color: var(--accent2);
+  }
+
+  .p-upgrades_alert_banner__body .c-link--button:hover,
+  .p-upgrades_alert_banner__body .c-link:hover {
+    color: var(--accent2T);
+  }
+
+  .p-modal_content_checklist__checklist_check {
+    color: var(--accent);
+  }
+
+  .p-upgrades_coachmark {
+    background-color: var(--notif);
+    border: 1px solid var(--active);
+  }
+
+  .sk-client-theme--dark .p-upgrades_coachmark {
+    background-color: var(--notif);
+    border-color: var(--active);
+  }
+
+  .p-upgrades_coachmark--top-right:before {
+    border-top-color: var(--button);
+  }
+
+  .sk-client-theme--dark .p-upgrades_coachmark--top-right:before {
+    border-top-color: var(--button);
+  }
+
+  .p-upgrades_coachmark--top-right:after {
+    border-top-color: var(--button);
+  }
+
+  .sk-client-theme--dark .p-upgrades_coachmark--top-right:after {
+    border-top-color: var(--button);
+  }
+
+  .p-upgrades_coachmark--left:before {
+    border-left-color: var(--button);
+  }
+
+  .sk-client-theme--dark .p-upgrades_coachmark--left:before {
+    border-left-color: var(--button);
+  }
+
+  .p-upgrades_coachmark--left:after {
+    border-left-color: var(--button);
+  }
+
+  .sk-client-theme--dark .p-upgrades_coachmark--left:after {
+    border-left-color: var(--button);
+  }
+
+  .p-upgrades_coachmark__label {
+    color: var(--text);
+  }
+
+  .p-upgrades_coachmark__heading {
+    color: var(--fg);
+  }
+
+  .p-upgrades_button__rocket {
+    color: var(--text);
+  }
+
+  .p-upgrades_button--sidebar {
+    .p-upgrades_button__rocket {
+      color: var(--text);
+    }
+  }
+
+  .p-ia4_client--theming .p-upgrades_button--sidebar .p-upgrades_button__rocket {
+    color: var(--text);
+  }
+
+  .p-ia__sidebar_header--instant_slack {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+
+    &.p-ia__sidebar_header--dark {
+      border-color: var(--border);
+    }
+  }
+}

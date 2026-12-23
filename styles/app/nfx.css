@@ -1,0 +1,19 @@
+#mtslack {
+  .p-nfx_welcome_modal .c-sk-modal__close_button {
+    color: var(--selectFg2);
+
+    &:hover {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    &:active {
+      background-color: var(--active);
+    }
+  }
+
+  .p-nfx_welcome_modal__title,
+  .p-nfx_welcome_modal__description {
+    color: var(--fg);
+  }
+}

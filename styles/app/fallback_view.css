@@ -1,0 +1,19 @@
+#mtslack {
+  .p-fallback_view {
+    background: var(--secondBg);
+
+    pre {
+      background: var(--contrast);
+    }
+  }
+
+  .p-fallback_view__icon {
+    &:before {
+      color: var(--text);
+    }
+  }
+
+  .p-fallback_view__description {
+    background-color: var(--bg);
+  }
+}

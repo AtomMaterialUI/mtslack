@@ -1,0 +1,167 @@
+@keyframes unread-highlight {
+  0% {
+    background: var(--hl);
+  }
+
+  60% {
+    background: transparent;
+  }
+}
+
+#mtslack {
+  .p-message_pane__unread_banner {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-message_pane__unread_banner__banner {
+    background: var(--accent);
+
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-message_pane__unread_banner__close {
+    text-shadow: 0 1px var(--active);
+
+    &:hover {
+      background: var(--accent);
+    }
+  }
+
+  .p-unreads_view__header {
+    background: var(--secondBg);
+  }
+
+  .p-unreads_view__header--was_marked {
+    background: var(--bg);
+    box-shadow: inset 0 -1px var(--active);
+  }
+
+  .p-unreads_view__header--collapsed {
+    box-shadow: inset 0 -1px var(--active);
+  }
+
+  .p-unreads_view__spacer--bottom {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-unreads_view__show_newer {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-unreads_view__empty__button_caption {
+    color: var(--text);
+  }
+
+  .p-unreads_view__empty__undo_inner {
+    background: var(--excluded);
+    color: var(--disabled);
+  }
+
+  .p-unreads_view__empty__undo_button {
+    color: var(--disabled);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .clear_style .p-unreads_view__empty__undo_button {
+    color: var(--accent);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .p-unreads_view__top_banners {
+    &:not(:empty):before {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-message_pane__unread_banner__close--detached {
+    background: var(--accent);
+    border-left: 1px solid var(--accent);
+  }
+
+  .p-ia4_client,
+  .p-window_layout_wrapper,
+  .p-client_desktop--ia-top-nav {
+    .p-team_sidebar {
+      box-shadow: inset -1px 0 0 0 var(--border) !important;
+    }
+
+    .p-message_pane__unread_banner__banner {
+      &:hover {
+        background: var(--accentT);
+      }
+    }
+
+    .p-message_pane__unread_banner__msg {
+      &:hover {
+        background: var(--accent);
+      }
+    }
+
+    .p-message_pane__unread_banner__close_icon {
+      &:hover {
+        background: var(--accent);
+      }
+    }
+  }
+
+  .p-all_unreads_header__header__sort_dropdown {
+    color: var(--text);
+  }
+
+  .p-unreads_view__jump_to_section_button {
+    color: var(--accent2);
+  }
+
+  .p-unreads_view__header--new {
+    background: var(--secondBg);
+  }
+
+  .p-unreads_view__header--was_marked--new {
+    background: var(--secondBg);
+    box-shadow: inset 0 -1px var(--active);
+    color: var(--text);
+  }
+
+  .p-unreads_simplification_coachmark__hero_container {
+    background-color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-unreads_simplification_coachmark__hero_container {
+    background-color: var(--accent);
+  }
+
+  .p-unreads_simplification_coachmark .c-coachmark__close {
+    color: var(--selectFg2);
+
+    &:hover {
+      background: var(--border);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-unreads_simplification_coachmark__content__description {
+    color: var(--text);
+  }
+
+  .p-unreads_simplification_coachmark.c-coachmark--refurbish:after {
+    border-right-color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-unreads_simplification_coachmark.c-coachmark--refurbish:after {
+    border-right-color: var(--accent);
+  }
+}

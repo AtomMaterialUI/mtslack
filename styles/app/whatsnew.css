@@ -1,0 +1,35 @@
+#mtslack {
+  .p-whats_new__item {
+    &:not(.p-whats_new__item_last) {
+      border-bottom: 1px solid var(--active);
+    }
+  }
+
+  .p-whats_new__date {
+    color: var(--text);
+  }
+
+  .p-whats_new__blue_dot {
+    color: var(--accent);
+  }
+
+  .p-whats_new_dialog__content:after {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-whats_new__notify {
+    color: var(--text);
+  }
+
+  .p-whats_new__entry {
+    border: 1px solid var(--active);
+
+    img {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-whats_new img {
+    border: 1px solid var(--active);
+  }
+}

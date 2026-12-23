@@ -1,0 +1,32 @@
+#mtslack {
+  .c-callout {
+    color: var(--primary);
+    background-color: var(--notif);
+  }
+
+  .c-menu_item__li--highlighted .c-callout,
+  .sk-client-theme--dark .c-callout {
+    color: var(--primary);
+    background-color: var(--notif);
+    box-shadow: inset 0 0 0 1px var(--notif);
+  }
+
+  .callout__G9Iwc {
+    background-color: var(--notif);
+    box-shadow: inset 0 0 0 1px var(--notif);
+    color: var(--primary);
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .c-menu_item__li--highlighted > :not(.p-ia4_create_menu__item) .callout__G9Iwc {
+    background-color: var(--notif);
+    box-shadow: inset 0 0 0 1px var(--notif);
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .callout__G9Iwc {
+    background-color: var(--notif);
+    box-shadow: inset 0 0 0 1px var(--notif);
+    color: var(--primary);
+  }
+}

@@ -1,0 +1,26 @@
+#mtslack {
+  .p-actionable_invitations__list {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-actionable_invitations__list_item_wrapper {
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  .p-actionable_invitations__list_item--shared-workspace-top-invite {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-actionable_invitations__badge {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}

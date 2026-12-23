@@ -1,0 +1,63 @@
+#mtslack {
+  .p-app_space {
+    background: var(--secondBg);
+  }
+
+  .p-app_space__subheader__helper {
+    color: var(--text);
+  }
+
+  .p-app_space_profile__info {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-app_space_profile__side__avatar {
+    img {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-app_space_profile__slash_commands {
+    border-top: 1px solid var(--active);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-app_space_profile__slash_command {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-app_space_profile__slash_command_desc {
+    color: var(--text);
+  }
+
+  .p-app_space_profile__screenshots {
+    border-top: 1px solid var(--active);
+    border-bottom: 1px solid var(--active);
+    background: var(--secondBg);
+  }
+
+  .p-app_space_profile__youtube_play_button {
+    .c-icon {
+      color: var(--button);
+    }
+  }
+
+  .p-app_space_profile__privacy_disclaimer {
+    color: var(--disabled);
+  }
+
+  .p-app_space_profile--focus {
+    box-shadow: 0 0 0 1px var(--accent),
+    0 0 0 5px var(--accentT);
+    color: var(--accent);
+  }
+
+  .p-app_space_profile__screenshots_item {
+    box-shadow: 0 0 0 1px var(--border);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--border),
+      0 4px 12px 0 #00000014;
+    }
+  }
+}

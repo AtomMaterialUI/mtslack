@@ -1,0 +1,15 @@
+#mtslack {
+  .p-huddle_participant_detail {
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+  }
+
+  .p-huddle_participant_detail__header {
+    box-shadow: 0 1px 0 0 var(--border);
+
+    .p-huddle_participant_detail__back_button,
+    .p-huddle_participant_detail__close_button {
+      color: var(--text);
+    }
+  }
+}

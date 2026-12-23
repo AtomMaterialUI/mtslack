@@ -1,0 +1,429 @@
+#mtslack {
+  .p-workspace__sidebar {
+    background: var(--contrast);
+
+    &:after {
+      background: var(--contrast);
+    }
+  }
+
+  .p-workspace__primary_view_body {
+    box-shadow: inset 1px 0 var(--active);
+
+    .c-joiner_launchpad {
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+  }
+
+  .p-workspace__primary_view_contents--members_overlay:before {
+    background: var(--overlay);
+  }
+
+  .sk-client-theme--dark .p-workspace__primary_view_body.c-joiner_launchpad {
+    background-color: var(--bg);
+  }
+
+  .p-workspace__primary_view_footer,
+  .workspace__primary_view_footer {
+    box-shadow: inset 1px 0 var(--secondBg);
+    background: var(--bg);
+  }
+
+  .p-workspace__input.p-message_input {
+    .ql-attachments,
+    .ql-files {
+      background: var(--secondBg);
+      box-shadow: 0 -1px 0 0 var(--primaryT);
+    }
+
+    &.p-message_input--focus-visible .p-message_input_field.focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+
+    .p-message_input_file_button {
+      color: var(--text);
+
+      &.p-message_input_file_button--active,
+      &:hover {
+        color: var(--selectFg2);
+        background: var(--green);
+      }
+    }
+
+    .p-message_input_field {
+      background: var(--contrast);
+      border-color: var(--button);
+
+      &.focus {
+        border-color: var(--primary);
+
+        ~ .p-message_input_file_button:not(:hover) {
+          border-color: var(--button);
+          color: var(--disabled);
+        }
+
+        ~ .p-texty_sticky_formatting_bar {
+          border-color: var(--primary);
+        }
+      }
+    }
+
+    &.p-message_input--dark {
+      .p-message_input_field {
+        border-color: var(--button);
+        background: var(--contrast);
+
+        .ql-composer-sticky {
+          border-color: var(--active);
+        }
+
+        &.focus {
+          border-color: var(--primaryT);
+
+          .ql-composer-sticky {
+            background: var(--bg);
+            border-color: var(--primary);
+          }
+
+          ~ .p-texty_sticky_formatting_bar {
+            border-color: var(--primary);
+          }
+        }
+      }
+
+      ::-moz-selection,
+      ::selection,
+      ::-moz-selection {
+        background-color: var(--selectBg);
+      }
+    }
+
+    &.p-message_input--attachments-visible
+    .c-texty_input__container:not(.c-texty_input__container--expanded):not(.c-texty_input--double_decker)
+    .ql-composer-sticky,
+    &.p-message_input--files-visible
+    .c-texty_input__container:not(.c-texty_input__container--expanded):not(.c-texty_input--double_decker)
+    .ql-composer-sticky {
+      background: var(--contrast);
+    }
+
+    &.p-message_input--attachments-visible .p-message_input_field:not(.c-texty_input--sticky_composer) {
+      .ql-attachments,
+      .ql-files {
+        box-shadow: 0 1px 0 0 var(--accent),
+        0 -1px 0 0 var(--accentT);
+      }
+    }
+
+    &.p-message_input--files-visible .p-message_input_field:not(.c-texty_input--sticky_composer) {
+      .ql-attachments,
+      .ql-files {
+        box-shadow: 0 1px 0 0 var(--accent),
+        0 -1px 0 0 var(--accentT);
+      }
+    }
+
+    .p-message_input__attachments,
+    .ql-attachments {
+      .p-composer_attachments__separator {
+        border-left: 1px solid var(--active);
+      }
+    }
+
+    &.ql-disabled {
+      background: var(--secondBg) !important;
+
+      .ql-composer-sticky {
+        background: var(--secondBg) !important;
+      }
+    }
+
+    &.p-message_input--day1:not(.p-message_input--disabled) {
+      .c-icon_button.c-texty_input__button--send {
+        background: var(--accentT);
+        color: var(--selectFg2);
+
+        &:hover {
+          color: var(--selectFg2);
+          background: var(--accent);
+        }
+      }
+
+      .c-texty_input .ql-placeholder {
+        color: var(--disabled);
+      }
+
+      .p-message_input_field {
+        border-color: var(--button);
+        box-shadow: 0 0 0 1px var(--button);
+        background: var(--contrast);
+
+        .ql-composer-sticky {
+          border-color: var(--button);
+        }
+      }
+
+      &.p-message_input--dark .p-message_input_field {
+        background: var(--contrast);
+      }
+    }
+  }
+
+  .p-workspace__input {
+    .ql-attachments,
+    .ql-files {
+      background: var(--secondBg);
+      box-shadow: 0 -1px 0 0 var(--primaryT);
+    }
+
+    &.p-message_input--focus-visible .p-message_input_field.focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+
+    .p-message_input_file_button {
+      color: var(--text);
+
+      &.p-message_input_file_button--active,
+      &:hover {
+        color: var(--selectFg2);
+        background: var(--green);
+      }
+    }
+
+    .p-message_input_field {
+      background: var(--contrast);
+      border-color: var(--button);
+
+      &.focus {
+        border-color: var(--primary);
+
+        ~ .p-message_input_file_button:not(:hover) {
+          border-color: var(--button);
+          color: var(--disabled);
+        }
+
+        ~ .p-texty_sticky_formatting_bar {
+          border-color: var(--primary);
+        }
+      }
+    }
+
+    &.p-message_input--dark {
+      .p-message_input_field {
+        border-color: var(--button);
+        background: var(--contrast);
+
+        .ql-composer-sticky {
+          border-color: var(--active);
+        }
+
+        &.focus {
+          border-color: var(--primaryT);
+
+          .ql-composer-sticky {
+            background: var(--bg);
+            border-color: var(--primary);
+          }
+
+          ~ .p-texty_sticky_formatting_bar {
+            border-color: var(--primary);
+          }
+        }
+      }
+
+      ::-moz-selection,
+      ::selection,
+      ::-moz-selection {
+        background-color: var(--selectBg);
+      }
+    }
+
+    &.p-message_input--attachments-visible
+    .c-texty_input__container:not(.c-texty_input__container--expanded):not(.c-texty_input--double_decker)
+    .ql-composer-sticky,
+    &.p-message_input--files-visible
+    .c-texty_input__container:not(.c-texty_input__container--expanded):not(.c-texty_input--double_decker)
+    .ql-composer-sticky {
+      background: var(--contrast);
+    }
+
+    &.p-message_input--attachments-visible .p-message_input_field:not(.c-texty_input--sticky_composer) {
+      .ql-attachments,
+      .ql-files {
+        box-shadow: 0 1px 0 0 var(--accent),
+        0 -1px 0 0 var(--accentT);
+      }
+    }
+
+    &.p-message_input--files-visible .p-message_input_field:not(.c-texty_input--sticky_composer) {
+      .ql-attachments,
+      .ql-files {
+        box-shadow: 0 1px 0 0 var(--accent),
+        0 -1px 0 0 var(--accentT);
+      }
+    }
+
+    .p-message_input__attachments,
+    .ql-attachments {
+      .p-composer_attachments__separator {
+        border-left: 1px solid var(--active);
+      }
+    }
+
+    &.ql-disabled {
+      background: var(--secondBg) !important;
+
+      .ql-composer-sticky {
+        background: var(--secondBg) !important;
+      }
+    }
+
+    &.p-message_input--day1:not(.p-message_input--disabled) {
+      .c-icon_button.c-texty_input__button--send {
+        background: var(--accentT);
+        color: var(--selectFg2);
+
+        &:hover {
+          color: var(--selectFg2);
+          background: var(--accent);
+        }
+      }
+
+      .c-texty_input .ql-placeholder {
+        color: var(--disabled);
+      }
+
+      .p-message_input_field {
+        border-color: var(--button);
+        box-shadow: 0 0 0 1px var(--button);
+        background: var(--contrast);
+
+        .ql-composer-sticky {
+          border-color: var(--button);
+        }
+      }
+
+      &.p-message_input--dark .p-message_input_field {
+        background: var(--contrast);
+      }
+    }
+  }
+
+  .ql-composer-sticky {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-workspace__secondary_view {
+    box-shadow: -2px 0 7px 0 rgba(0, 0, 0, 0.3);
+    background: var(--bg);
+    border-left: none;
+  }
+
+  .p-workspace__secondary_view:not(.p-workspace__secondary_view--primary_collapsed) {
+    border-left: 1px solid var(--border);
+  }
+
+  .p-workspace__boot_failure {
+    background: var(--secondBg);
+
+    pre {
+      background: var(--bg);
+    }
+  }
+
+  .p-workspace__boot_failure_icon {
+    &:before {
+      color: var(--text);
+    }
+  }
+
+  .p-workspace__boot_failure_description {
+    background-color: var(--bg);
+  }
+
+  .p-workspace--context-pane-collapsed {
+    grid-template-columns: 260px auto !important;
+  }
+
+  .p-workspace--context-pane-expanded {
+    grid-template-columns: 260px auto 512px !important;
+  }
+
+  .p-workspace_row_item__domain {
+    color: var(--text);
+  }
+
+  .p-workspace_row_item__icon--inactive {
+    .p-workspace_row_item__text {
+      color: var(--text);
+    }
+  }
+
+  .p-get_started_confirmation_code__hint {
+    color: var(--disabled);
+  }
+
+  .p-add_workspace_item__icon {
+    background-color: var(--bg);
+  }
+
+  .p-get_started_confirmation_code__hint--gov_slack,
+  .p-get_started_confirmation_code__open--gov_slack .p-get_started__email_app_link {
+    color: var(--selectFg2);
+  }
+
+  .p-workspace__primary_view_footer--float {
+    background: var(--bg);
+  }
+
+  .p-workspace_banner__download_ia4 {
+    background-color: var(--notif);
+    color: var(--fg);
+
+    .p-workspace_banner__download_content_download_button {
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+  }
+
+  .sk-client-theme--dark .p-workspace_banner__download_ia4 .p-workspace_banner__download_content_download_button {
+    background-color: var(--notif);
+    border-color: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-workspace_banner__download_ia4 .c-banner__close.c-icon_button {
+    color: var(--fg);
+  }
+
+  .p-workspace__primary_view--inset {
+    background-color: var(--contrast);
+
+    .p-workspace__primary_view_contents {
+      background-color: var(--bg);
+      outline: 1px solid var(--active);
+    }
+
+    .c-tabs__tab_menu {
+      background-color: var(--bg);
+    }
+  }
+
+  .p-workspace__secondary_view--inset {
+    background-color: var(--contrast);
+
+    .p-workspace__secondary_view_contents--inset {
+      background-color: var(--bg);
+      border-left: 1px solid var(--active);
+      box-shadow: 1px 1px 0 0 var(--active),
+      0 -1px 0 0 var(--active);
+    }
+  }
+
+  .p-ent_entity_icon:after {
+    box-shadow: inset 0 0 0 1px var(--overlay);
+  }
+}

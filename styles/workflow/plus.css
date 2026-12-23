@@ -1,0 +1,24 @@
+#mtslack {
+  .button__2EzTd61,
+  .dot__3sIOqNI {
+    border: 2px solid var(--active);
+  }
+
+  .button__2EzTd61 {
+    background-color: var(--button);
+
+    &:focus,
+    &:hover {
+      background-color: var(--hl);
+    }
+
+    &:focus + .line__m1GhbtL,
+    &:hover + .line__m1GhbtL {
+      background-color: var(--accent);
+    }
+  }
+
+  .dot__3sIOqNI {
+    background-color: var(--hl);
+  }
+}

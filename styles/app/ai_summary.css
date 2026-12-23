@@ -1,0 +1,23 @@
+#mtslack {
+  .p-ai_summary_thread_separator_pill {
+    background-color: var(--button);
+    box-shadow: 0 0 0 1px var(--border);
+    color: var(--fg);
+
+    &.p-ai_summary_thread_separator_pill--in_progress {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-ai_summary_header_subtitle__permalink {
+    &:focus,
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .p-ai_summary_header_subtitle__channel_name {
+    color: var(--text);
+  }
+}

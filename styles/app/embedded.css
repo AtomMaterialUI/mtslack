@@ -1,0 +1,295 @@
+#mtslack {
+  .p-embedded_link_editor__edit_view__footer .p-embedded_link_editor__edit_view__cancel_button {
+    color: var(--fg);
+  }
+
+  .p-embedded_message_header__secondary {
+    color: var(--text) !important;
+
+    .p-embedded_message_header__secondary__inline_channel_link {
+      color: var(--text) !important;
+    }
+  }
+
+  .p-embedded_section_menu {
+    .c-base_entity__text {
+      color: var(--fg);
+    }
+
+    .c-menu_item__button.selected:not(.c-menu_item__button--highlighted) {
+      .c-menu_item__icon,
+      .c-menu_item__label {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .p-embedded_section_menu--report-menu-item.c-menu_item__button--highlighted {
+    background-color: var(--hl);
+  }
+
+  .p-embedded_video_unfurl {
+    .p-media_viewer__video::cue {
+      font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+    }
+  }
+
+  .p-file_loading_state__content {
+    background-color: var(--contrast);
+    border-top: 1px solid var(--active);
+  }
+
+  .p-embedded_file_unfurl__audio .p-embedded_file_unfurl__audio__transcript {
+    background-color: var(--excluded);
+  }
+
+  .p-embedded_file_unfurl_placeholder .p-embedded_file_unfurl_placeholder__subtitle {
+    color: var(--text);
+  }
+
+  .p-embedded_user_profile_unfurl__secondary {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-embedded_ui_card_container {
+    box-shadow: none;
+
+    &.c-card_container--active {
+      box-shadow: none;
+    }
+  }
+
+  .p-embedded_no_access_canvas_unfurl {
+    border-top: 1px solid var(--border);
+
+    .p-unfurl_content__text {
+      color: var(--text);
+    }
+
+    &.p-embedded_no_access_canvas_unfurl--hovercard {
+      .p-canvas__preview {
+        background-color: var(--bg);
+      }
+
+      .p-unfurl_content__text {
+        color: var(--fg);
+      }
+
+      .p-unfurl_content__footer .c-button {
+        color: var(--bg);
+      }
+    }
+  }
+
+  .p-embedded_canvas_unfurl_filter {
+    background-color: var(--secondBg);
+  }
+
+  .p-embedded_canvas_unfurl__container {
+    .p-embedded_canvas_unfurl {
+      border-top: 1px solid var(--border);
+    }
+
+    &.p-embedded_canvas_unfurl__container--with_fade:after {
+      background: linear-gradient(180deg, var(--bg) 0, transparent 100%);
+    }
+  }
+
+  .p-embedded_message_unfurl__container {
+    &.p-embedded_message_unfurl__container--ephemeral {
+      background: var(--excluded);
+    }
+  }
+
+  .sk-client-theme--dark .p-embedded_message_unfurl__container.p-embedded_message_unfurl__container--ephemeral {
+    background: var(--excluded);
+    border: 1px solid var(--excluded);
+  }
+
+  .p-embedded_message_unfurl__channel_footer .p-embedded_message_unfurl__channel_footer__file_entity {
+    color: var(--text);
+
+    .c-icon--filetype-tiny:before {
+      color: var(--text);
+    }
+  }
+
+  .p-embedded_message_unfurl__missing_member {
+    background: var(--button);
+  }
+
+  .p-embedded_message_unfurl__container .p-embedded_message_content.p-embedded_message_content--private {
+    background-color: var(--secondBg);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-embedded_unfurl_header__header {
+    border-bottom: 1px solid var(--border);
+
+    &:hover {
+      .c-timestamp__label,
+      .p-embedded_unfurl_header__timestamp_link {
+        color: var(--accent);
+      }
+    }
+  }
+
+  .p-embedded_unfurl_header__missing_member {
+    background: var(--excluded);
+  }
+
+  .p-embedded_unfurl_header__header_secondary {
+    color: var(--text);
+  }
+
+  .p-embedded_unfurl_header__timestamp_link {
+    color: var(--accent2);
+
+    .c-timestamp__label {
+      color: var(--text);
+    }
+  }
+
+  .p-embedded_unfurl_header__source_entity__title {
+    color: var(--fg);
+  }
+
+  .p-embedded_unfurl_header__source_entity__subtitle {
+    color: var(--text);
+  }
+
+  .p-embedded_public_link_unfurl__thumb {
+    border-left: 1px solid var(--border);
+  }
+
+  [lang] .p-embedded_public_link_unfurl__text {
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .p-embedded_public_link_unfurl__source_entity__icon.p-embedded_public_link_unfurl__source_entity__icon--align_bottom {
+    background-color: var(--overlay);
+  }
+
+  .p-embedded_public_link_unfurl__source_entity__title {
+    color: var(--fg);
+
+    &.p-embedded_public_link_unfurl__source_entity__title--on_hover {
+      color: var(--accent);
+    }
+  }
+
+  .p-embedded_public_link_unfurl__source_entity__bottom_right,
+  .p-embedded_public_link_unfurl__source_entity__source,
+  .p-embedded_public_link_unfurl__source_entity__subtitle {
+    color: var(--text);
+  }
+
+  .p-embedded_expand_more_button_container {
+    border-top: 1px solid var(--border);
+
+    &:hover {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-embedded_expand_more_button_container_show_more_button {
+    color: var(--accent);
+  }
+
+  .p-embedded_generic_pins__header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-embedded_generic_pins__message--expanded {
+    .p-embedded_generic_pins__item {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  .p-embedded_generic_pins__message--collapsed_two {
+    box-shadow: 0 0 0 1px var(--contrast),
+    0 4px 0 var(--bg),
+    0 4px 0 1px var(--contrast);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--contrast),
+      0 4px 0 var(--bg),
+      0 4px 0 1px var(--contrast);
+    }
+  }
+
+  .p-embedded_generic_pins__message--collapsed_three {
+    box-shadow: 0 0 0 1px var(--contrast),
+    0 4px 0 var(--bg),
+    0 5px 0 var(--contrast),
+    0 8px 0 var(--bg),
+    0 8px 0 1px var(--contrast);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--contrast),
+      0 4px 0 var(--bg),
+      0 5px 0 var(--contrast),
+      0 8px 0 var(--bg),
+      0 8px 0 1px var(--contrast);
+    }
+  }
+
+  .p-embedded_generic_pins__collapse,
+  .p-embedded_generic_pins__title {
+    color: var(--fg);
+  }
+
+  .p-embedded_workflow_template_entity .p-embedded_workflow_template_entity__icon {
+    background-color: var(--notif);
+    color: var(--selectFg2);
+  }
+
+  .p-embedded_sample_content_template .p-embedded_sample_content_template__content__button {
+    .p-embedded_sample_content_template__icon {
+      background-color: var(--contrast);
+      color: var(--fg);
+    }
+
+    .p-embedded_sample_content_template__title {
+      color: var(--fg);
+    }
+
+    .p-embedded_sample_content_template__content {
+      color: var(--text);
+    }
+  }
+
+  .p-embedded_workflow_template {
+    background-color: var(--bg);
+  }
+
+  .p-embedded_canvas_hovercard .p-embedded_canvas_hovercard__last_editor_banner {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-embedded_unfurl_in_hovercard__link_preview__body {
+    .p-embedded_public_link_unfurl__source_entity .p-embedded_public_link_unfurl__source_entity__source {
+      color: var(--fg);
+    }
+  }
+
+  .p-embedded_file_hovercard .p-embedded_file_hovercard__preview {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-embedded_file_hovercard__audio_preview__play_icon {
+    color: var(--selectFg2);
+  }
+
+  .p-inline_placeholder_edit_form {
+    background-color: var(--bg);
+
+    .p-inline_placeholder_edit_form__input_label .c-label__text {
+      color: var(--fg);
+    }
+  }
+}

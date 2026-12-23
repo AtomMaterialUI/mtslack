@@ -1,0 +1,34 @@
+#mtslack {
+  .p-setup_tada_coachmark {
+    box-shadow: 0 0 0 1px var(--contrast),
+    0 18px 48px 0 var(--contrast);
+  }
+
+  .p-setup_tada_coachmark__header {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-setup_tada_coachmark__header_channel {
+    background: var(--active);
+    color: var(--accent2);
+  }
+
+  .p-setup_tada_coachmark__button {
+    color: var(--selectFg2);
+    background-color: var(--accentT);
+
+    &:active,
+    &:hover {
+      background-color: var(--accent);
+    }
+
+    &[disabled] {
+      background-color: var(--button);
+      color: var(--disabled);
+    }
+  }
+
+  .p-setup_tada_coachmark__ReactModal__Body--open .p-workspace__primary_view_contents:before {
+    background: var(--overlay);
+  }
+}

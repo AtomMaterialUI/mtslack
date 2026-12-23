@@ -1,0 +1,107 @@
+#mtslack {
+  .p-calendar_view {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-calendar_view__header_today_button:hover {
+    background-color: var(--hl);
+  }
+
+  .p-calendar_view__date_container {
+    border: 1px solid var(--border);
+  }
+
+  .p-calendar_view__date--dragging-over {
+    background-color: var(--tree);
+  }
+
+  .p-calendar_view__date--weekend {
+    background-color: var(--bg);
+  }
+
+  .p-calendar_view__date_header--today {
+    background: var(--active);
+    color: var(--selectFg2);
+  }
+
+  .p-calendar_view__date_header--other_month {
+    color: var(--text);
+  }
+
+  .p-calendar_view__date_record_name {
+    background-color: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+
+    &:hover {
+      background-color: var(--tree);
+    }
+  }
+
+  .p-calendar_view__date_record_name--dragging {
+    background-color: var(--tree);
+    box-shadow: 0 0 0 1px var(--border),
+    0 4px 12px 0 #00000014;
+  }
+
+  .p-calendar_header {
+    .p-calendar_header__navigation i:hover {
+      background-color: var(--button);
+      color: var(--selectFg2);
+    }
+
+    .p-calendar_header__date_section {
+      color: var(--accent2);
+    }
+  }
+
+  .p-calendar_event {
+    border: 1px solid var(--accent);
+
+    &.p-calendar_event__accepted {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    &.p-calendar_event__not_accepted {
+      background-color: var(--selectFg2);
+      color: var(--accent);
+    }
+
+    &.p-calendar_event__needs_action {
+      background-color: var(--selectFg2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    &.p-calendar_event__rsvp_none {
+      background-color: var(--excluded);
+      border-color: var(--excluded);
+      color: var(--selectFg2);
+    }
+
+    &.p-calendar_event__past {
+      background-color: var(--excluded);
+      border: 1px solid var(--excluded);
+      color: var(--text);
+    }
+  }
+
+  .p-calendar_event_current_time {
+    .p-calendar_event_current_time_circle {
+      background-color: var(--accent);
+    }
+
+    .p-calendar_event_current_time_line {
+      border: 1px solid var(--accent);
+    }
+  }
+
+  .p-calendar_day {
+    color: var(--text);
+  }
+
+  .p-calendar_day__hour_block--event_section {
+    border-bottom: 1px solid var(--active);
+  }
+}

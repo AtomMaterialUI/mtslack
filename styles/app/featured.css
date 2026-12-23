@@ -1,0 +1,30 @@
+#mtslack {
+  .p-featured_contact_card {
+    background-color: var(--bg);
+
+    &:active,
+    &:hover {
+      filter: brightness(97%);
+    }
+  }
+
+  .p-featured_contact_card__email {
+    color: var(--text);
+  }
+
+  .p-featured_contact_card__primary_button {
+    box-shadow: 0 0 0 1px var(--border);
+
+    &:active,
+    &:focus,
+    &:hover {
+      background-color: initial;
+    }
+
+    &:active,
+    &:hover {
+      box-shadow: 0 0 0 1px var(--border),
+      0 1px 3px 0 #00000014;
+    }
+  }
+}

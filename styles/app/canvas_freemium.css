@@ -1,0 +1,13 @@
+#mtslack {
+  .p-canvas_freemium_banner {
+    background-color: var(--notif);
+
+    &.p-canvas_freemium_banner--bordered {
+      box-shadow: 0 1px 0 0 var(--border);
+    }
+  }
+
+  .sk-client-theme--dark .p-canvas_freemium_banner {
+    background-color: var(--notif);
+  }
+}

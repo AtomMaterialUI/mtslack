@@ -1,0 +1,87 @@
+#mtslack {
+  .p-huddle_alert__content {
+    background-color: var(--notif);
+    color: var(--selectFg2);
+  }
+
+  .p-huddle_activity__border {
+    box-shadow: 0 0 0 2.5px var(--active) inset;
+  }
+
+  .p-huddle_activity__headset_container {
+    border: 1px solid var(--active);
+  }
+
+  .p-huddle_activity__headset {
+    fill: var(--fg);
+  }
+
+  .p-huddle_activity__headset_container--active {
+    background-color: var(--primary);
+  }
+
+  .p-huddle_alert {
+    background-color: var(--notif);
+
+    .p-huddle_mic_icon__microphone--slash {
+      color: var(--text);
+    }
+  }
+
+  .p-huddle_sidebar_footer__container--always_on_exp .p-huddle_activity__border {
+    box-shadow: 0 0 0 1.5px var(--primaryT) inset;
+  }
+
+  .p-huddle_activity__headset_icon {
+    background: var(--contrast);
+    color: var(--fg);
+  }
+
+  .p-huddle_activity--active .p-huddle_activity__headset_icon {
+    background: var(--active);
+    color: var(--selectFg2);
+  }
+
+  .p-huddle_activity__headset_icon--invert {
+    background: var(--contrast);
+    color: var(--fg);
+  }
+
+  .p-huddle_activity--active .p-huddle_activity__headset_icon--invert {
+    background: var(--active);
+    color: var(--selectFg2);
+  }
+
+  .p-huddle_activity__antenna_icon--invert {
+    background: var(--contrast);
+  }
+
+  .p-huddle_activity__text {
+    color: var(--fg);
+  }
+
+  .p-huddle_activity--always-on-exp .p-huddle_activity__text {
+    color: var(--fg);
+  }
+
+  .p-huddle_activity__subtext {
+    color: var(--text);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-huddle_activity--always-on-exp .p-huddle_activity__subtext {
+    color: var(--text);
+  }
+
+  .p-huddle_activity--invert .p-huddle_activity__subtext {
+    color: var(--text);
+  }
+
+  .p-huddle_activity--active .p-huddle_activity__subtext,
+  .p-huddle_activity--always-on-exp.p-huddle_activity--active .p-huddle_activity__subtext {
+    color: var(--fg);
+  }
+}

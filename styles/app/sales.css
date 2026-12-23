@@ -1,0 +1,281 @@
+#mtslack {
+  .p-sales_home_header__connection {
+    color: var(--text);
+  }
+
+  .p-sales_today__container {
+    background-color: var(--secondBg);
+  }
+
+  .p-sales_today__title_header {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-sales_today__feed_item__card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-sales_today__feed_item__unread_dot {
+    background-color: var(--accent);
+  }
+
+  .p-sales_today__feed_item__opp_hover_card .c-card__header,
+  .p-sales_today__feed_item__opp_hover_card_avatar .c-base_icon {
+    background-color: var(--bg);
+  }
+
+  .p-sales_today__feed_item__opp_hover_card_details_label {
+    color: var(--text);
+  }
+
+  .p-sales_today__feed_item__opp_hover_card_stage_details_pill {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .p-sales_insights {
+    background-color: var(--contrast);
+  }
+
+  .sk-client-theme--dark .p-sales_insights_metric,
+  .p-sales_insights_metric {
+    background-color: var(--secondBg);
+    border: 1px solid var(--active);
+  }
+
+  .sk-client-theme--dark .p-sales_insights_metric {
+    &:hover {
+      background-color: var(--hl);
+      border-color: var(--primary);
+    }
+  }
+
+  .p-sales_insights_metric {
+    &:hover {
+      background-color: var(--hl);
+      border-color: var(--primary);
+    }
+  }
+
+  .p-sales_insights_metric_actions_menu,
+  .p-sales_insights_metric_report_url {
+    color: var(--text);
+  }
+
+  .p-sales_insights_metric_actions_menu:hover,
+  .p-sales_insights_metric_report_url:hover {
+    background-color: var(--hl);
+    color: var(--selectFg2);
+  }
+
+  .p-sales_insights_metric_value {
+    &.p-sales_insights_metric_value--job_running,
+    &.p-sales_insights_metric_value--loading,
+    &.p-sales_insights_metric_value--request_limit_exceeded {
+      color: var(--text);
+    }
+  }
+
+  .p-sales_insights_metric_last_updated {
+    color: var(--text);
+  }
+
+  .sk-client-theme--dark .p-sales_insights_add_insights,
+  .p-sales_insights_add_insights {
+    background-color: var(--button);
+    border: 1px solid var(--button);
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-sales_insights_add_insights {
+    &:hover {
+      background-color: var(--hl);
+      border-color: var(--hl);
+    }
+  }
+
+  .p-sales_insights_add_insights {
+    &:hover {
+      background-color: var(--hl);
+      border-color: var(--hl);
+    }
+  }
+
+  .p-sales_insights_add_edit_insights_form #salesforceReportId_label_id .c-label__subtext {
+    color: var(--fg);
+  }
+
+  .p-sales_onboarding__coachmark__hero {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-sales_onboarding__page__link .p-channel_sidebar__callout {
+    background-color: var(--notif);
+  }
+
+  .p-ia4_client--theming .p-sales_onboarding__page__link .p-channel_sidebar__callout {
+    background-color: var(--notif);
+  }
+
+  .p-sales_onboarding__coachmark.c-coachmark--right {
+    &:after,
+    &:before {
+      border-right-color: var(--accent);
+    }
+  }
+
+  .p-sales_onboarding__card {
+    border: 1px solid var(--active);
+  }
+
+  .p-sales_onboarding__card--expanded {
+    border: 2px solid var(--accent);
+  }
+
+  .p-sales_onboarding__card--completed {
+    background-color: var(--secondBg);
+  }
+
+  .p-sales_onboarding__card__title--completed {
+    color: var(--disabled);
+  }
+
+  .p-sales_notifications_page {
+    background-color: var(--secondBg);
+  }
+
+  .p-sales_notifications__my_notifications__table {
+    border: 1px solid var(--border);
+  }
+
+  .p-sales_notifications__select_notification_type__container {
+    background-color: var(--secondBg);
+  }
+
+  .p-sales_notifications__select_notification_type__section {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-sales_notifications__select_notification_type__section_header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-sales_notifications__select_notification_type__section_title {
+    color: var(--primary);
+  }
+
+  .p-sales_notifications__select_notification_type_button {
+    background-color: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-sales_notifications__select_notification_type_button__legacy {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+
+    &:hover:not(:focus) {
+      box-shadow: 0 1px 5px #00000014;
+    }
+  }
+
+  .p-sales_notifications__select_notification_type_button__details,
+  .p-sales_notifications__workflow_header__description {
+    color: var(--text);
+  }
+
+  .p-sales_notifications__workflow__preview {
+    border: 1px solid var(--border);
+  }
+
+  .p-sales_notifications__workflow__preview__title {
+    color: var(--text);
+  }
+
+  .p-sales_notifications__workflow__form__advanced_options__spinner {
+    background-color: var(--secondBg);
+    border: 1px solid var(--active);
+  }
+
+  .p-sales_notifications__workflow__form__advanced_options__fields {
+    background-color: var(--button);
+    border: 1px solid var(--border);
+  }
+
+  .p-sales_notifications__workflow__form__advanced_options__readonly_field {
+    .c-input_text,
+    .c-select_input__content {
+      color: var(--text);
+    }
+
+    .p-sales_notifications__workflow__form__advanced_options__field__inputs__operator .c-select_button--disabled {
+      background-color: var(--excluded);
+      border-color: var(--excluded);
+    }
+  }
+
+  .p-sales_notifications__workflow__form__advanced_options__field__input__tokenized--invalid .c-multi_select_input {
+    border-color: var(--accent);
+
+    &:focus,
+    &:focus-within {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+  }
+
+  .p-sales_admin_page .c-tabs__tab.c-tabs__tab--disabled {
+    color: var(--disabled);
+
+    &:active {
+      color: var(--disabled);
+    }
+  }
+
+  .p-sales_admin__menu {
+    border-right: 1px solid var(--border);
+  }
+
+  .p-sales_admin__panel {
+    background-color: var(--secondBg);
+  }
+
+  .p-sales_admin__panel_sections_container {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-sales_admin__panel_sections_container--filled {
+    background-color: var(--active);
+  }
+
+  .p-sales_admin__panel_section:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-sales_admin__connect_section__status--synced {
+    background-color: var(--active);
+    color: var(--green);
+  }
+
+  .p-sales_admin__connect_section__status--connected {
+    background-color: var(--active);
+    color: var(--primary);
+  }
+
+  .p-sales_admin__connect_section__status--error {
+    background-color: var(--active);
+    color: var(--red);
+  }
+
+  .p-sales_admin__connect_section__url,
+  .p-sales_admin__organization_section__domain,
+  .p-sales_admin__organization_section__info,
+  .p-sales_admin__opportunity_section__details {
+    color: var(--text);
+  }
+}

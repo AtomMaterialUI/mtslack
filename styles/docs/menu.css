@@ -1,0 +1,18 @@
+#mtslack {
+  .p-docs_action_menu .c-menu_item__button--danger .c-menu_item__description {
+    color: var(--text);
+  }
+
+  .p-docs_action_menu .c-menu_item__button--danger.c-menu_item__button--highlighted,
+  .p-docs_action_menu .c-menu_item__button--danger.c-menu_item__button--highlighted:link,
+  .p-docs_action_menu .c-menu_item__button--danger.c-menu_item__button--highlighted:visited {
+    color: var(--selectFg2);
+    background-color: var(--red);
+  }
+
+  .p-docs_action_menu .c-menu_item__button--danger.c-menu_item__button--highlighted .c-menu_item__description,
+  .p-docs_action_menu .c-menu_item__button--danger.c-menu_item__button--highlighted:link .c-menu_item__description,
+  .p-docs_action_menu .c-menu_item__button--danger.c-menu_item__button--highlighted:visited .c-menu_item__description {
+    color: var(--selectFg2);
+  }
+}

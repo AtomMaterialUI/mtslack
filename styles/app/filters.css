@@ -1,0 +1,51 @@
+#mtslack {
+  .c-filter_input {
+    background-color: var(--contrast);
+    border: 1px solid var(--button);
+    color: var(--fg);
+
+    &:hover {
+      border-color: var(--primary);
+    }
+
+    &.c-filter_input--active {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+  }
+
+  .c-filter_input__input[type='text']::placeholder {
+    color: var(--disabled);
+  }
+
+  .c-filter_input__input[type='text'] {
+    &::-webkit-input-placeholder,
+    &:-moz-placeholder,
+    &::-moz-placeholder,
+    &:-ms-input-placeholder,
+    &::-webkit-input-placeholder,
+    &::-moz-placeholder,
+    &::-ms-input-placeholder,
+    &::placeholder {
+      color: var(--disabled);
+    }
+
+    &[placeholder] {
+      color: var(--disabled);
+    }
+  }
+
+  .c-filter_input__reset_button {
+    color: var(--disabled);
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+}

@@ -1,0 +1,45 @@
+#mtslack {
+  .p-directory_buttons {
+    color: var(--disabled);
+
+    .p-directory_button {
+      color: var(--accent2);
+
+      &:disabled {
+        color: var(--disabled);
+      }
+    }
+  }
+
+  .p-invite_type_select_option_label_description {
+    color: var(--fg);
+  }
+
+  .p-guest_expiration_select--custom_expiration {
+    border: 1px solid var(--active);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+  }
+
+  .p-guest_expiration_select--description {
+    color: var(--text);
+  }
+
+  .p-reason_for_request--description {
+    color: var(--fg);
+  }
+}

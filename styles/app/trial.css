@@ -1,0 +1,391 @@
+#mtslack {
+  .p-trial_modal_content_row_item__subtitle {
+    color: var(--text);
+  }
+
+  .p-trial_modal_content_row_item__title {
+    color: var(--fg);
+  }
+
+  .p-trial_modal__icon_container {
+    background-color: var(--notif);
+
+    > i {
+      color: var(--accent);
+    }
+  }
+
+  .p-trial_modal__icon_container--warning_high {
+    background-color: var(--excluded);
+  }
+
+  .p-trial_modal__icon_container--warning_medium {
+    background-color: var(--excluded);
+  }
+
+  .p-trial_modal__icon_container--warning_high > i {
+    color: var(--red);
+  }
+
+  .p-trial_modal__icon_container--warning_medium > i {
+    color: var(--orange);
+  }
+
+  .p-trial_awareness_modal__img_text {
+    color: var(--text);
+  }
+
+  .p-trial_message_limit_header {
+    color: var(--fg);
+    background-color: var(--secondBg);
+    border-color: var(--accent);
+  }
+
+  .p-trial_message_limit_header__icon {
+    color: var(--accent);
+  }
+
+  .p-trial_message_limit_header a {
+    color: var(--accent2);
+  }
+
+  .p-trial_persistent_banner__container {
+    background-color: var(--notif);
+    box-shadow: 0 0 0 1px var(--active);
+  }
+
+  .p-trials_alert {
+    background-color: var(--notif);
+    border: 1px solid var(--accent);
+
+    > i {
+      color: var(--accent);
+
+      &.c-alert__icon {
+        color: var(--accent);
+      }
+    }
+  }
+
+  .p-trials_gold_color {
+    color: var(--yellow);
+  }
+
+  .p-trials_notification {
+    border-top: 5px solid var(--accent);
+
+    &.p-global_banner {
+      border-top: 5px solid var(--accent);
+    }
+  }
+
+  .p-trial_awareness_modal__secondary_cta {
+    color: var(--text);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-new_year_discount_offer_start_modal .c-sk-modal__close_button.c-icon_button--light {
+    color: var(--fg);
+
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-trial_seven_days_left_banner__alert {
+    background-color: var(--bg);
+  }
+
+  .p-new_year_discount_offer_banner__subtitle,
+  .p-new_year_discount_offer_banner__title {
+    color: var(--primary);
+  }
+
+  .p-client_footer__icon {
+    color: var(--yellow);
+  }
+
+  .p-client_footer__trial_awareness {
+    background-color: var(--notif);
+    color: var(--fg);
+
+    .c-icon_button--dark,
+    .c-icon_button--light {
+      color: var(--fg);
+
+      &:hover {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .p-trials_alert--v2 {
+    border-color: var(--border);
+  }
+
+  .sk-client-theme--dark {
+    .p-trials_alert--v2 {
+      background-color: var(--notif);
+      border-color: var(--border);
+    }
+
+    .p-trials_alert > i {
+      color: var(--primary);
+
+      &.c-alert__icon {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .p-trial_slack_connect_awareness_modal_content__subtitle {
+    color: var(--fg);
+  }
+
+  .p-trial_slack_connect_awareness_modal_content__nav_btn,
+  .p-trial_slack_connect_awareness_modal_content__nav_btn--next {
+    color: var(--fg);
+    background-color: var(--bg);
+  }
+
+  .p-trial_slack_connect_awareness_modal_content__nav_btn--prev {
+    color: var(--fg);
+    background-color: var(--bg);
+  }
+
+  .p-trial_slack_connect_awareness_modal_content__dots_container {
+    color: var(--fg);
+  }
+
+  .p-trial_slack_connect_awareness_modal_content__dot_icon--selected {
+    color: var(--selectFg2);
+  }
+
+  .p-trial_slack_connect_awareness_modal__light_bg .c-sk-modal__close_button.c-icon_button--light {
+    color: var(--fg);
+
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-trial_slack_connect_awareness_modal__invite_users_content_title {
+    background-color: var(--notif);
+  }
+
+  .p-trial_slack_connect_awareness_modal__wait_for_admins_content_title {
+    background-color: var(--notif);
+  }
+
+  .p-trial_slack_connect_awareness_modal__get_to_work_content_title {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-trial_search_message_limit_header__icon {
+    color: var(--primary);
+  }
+
+  .p-trial_search_message_limit_header a {
+    color: var(--accent2);
+  }
+
+  .sk-client-theme--dark .p-message_limit_trial_offer_banner__icon {
+    color: var(--primary);
+  }
+
+  .p-trial_modal_coachmark {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-trial_modal_coachmark {
+    background-color: var(--notif);
+    border-top: 1px solid var(--active);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-trial_modal_coachmark:before {
+    background: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-trial_modal_coachmark:before {
+    border-right: 1px solid var(--active);
+    border-bottom: 1px solid var(--active);
+    background: var(--notif);
+  }
+
+  .p-trial_modal_coachmark__icon {
+    color: var(--primary);
+  }
+
+  .p-trial_modal_coachmark__label {
+    color: var(--text);
+  }
+
+  .p-trial_modal_coachmark__heading {
+    color: var(--fg);
+  }
+
+  .p-survey_cancellation__option_label_subtext {
+    color: var(--text);
+  }
+
+  .p-slack_connect_dm_trial_admin_coachmark_content {
+    background-color: var(--notif);
+    border: 1px solid var(--active);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_trial_admin_coachmark_content {
+    background-color: var(--notif);
+    border-color: var(--active);
+  }
+
+  .p-slack_connect_dm_trial_admin_coachmark_content--left:before {
+    border-left-color: var(--active);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_trial_admin_coachmark_content--left:before {
+    border-left-color: var(--active);
+  }
+
+  .p-slack_connect_dm_trial_admin_coachmark_content--left:after {
+    border-left-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_trial_admin_coachmark_content--left:after {
+    border-left-color: var(--active);
+  }
+
+  .p-slack_connect_dm_trial_admin_coachmark_content__message_body {
+    color: var(--text);
+  }
+
+  .p-slack_connect_dm_trial_admin_coachmark_content__icon {
+    color: var(--primary);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_trial_admin_coachmark_content__icon {
+    color: var(--primary);
+  }
+
+  .p-trial_slack_connect_hub_trial_offer_banner {
+    background: var(--bg);
+    border: 1px solid var(--active);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-trial_slack_connect_hub_trial_offer_banner__description {
+    color: var(--text);
+  }
+
+  .p-trial_slack_connect_hub_in_trial_learn_more_banner {
+    background: var(--bg);
+    border: 1px solid var(--active);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-trial_slack_connect_hub_in_trial_learn_more_banner__description {
+    color: var(--text);
+  }
+
+  .p-trial_modal_coachmark__popup {
+    border: 1px solid var(--accent);
+
+    &:before {
+      border-top-color: var(--accent);
+    }
+  }
+
+  .sk-client-theme--dark .p-trial_modal_coachmark__popup:before {
+    border-top-color: var(--accentT);
+  }
+
+  .p-trial_modal_coachmark__popup:after {
+    border-top-color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-trial_modal_coachmark__popup:after {
+    border-top-color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-trial_modal_coachmark__inline:before {
+    border-right: 1px solid var(--accentT);
+    border-bottom: 1px solid var(--accentT);
+    background: var(--notif);
+  }
+
+  .p-slack_connect_dm_trial_admin_coachmark_content--top-right:before {
+    border-bottom-color: var(--accentT);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_trial_admin_coachmark_content--top-right:before {
+    border-bottom-color: var(--accentT);
+  }
+
+  .p-slack_connect_dm_trial_admin_coachmark_content--top-right:after {
+    border-bottom-color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-slack_connect_dm_trial_admin_coachmark_content--top-right:after {
+    border-bottom-color: var(--accent);
+  }
+
+  .p-limited_history_countdown__link {
+    color: var(--accent2);
+  }
+
+  .p-limited_history_countdown__link--highlighted {
+    color: var(--selectFg2);
+  }
+
+  .p-create_bstw_workspace_menu_item .p-create_bstw_workspace_menu_item__link {
+    color: var(--accent2);
+  }
+
+  .p-create_bstw_workspace_menu_item:not(.p-create_bstw_workspace_menu_item--highlighted) {
+    background: var(--bg);
+  }
+
+  .p-create_bstw_workspace_menu_item--highlighted .p-create_bstw_workspace_menu_item__link {
+    color: var(--selectFg2);
+  }
+
+  .p-trial_entry_point_modal__footer_text {
+    color: var(--text);
+  }
+
+  .p-trial_entry_point_modal__speedbump {
+    background-color: var(--notif);
+  }
+
+  .p-trial_entry_point_modal__speedbump .c-modal_speed_bump_content {
+    background-color: inherit;
+  }
+
+  .sk-client-theme--dark .p-trial_entry_point_modal__speedbump {
+    background-color: var(--notif);
+  }
+
+  .p-trial_entry_point_modal__speedbump_icon {
+    color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-trial_entry_point_modal__speedbump_icon {
+    color: var(--accent);
+  }
+
+  .p-trial_feature_tooltip__pro_badge {
+    color: var(--selectFg2);
+  }
+}

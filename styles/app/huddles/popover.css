@@ -1,0 +1,50 @@
+#mtslack {
+  .p-huddle_popover_footer_controls__secondary_btn {
+    background: var(--button);
+    color: var(--text);
+  }
+
+  .p-huddle_popover_join_buttons__join_button--muted {
+    background: var(--button);
+    color: var(--disabled);
+  }
+
+  .p-huddle_popover {
+    background-color: var(--bg);
+  }
+
+  .p-huddle_popover__footer {
+    border-top: 1px solid var(--active);
+    background: var(--bg);
+  }
+
+  .p-huddle_popover_avatar__avatar_container--muted {
+    .p-huddle_mic_icon__microphone--slash {
+      color: var(--fg);
+    }
+  }
+
+  .p-huddle_popover_avatar__active_speaker_border {
+    border: 2px solid var(--primaryT);
+  }
+
+  .p-huddle_popover_avatar__mic_container {
+    background: var(--contrast);
+  }
+
+  .p-huddle_popover_avatar__mic--active {
+    color: var(--primary);
+
+    .p-huddle_mic_icon__microphone--input_level {
+      background: var(--primary);
+    }
+  }
+
+  .p-huddle_popover_avatar__name--muted {
+    color: var(--text);
+  }
+
+  .p-huddle_popover_avatar__name--active {
+    color: var(--primary);
+  }
+}

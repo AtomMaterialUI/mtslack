@@ -1,0 +1,55 @@
+#mtslack {
+  .p-later_nux__banner_wrapper {
+    background: var(--contrast);
+  }
+
+  .p-later_nux__banner {
+    border-bottom: var(--border);
+    color: var(--fg);
+  }
+
+  .p-later_nux__banner--text--title {
+    line-height: 1.6;
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-later_nux__banner--text--body {
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+    line-height: 1.6;
+  }
+
+  .p-later_nux__banner--text--button {
+    border-color: var(--button);
+    background: var(--button);
+    border-radius: 8px;
+  }
+
+  .p-later_nux__banner--text--button--text {
+    color: var(--fg);
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .p-later_nux__banner--text--button:hover {
+    box-shadow: 0 0 0 1px var(--primary), 0 1px 3px 0 var(--primaryT) '';
+  }
+
+  .p-later_nux__banner--dismiss-button {
+    color: var(--fg);
+    padding: 18px;
+  }
+
+  .p-later_nux__banner--dismiss-button:hover {
+    color: var(--primary);
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .p-later_nux__coachmark__hero {
+    background: var(--accent);
+  }
+
+  .p-later_nux__coachmark--newUser.c-coachmark--right:after,
+  .p-later_nux__coachmark--newUser.c-coachmark--right:before {
+    border-right-color: var(--accent);
+  }
+}

@@ -1,0 +1,117 @@
+#mtslack {
+  .p-shortcuts_menu {
+    box-shadow: 0 0 0 1px var(--contrast), 0 4px 12px 0 var(--contrast);
+    background-color: var(--contrast);
+
+    .c-input_text {
+      background-color: var(--contrast);
+    }
+  }
+
+  .p-shortcuts_menu_speedbump__animation__container {
+    background-color: var(--bg);
+  }
+
+  .p-shortcuts_menu_speedbump__content {
+    background-color: var(--secondBg);
+  }
+
+  .p-shortcuts_menu_speedbump {
+    &[data-animation-enabled='true'] {
+      .p-shortcuts_menu_speedbump__avatar {
+        &.c-icon {
+          color: var(--primary);
+          background-color: var(--accent);
+        }
+      }
+    }
+  }
+
+  .p-shortcuts_menu_search_input_wrapper {
+    border-bottom: 1px solid var(--active);
+    width: 97%;
+    padding: 8px;
+  }
+
+  .p-shortcuts_menu_trigger_button_container {
+    border-right: 1px solid var(--border);
+  }
+
+  .p-shortcuts_menu_trigger_button {
+    &:not(.p-shortcuts_menu_trigger_button--only_workflows):not(.p-shortcuts_menu_trigger_button--composer_ia) {
+      &:active,
+      &:hover {
+        background: var(--accent) !important;
+        color: var(--selectFg2) !important;
+      }
+    }
+  }
+
+  .p-shortcuts_menu_trigger_button--composer_ia {
+    &:active,
+    &:hover {
+      background: var(--button);
+    }
+  }
+
+  .p-shortcuts_menu_trigger_button {
+    &:active,
+    &:hover {
+      background: var(--button);
+      color: var(--text) !important;
+    }
+
+    &:not(.p-shortcuts_menu_trigger_button--only_workflows) {
+      &:active,
+      &:hover {
+        background: var(--accentT);
+        color: var(--selectFg2) !important;
+      }
+    }
+
+    &.p-shortcuts_menu_trigger_button--only_workflows {
+      &:active,
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+
+  .p-shortcuts_menu_trigger_button--dark:not(.p-shortcuts_menu_trigger_button--only_workflows):not(.p-shortcuts_menu_trigger_button--composer_ia).p-shortcuts_menu_trigger_button {
+    &:active,
+    &:hover {
+      background: var(--accentT) !important;
+    }
+  }
+
+  .p-shortcuts_menu_trigger_button--dark:not(.p-shortcuts_menu_trigger_button--only_workflows).p-shortcuts_menu_trigger_button {
+    &:active,
+    &:hover {
+      background: var(--accentT) !important;
+    }
+  }
+
+  .p-shortcuts_menu_trigger_button--highlighted:not(.p-shortcuts_menu_trigger_button--only_workflows) {
+    color: var(--accent) !important;
+  }
+
+  .p-shortcuts_menu_trigger_button--highlighted {
+    color: var(--primary) !important;
+  }
+
+  .p-new_file_menu_source__icon-gradient {
+    background: var(--secondBg);
+  }
+
+  .p-new_file_menu_source_slack_connect_disabled__container {
+    .c-callout {
+      color: var(--disabled);
+      background: var(--bg);
+      border: 1px solid var(--bg);
+    }
+  }
+
+  .p-shortcuts_menu_trigger_button--badge {
+    color: var(--accent);
+  }
+}

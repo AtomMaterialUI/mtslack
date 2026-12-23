@@ -1,0 +1,36 @@
+#mtslack {
+  .c-missing_text {
+    color: var(--text);
+  }
+
+  .c-missing_text--unknown {
+    background: var(--selectBg);
+  }
+
+  .c-missing_text--non_existent {
+    border: 1px solid var(--secondBg);
+  }
+
+  .c-missing_icon--unknown {
+    background: var(--secondBg);
+  }
+
+  .c-missing_icon--unknown_inverted {
+    background-color: var(--secondBg);
+    color: var(--primary);
+  }
+
+  .c-missing_icon--non_existent {
+    background: var(--secondBg);
+    border: 1px solid var(--secondBg);
+  }
+
+  .c-missing_icon--non_existent_inverted {
+    background: none;
+    border: 1px solid var(--secondBg);
+  }
+
+  .c-missing_text--non-existent {
+    border: none;
+  }
+}

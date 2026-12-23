@@ -1,0 +1,101 @@
+#mtslack {
+  .p-edit_profile__centered_primary--background {
+    background: var(--border);
+  }
+
+  .p-edit_profile__upload_preview_label {
+    color: var(--text);
+  }
+
+  .p-edit_profile__date_button {
+    border: 1px solid var(--active);
+  }
+
+  .p-edit_profile__rules {
+    color: var(--fg);
+  }
+
+  .p-edit_profile__cropper {
+    background-color: var(--bg) !important;
+  }
+
+  .p-edit_profile_item__container {
+    .c-menu_item__icon {
+      color: var(--primary);
+    }
+
+    &.c-menu_item__button--highlighted .c-menu_item__icon {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-edit_profile__drag_and_drop {
+    border: 4px dashed var(--hl);
+  }
+
+  .p-edit_prefs_settings_modal__footer_text {
+    color: var(--text);
+  }
+
+  .p-edit_profile_section_form_pane__current_location_clear--text {
+    color: var(--primary);
+  }
+
+  .p-edit_profile_section_form_pane__modal-content {
+    border-bottom: var(--active);
+    border-top: var(--active);
+  }
+
+  .p-edit_profile__sc_visibility_checkbox {
+    color: var(--fg);
+  }
+
+  .p-edit_profile__external_profiles_coachmark_container {
+    background-color: var(--bg);
+
+    .p-edit_profile__external_profiles_coachmark--body {
+      color: var(--disabled);
+    }
+
+    &:after {
+      border-bottom: 12px solid var(--border);
+    }
+  }
+
+  .p-edit_profile__disabled_text {
+    color: var(--disabled);
+  }
+
+  .list__il965 .c-virtual_list__item {
+    border: 1px solid var(--active);
+    border-bottom: 0;
+
+    &:last-child {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .item__sxbRf {
+    &:focus {
+      color: var(--fg);
+    }
+
+    &:hover {
+      color: var(--fg);
+      background-color: var(--tree);
+    }
+  }
+
+  .p-edit_profile_photo_drag_overlay {
+    background: var(--overlay);
+    border: 4px solid var(--accent);
+  }
+
+  .sk-client-theme--dark .p-edit_profile_photo_drag_overlay {
+    background: var(--overlay);
+  }
+
+  .p-edit_profile_photo_drag_overlay__title {
+    color: var(--accent);
+  }
+}

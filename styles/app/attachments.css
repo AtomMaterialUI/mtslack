@@ -1,0 +1,149 @@
+#mtslack {
+  .c-message_attachment {
+    color: var(--fg);
+  }
+
+  .c-message_attachment__border {
+    background-color: var(--active) !important;
+
+    :hover & {
+      background: var(--primary);
+    }
+  }
+
+  .c-message_attachment__delete {
+    color: var(--text);
+
+    &:focus,
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .c-message_attachment__pretext {
+    color: var(--fg);
+  }
+
+  .c-message_attachment__over_limit_button {
+    color: var(--primary);
+  }
+
+  .c-message_attachment__author_subname,
+  .c-message_attachment__part {
+    color: var(--text);
+  }
+
+  .c-message_attachment__author {
+    color: var(--text);
+  }
+
+  .c-message_attachment__author_link + .c-message_attachment__author_link {
+    color: var(--accent2);
+  }
+
+  .c-message_attachment__author_name {
+    color: var(--fg);
+
+    &.c-link--button {
+      color: var(--fg);
+
+      &:active,
+      &:focus,
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-message_attachment__footer {
+    color: var(--secondBg);
+  }
+
+  .c-message_attachment__footer_icon--message_forwarding:hover {
+    color: var(--fg);
+  }
+
+  .c-message_attachment__video_html {
+    background-color: var(--contrast);
+  }
+
+  .c-message_attachment__video_link {
+    &:link,
+    &:visited {
+      color: var(--accent2);
+    }
+
+    &.c-link--focus-visible:focus,
+    &.focus-ring {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .c-message_attachment__video_play {
+    &.c-button--focus-visible:focus,
+    &.focus-ring {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .c-message_attachment__video_link,
+  .c-message_attachment__video_play {
+    color: var(--fg);
+  }
+
+  .c-message_attachment__video_link {
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-message_attachment__video_play {
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-message_attachment__media_trigger {
+    .c-expandable_trigger {
+      color: var(--primary);
+    }
+  }
+
+  .c-message_attachment__media_trigger--too_large {
+    color: var(--disabled);
+  }
+
+  .c-input_select.c-message_attachment__select {
+    border: 1px solid var(--border);
+
+    &:active,
+    &:hover {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .c-message_attachment__file--image {
+    background: var(--secondBg);
+  }
+
+  .c-message_attachment_v2__delete {
+    color: var(--primary);
+
+    &:focus,
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .c-message_attachment_v2__attribution {
+    color: var(--text);
+  }
+
+  .c-message_attachment_v2__document_unfurl {
+    color: var(--text);
+  }
+}

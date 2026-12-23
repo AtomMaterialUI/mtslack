@@ -1,0 +1,76 @@
+#mtslack {
+  .p-benefit_card__container {
+    background-color: var(--bg);
+  }
+
+  .p-benefit_card__card_link {
+    color: var(--primary);
+  }
+
+  .p-benefit_card__text_link {
+    color: var(--primary);
+  }
+
+  .p-paid_benefits_header {
+    background-color: var(--contrast);
+  }
+
+  .p-paid_benefits_header__title {
+    color: var(--fg);
+  }
+
+  .p-paid_benefits_header__subtitle {
+    color: var(--text);
+  }
+
+  .p-benefit_card__image {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-paid_benefits_view {
+    background-color: var(--secondBg);
+  }
+
+  .p-paid_benefits_view__heading {
+    color: var(--fg);
+  }
+
+  .p-paid_benefits_view__fine_print {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-paid_benefits_view__alert_container {
+    background-color: var(--bg);
+  }
+
+  .p-paid_benefits_view__alert .p-paid_benefits_view__alert-link {
+    color: var(--accent2);
+  }
+
+  .p-paid_benefits_card__container {
+    background-color: var(--secondBg);
+  }
+
+  .p-paid_benefits_card__link--dark,
+  .p-paid_benefits_card__link {
+    > div:first-child {
+      border-right: 1px solid var(--active);
+    }
+  }
+
+  .p-paid_benefits_card__content_container {
+    color: var(--fg);
+  }
+
+  .p-paid_benefits_card__heading {
+    color: var(--text);
+  }
+
+  .p-paid_benefits_card__title {
+    color: var(--fg);
+  }
+
+  .p-paid_benefits_card__subtitle {
+    color: var(--text);
+  }
+}

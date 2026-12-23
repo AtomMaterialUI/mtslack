@@ -1,0 +1,72 @@
+#mtslack {
+  .p-omnipicker_dialog__menu {
+    background-color: var(--contrast);
+    margin-right: 0;
+    box-shadow: 2px 4px 6px black;
+
+    .c-menu {
+      .c-menu_item__button {
+        border: 1px solid var(--contrast);
+      }
+
+      .c-menu_item__button--highlighted {
+        background-color: var(--tree);
+        border: 1px solid var(--tree);
+        color: var(--fg);
+
+        .c-menu_item__icon {
+          color: var(--fg);
+        }
+      }
+    }
+  }
+
+  .p-omnipicker_dialog__file.c-pillow_file_container--full_width {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-omnipicker_dialog__list--loading {
+    color: var(--text);
+  }
+
+  .p-omnipicker_dialog__list--empty {
+    color: var(--fg);
+  }
+
+  .p-omnipicker_dialog__storage-warning-container {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .c-menu_item__button__selected {
+    background-color: var(--selectBg);
+    color: var(--selectFg2);
+
+    .c-menu_item__icon {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-menu_item__browsefiles:hover,
+  .c-menu_item__button--highlighted .c-menu_item__browsefiles {
+    background-color: var(--hl);
+  }
+
+  .c-missing_menu_item__button--loading {
+    background: var(--button);
+    opacity: 0.7;
+  }
+
+  .p-omnipicker_dialog__list_section {
+    background-color: var(--bg);
+  }
+
+  .p-omnipicker_dialog__footer {
+    background-color: var(--bg);
+  }
+
+  .p-omnipicker_dialog__header.c-sk-modal_header,
+  .p-omnipicker_dialog {
+    background-color: var(--bg);
+  }
+}

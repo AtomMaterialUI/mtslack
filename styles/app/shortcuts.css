@@ -1,0 +1,232 @@
+#mtslack {
+  .p-shortcuts_dialog {
+    .c-dialog__footer {
+      background: var(--secondBg);
+      border-top: 1px solid var(--active);
+    }
+
+    a.c-dialog__footer_link {
+      color: var(--fg);
+    }
+  }
+
+  .p-shortcuts_dialog__message {
+    background: var(--secondBg);
+    border-top: 1px solid var(--active);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-shortcuts_dialog_options_list {
+    &::-webkit-scrollbar-thumb {
+      color: var(--accent);
+    }
+
+    &::-webkit-scrollbar-track {
+      color: var(--bg);
+      background: var(--secondBg);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    &::-webkit-scrollbar-corner {
+      background: var(--bg);
+    }
+  }
+
+  .p-shortcuts_dialog__option {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-shortcuts_dialog__option--active {
+    border: 1px solid var(--active);
+    background-color: var(--secondBg);
+
+    .c-menu_item__description {
+      color: var(--text);
+    }
+  }
+
+  .p-shortcuts_dialog__option--active:first-child {
+    border-color: var(--active);
+  }
+
+  .p-shortcuts_flexpane__shortcut {
+    border-color: var(--active);
+  }
+
+  .p-shortcuts_flexpane__shortcut_title {
+    color: var(--fg);
+  }
+
+  .p-shortcuts_flexpane__tip {
+    color: var(--text);
+  }
+
+  .p-shortcuts_flexpane__shortcut_hoverable .p-shortcuts_flexpane__shortcut_title {
+    color: var(--primary);
+  }
+
+  .p-shortcuts_flexpane__list .c-virtual_list__scroll_container {
+    margin: 16px 0 32px 0;
+  }
+
+  .p-shortcuts_flexpane__shortcut_heading {
+    border-color: var(--active);
+    color: var(--fg);
+  }
+
+  .p-shortcuts_flexpane__shortcut_sub_heading:not(.block) {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_item__text--secondary {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_item--active .p-shortcuts_menu_item__text--secondary {
+    color: var(--primary);
+
+    .c-icon:before {
+      color: var(--primary);
+    }
+  }
+
+  .p-shortcuts_menu_heading {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_heading__icon--highlighted {
+    color: var(--primary) !important;
+  }
+
+  .p-shortcuts_menu_heading__icon--app {
+    border: 1px solid var(--active);
+  }
+
+  .c-texty_autocomplete.p-shortcuts_menu_autocomplete_commands {
+    background: var(--bg);
+    border: 1px solid var(--active);
+  }
+
+  .p-shortcuts_menu_add_app_shortcut_section__add-app-section {
+    .p-shortcuts_menu_add_app_shortcut_section__app-link {
+      color: var(--accent2);
+
+      &:hover {
+        color: var(--selectFg2);
+      }
+
+      .p-shortcuts_menu_add_app_shortcut_section__app-description {
+        color: var(--text);
+      }
+
+      .p-shortcuts_menu_add_app_shortcut_section__app-icon {
+        border: 1px solid var(--button);
+      }
+    }
+  }
+
+  .p-shortcuts_menu_add_shortcut_modal__add-channel-action-section,
+  .p-shortcuts_menu_add_shortcut_modal__add-channel-action-title {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-shortcuts_menu_add_shortcut_modal__footer {
+    background: var(--secondBg);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-shortcuts_menu_add_shortcut_modal__footer_link {
+    color: var(--accent2);
+  }
+
+  .p-shortcuts_menu_add_shortcut_modal__footer a.p-shortcuts_menu_add_shortcut_modal__footer_link {
+    color: var(--accent2);
+  }
+
+  .p-shortcuts_menu_v2 {
+    background: var(--secondBg);
+    box-shadow: 0 0 0 1px var(--notif),
+    0 4px 12px 0 var(--notif);
+
+    .p-shortcuts_menu_education {
+      color: var(--fg);
+    }
+
+    .p-shortcuts_menu_education__wrapper {
+      background: var(--notif);
+    }
+  }
+
+  .c-select_options_list__option--active .p-shortcuts_menu_v2__action_icon {
+    color: var(--selectFg2);
+  }
+
+  .p-shortcuts_menu_v2__action_icon {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_v2_search_input_wrapper {
+    border-bottom-color: var(--active);
+  }
+
+  .p-shortcuts_menu_v2_heading {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_v2
+  .c-select_options_list__option:not(.c-select_options_list__option--active)
+  .p-shortcuts_menu_v2_item__app_container_subtext,
+  .p-shortcuts_menu_v2
+  .c-select_options_list__option:not(.c-select_options_list__option--active)
+  .p-shortcuts_menu_v2_item__app_name {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_v2_heading__icon--app {
+    border: 1px solid var(--active);
+  }
+
+  .p-shortcuts_menu_v2_search_input_wrapper--end {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-shortcuts_modal_prototype {
+    .p-shortcuts_menu_v2_item--active .p-shortcuts_menu_v2_item__text--secondary {
+      color: var(--selectFg2) !important;
+
+      .c-icon:before {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-shortcuts_menu_v2_heading__icon {
+    &.c-icon--bolt-filled {
+      color: var(--accent);
+    }
+  }
+
+  .p-shortcuts_menu_v2_search_input_bolt_icon {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_v2_item {
+    background: #0000 !important;
+    color: inherit !important;
+  }
+
+  .p-shortcuts_menu_v2_item__text--secondary {
+    color: var(--text);
+  }
+
+  .p-shortcuts_menu_trigger_button_container_unstyled--composer_ia
+  .p-shortcuts_menu_trigger_button--composer_ia-open
+  .p-shortcuts_menu_trigger_button_container--composer_ia_standalone
+  .p-shortcuts_menu_trigger_button--composer_ia-open
+  .p-shortcuts_menu_trigger_button--badge {
+    color: var(--accent);
+  }
+}

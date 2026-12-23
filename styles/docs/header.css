@@ -1,0 +1,41 @@
+#mtslack {
+  .p-docs_header {
+    border-bottom: 1px solid var(--active);
+    background: var(--secondBg);
+    height: 76px;
+
+    .c-texty_input {
+      background: var(--secondBg) !important;
+      border: none;
+    }
+  }
+
+  .p-docs_header__container {
+    height: 76px;
+  }
+
+  .p-docs_header_title {
+    color: var(--fg);
+    background: var(--secondBg);
+
+    .ql-editor {
+      padding: 0;
+
+      p {
+        font-size: 24px;
+      }
+    }
+  }
+
+  .p-meta_info_text {
+    color: var(--text);
+  }
+
+  .p-meta_info_star {
+    color: var(--text);
+  }
+
+  .p-meta_info_star--starred {
+    color: var(--blue);
+  }
+}

@@ -1,0 +1,72 @@
+#mtslack {
+  .p-autoclog__viewer_icon,
+  .autoclog__viewer_icon {
+    &:before {
+      border: 2px solid var(--primary);
+      background-color: var(--secondBg);
+    }
+  }
+
+  .p-autoclog__viewer_details,
+  .autoclog__viewer_details {
+    background: var(--button);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+
+  .autoclog_send_viewer__clog {
+    background: var(--button);
+    color: var(--primary);
+  }
+
+  .autoclog_send_viewer {
+    .c-toggle__input {
+      background: var(--button);
+
+      &:checked {
+        background: var(--primary);
+      }
+    }
+  }
+
+  .autoclog_toggle {
+    border: 2px solid var(--border);
+    background: var(--bg);
+  }
+
+  .autoclog_toggle--active {
+    border: 2px solid var(--accent);
+  }
+
+  .autoclog_toggle__lever {
+    background: var(--border);
+  }
+
+  .autoclog_toggle--active .autoclog_toggle__lever {
+    background: var(--accent);
+  }
+
+  .p-autoclog_send_viewer_clog__content {
+    background: var(--bg);
+    color: var(--accent);
+  }
+
+  .p-autoclog_send_viewer_clog__copy_toast {
+    background-color: var(--notif);
+    color: var(--fg);
+
+    > i {
+      color: var(--primary);
+    }
+  }
+}
+
+@keyframes clog {
+  0% {
+    box-shadow: inset 0 0 15px 5px var(--active);
+  }
+
+  to {
+    box-shadow: none;
+  }
+}

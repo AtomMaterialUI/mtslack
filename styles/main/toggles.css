@@ -1,0 +1,60 @@
+#mtslack {
+  .c-toggle__input {
+    border: 1px solid var(--button);
+    background-color: var(--button);
+    transition: background-color .4s ease-out;
+  }
+
+  .c-toggle__visual {
+    &:before {
+      color: var(--selectFg2);
+    }
+
+    &:after {
+      background-color: var(--accent);
+    }
+  }
+
+  .c-toggle__input {
+    &:checked {
+      background-color: var(--accent);
+
+      + .c-toggle__visual {
+        color: var(--selectFg2);
+
+        &:after {
+          background-color: var(--hl);
+        }
+      }
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &:hover {
+      border-color: var(--primary);
+    }
+
+    &:disabled {
+      background-color: var(--button);
+
+      + .c-toggle__visual {
+        &:before {
+          color: var(--fg);
+        }
+
+        &:after {
+          background-color: var(--accentT);
+        }
+      }
+    }
+  }
+}

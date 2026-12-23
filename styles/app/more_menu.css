@@ -1,0 +1,59 @@
+#mtslack {
+  .p-ia4_client--theming .p-more_menu .c-menu_item__button--highlighted,
+  .p-more_menu .c-menu_item__button--highlighted {
+    background-color: var(--tree);
+    position: relative;
+  }
+
+  .p-ia4_client--theming .p-more_menu .c-menu_item__button--highlighted {
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--accent);
+      border-radius: 6px;
+    }
+  }
+
+  .p-more_menu .c-menu_item__button--highlighted {
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--accent);
+      border-radius: 6px;
+    }
+  }
+
+  .p-more_menu .c-menu_item__submenu-indicator {
+    color: var(--text);
+  }
+
+  .p-more_menu_icon {
+    background-color: var(--button);
+    color: var(--text);
+  }
+
+  .p-more_menu_header {
+    color: var(--secondBg);
+  }
+
+  .p-more_menu--submenu {
+    background-color: var(--bg);
+  }
+
+  .p-more_menu_callout--ts {
+    background-color: var(--excluded);
+    color: var(--disabled);
+  }
+
+  .p-more_menu_shortcuts {
+    color: var(--text);
+  }
+}

@@ -1,0 +1,121 @@
+#mtslack {
+  .c-icon_button {
+    border-radius: 25px;
+
+    &.c-texty_input__button {
+      color: var(--fg);
+    }
+
+    &.c-texty_input__button--send {
+      background: var(--hl);
+      color: var(--fg);
+
+      &:hover {
+        color: var(--selectFg2);
+        background: var(--primary);
+      }
+    }
+  }
+
+  .p-help_flexpane__whats_new_icon .c-icon_button__badge {
+    background-color: var(--accent);
+  }
+
+  .c-icon_button__badge {
+    background: var(--contrast);
+  }
+
+  .c-icon_button--light .c-icon_button__badge {
+    background-color: var(--accent);
+  }
+
+  .c-icon_button--dark .c-icon_button__badge {
+    background-color: var(--accent);
+  }
+
+  .c-icon_button--default,
+  .c-icon_button--light {
+    color: var(--selectFg2);
+
+    &.c-button-unstyled,
+    &:link {
+      color: var(--text);
+    }
+
+    &.c-button-unstyled:hover,
+    &:hover,
+    &:link:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    &.c-button-unstyled:active,
+    &:active,
+    &:link:active {
+      background: var(--active);
+    }
+  }
+
+  .c-icon_button--dark {
+    color: var(--selectFg2);
+
+    &.c-button-unstyled,
+    &:link {
+      color: var(--text);
+    }
+
+    &.c-button-unstyled:hover,
+    &:hover,
+    &:link:hover {
+      color: var(--accent);
+      background: var(--hl);
+    }
+
+    &.c-button-unstyled:active,
+    &:active,
+    &:link:active {
+      background: var(--active);
+    }
+  }
+
+  .c-texty_input__expand_button {
+    color: var(--fg);
+  }
+
+  .c-icon_button--default,
+  .c-icon_button--default.c-button-unstyled,
+  .c-icon_button--default:link {
+    color: var(--fg);
+  }
+
+  .c-icon_button--default .c-icon_button__badge,
+  .c-icon_button--light .c-icon_button__badge {
+    background-color: var(--accent);
+  }
+
+  .c-icon_button--default {
+    &.c-sk-modal__close_button--light {
+      background: var(--button);
+      color: var(--fg);
+      opacity: 0.66;
+
+      &:hover {
+        background: var(--accent);
+        color: var(--selectFg2);
+        opacity: 1;
+      }
+    }
+
+    &.c-sk-modal__close_button--dark {
+      background: var(--button);
+      color: var(--fg);
+      opacity: 0.66;
+
+      &:hover {
+        background: var(--accent);
+        color: var(--selectFg2);
+        opacity: 1;
+      }
+    }
+  }
+}

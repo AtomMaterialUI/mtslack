@@ -1,0 +1,80 @@
+#mtslack {
+  .p-huddle_education_card.p-huddle_education_card,
+  .p-huddle_education_card.p-huddle_education_card:after,
+  .p-huddle_education_card.p-huddle_education_card--dark_mode,
+  .p-huddle_education_card.p-huddle_education_card--dark_mode:after {
+    background: var(--notif);
+    color: var(--fg);
+    border-color: var(--accent);
+  }
+
+  .p-huddle_education_card .p-huddle_education_card__close_button:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-huddle_education_card .p-huddle_education_card__learn_more_lightbulb,
+  .p-huddle_education_card--dark_mode .p-huddle_education_card__learn_more_lightbulb {
+    color: var(--fg);
+  }
+
+  .p-huddle_education_card__learn_more .p-huddle_education_card__learn_more_link {
+    color: var(--accent2);
+
+    &.p-huddle_education_card__learn_more_link--dark_mode {
+      color: var(--accent2);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+  }
+
+  .p-huddle_education_card__learn_more_lightbulb {
+    color: var(--accent);
+  }
+
+  .p-huddle_trial_card__learn_more_link {
+    color: var(--accent2);
+  }
+
+  .sk-client-theme--dark .p-huddle_trial_card__learn_more_link {
+    color: var(--accent2);
+  }
+
+  .p-huddle_trial_card__learn_more_link {
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+  }
+
+  .p-huddle_education_card__learn_more .p-huddle_education_card__learn_more_link:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-huddle_discovery_call_block_banner {
+    color: var(--primary);
+  }
+
+  .p-huddle_discovery_call_block_banner__headphones_icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-huddle_discovery_call_block_banner__button {
+    color: var(--primary);
+  }
+}

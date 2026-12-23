@@ -1,0 +1,111 @@
+#mtslack {
+  .p-huddles_screenshare_zoom_viewer_zoom_container {
+    .p-zoom__button--reset:hover {
+      background: var(--hl);
+    }
+
+    .p-zoom__control_group {
+      background: var(--secondBg);
+      color: var(--fg);
+
+      .c-button-unstyled:hover {
+        color: var(--disabled);
+      }
+
+      .p-zoom__slider {
+        &::-moz-range-thumb {
+          background: var(--button);
+        }
+
+        &::-moz-range-track {
+          background: var(--bg);
+        }
+
+        &::-webkit-slider-thumb {
+          background: var(--button);
+        }
+
+        &::-webkit-slider-runnable-track {
+          background: var(--bg);
+        }
+
+        &::-ms-thumb {
+          background: var(--button);
+        }
+
+        &::-ms-track {
+          background: var(--bg);
+        }
+      }
+    }
+  }
+
+  .p-huddle_toolbar_media_controls__zoom_icon_button {
+    color: var(--fg);
+  }
+
+  .p-huddle_toolbar_media_controls__zoom_control .p-zoom__control_group {
+    background: var(--secondBg);
+
+    .p-zoom__slider {
+      &::-moz-range-thumb {
+        background: var(--accent);
+      }
+
+      &::-moz-range-track {
+        background: var(--bg);
+      }
+
+      &::-webkit-slider-thumb {
+        background: var(--accent);
+      }
+
+      &::-webkit-slider-runnable-track {
+        background: var(--bg);
+      }
+
+      &::-ms-thumb {
+        background: var(--accent);
+      }
+
+      &::-ms-track {
+        background: var(--bg);
+      }
+    }
+  }
+
+  .p-huddle_toolbar_media_controls__video_controls {
+    background: var(--overlay);
+    color: var(--selectFg2);
+  }
+
+  .p-huddle_toolbar_media_controls__playback_speed_button {
+    color: var(--selectFg2);
+
+    .c-select_button__icon {
+      color: var(--selectFg2);
+    }
+
+    &:hover {
+      background: var(--secondBg);
+
+      .c-select_button__icon {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-huddle_content_active_view__active_screenshare__container {
+    .p-media_viewer__video,
+    .p-media_viewer__video_container {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .p-huddle_content_active_view__media_viewer_content {
+    .p-media_viewer__video,
+    .p-media_viewer__video_container {
+      background-color: var(--secondBg);
+    }
+  }
+}

@@ -1,0 +1,35 @@
+#mtslack {
+  .c-label--disabled {
+    color: var(--disabled);
+  }
+
+  .c-label__subtext {
+    color: var(--text);
+  }
+
+  .c-label__optional_tag {
+    color: var(--text);
+  }
+
+  .c-message_kit__labels__label {
+    color: var(--text);
+  }
+
+  .c-message_kit__labels--pinned .c-message_kit__labels__icon {
+    color: var(--orange);
+  }
+
+  .c-message_kit__labels--starred .c-message_kit__labels__icon {
+    color: var(--yellow);
+
+    .c-icon--bookmark-filled {
+      color: var(--accent2);
+    }
+  }
+
+  .c-message_kit__labels--broadcast .c-message_kit__labels__icon,
+  .c-message_kit__labels--custom_response .c-message_kit__labels__icon,
+  .c-message_kit__labels--sli_highlight .c-message_kit__labels__icon {
+    color: var(--primary);
+  }
+}

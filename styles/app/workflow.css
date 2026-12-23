@@ -1,0 +1,97 @@
+#mtslack {
+  .p-workflow_trigger_type_label {
+    color: var(--text);
+  }
+
+  .p-workflow_details_modal__header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-workflow_details_modal__content {
+    background-color: var(--secondBg);
+  }
+
+  .p-workflow_details_modal__content__section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-workflow_details_modal__footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-workflow_steps__step {
+    color: var(--text);
+  }
+
+  .p-workflow_steps__step__title--loading_stub {
+    background-color: var(--bg);
+  }
+
+  .p-workflow_attribution {
+    color: var(--text);
+  }
+
+  .p-workflow_card--error {
+    color: var(--text);
+  }
+
+  .p-workflow_card--error__icon {
+    background: var(--secondBg);
+  }
+
+  .p-workflow_preview__header {
+    background-color: var(--bg);
+  }
+
+  .p-workflow_with_error {
+    color: var(--text);
+  }
+
+  .p-workflow_with_error__icon {
+    background: var(--excluded);
+  }
+
+  .p-workflow_with_error__title {
+    color: var(--text);
+  }
+
+  .p-workflow_picker__modal {
+    &.p-workflow_picker__modal--new_style {
+      .p-workflow_picker__header {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .p-workflow_picker__footer {
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    &:not(.p-workflow_picker__modal--new_style) {
+      .p-workflow_picker__footer,
+      .p-workflow_picker__header {
+        background-color: var(--secondBg);
+      }
+    }
+  }
+
+  .p-workflow_picker_list_item_container:hover:not(.p-workflow_picker_list_item_container--selected) {
+    background-color: var(--secondBg);
+  }
+
+  .p-workflow_picker_list_item_container--selected {
+    background-color: var(--accent);
+
+    .p-workflow_picker_list_item_information--selected {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-workflow_picker_list_item_information {
+    color: var(--fg);
+  }
+
+  .p-workflow_picker_list_item_information__description {
+    color: var(--text);
+  }
+}

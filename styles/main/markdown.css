@@ -1,0 +1,105 @@
+#mtslack {
+  .c-mrkdwn__quote {
+    &[data-stringify-border='1']:after {
+      background-color: var(--active);
+    }
+  }
+
+  .sk-client-theme--dark .c-mrkdwn__quote[data-stringify-border='1']:after {
+    background-color: var(--active);
+  }
+
+  .sk-client-theme--dark .c-mrkdwn__quote:before {
+    background: var(--fg);
+  }
+
+  .c-mrkdwn__user_group--link {
+    background: var(--active);
+    color: var(--primary);
+
+    &:hover {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+    }
+  }
+
+  .sk-client-theme--dark .c-mrkdwn__mention,
+  .sk-client-theme--dark .c-mrkdwn__user_group--mention,
+  .sk-client-theme--dark .c-mrkdwn__broadcast--mention,
+  .c-mrkdwn__mention,
+  .c-mrkdwn__user_group--mention,
+  .c-mrkdwn__broadcast--mention {
+    background: var(--active);
+    color: var(--primary);
+    border-radius: 16px;
+    padding: 2px 4px;
+  }
+
+  .sk-client-theme--dark .c-mrkdwn__mention,
+  .sk-client-theme--dark .c-mrkdwn__user_group--mention,
+  .sk-client-theme--dark .c-mrkdwn__broadcast--mention {
+    &:hover {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-mrkdwn__mention,
+  .c-mrkdwn__user_group--mention,
+  .c-mrkdwn__broadcast--mention {
+    &:hover {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+    }
+  }
+
+  .sk-client-theme--dark .c-mrkdwn__highlight,
+  .c-mrkdwn__highlight {
+    background: var(--hl);
+    color: var(--accent);
+  }
+
+  .c-mrkdwn__mention,
+  .c-mrkdwn__user_group--mention {
+    background: var(--active);
+
+    &:hover {
+      background: var(--selectBg);
+    }
+  }
+
+  .sk-client-theme--dark .c-mrkdwn__user_group--mention {
+    color: var(--fg);
+  }
+
+  .c-mrkdwn__hex {
+    border: 1px solid var(--disabled);
+  }
+
+  .sk-client-theme--dark .c-mrkdwn__code,
+  .c-mrkdwn__code.c-mrkdwn__code--dark {
+    color: var(--accent2);
+  }
+
+  .c-mrkdwn__snitch {
+    background: var(--accent);
+  }
+
+  .p-mrkdwn_element {
+    color: var(--text);
+
+    .c-mrkdwn__code {
+      color: var(--text);
+    }
+  }
+}
+
+@keyframes c-mrkdwn__snitch {
+  0% {
+    background: var(--accent);
+  }
+
+  to {
+    background: #0000;
+  }
+}

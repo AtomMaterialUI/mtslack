@@ -1,0 +1,553 @@
+#mtslack {
+  .p-shared_channel_invitation_message_editor__member {
+    background-color: var(--bg);
+  }
+
+  .p-shared_channel_invitation_message_editor__team_name {
+    color: var(--text);
+  }
+
+  .p-channel_name_input__label_title {
+    color: var(--text);
+
+    strong {
+      color: var(--fg);
+    }
+  }
+
+  .p-channel_name_input__label_error {
+    color: var(--red);
+  }
+
+  .p-channel_name_input__input_subtext {
+    color: var(--text);
+  }
+
+  .p-channel_share_channel_modal__header {
+    border-bottom: var(--border);
+  }
+
+  .p-channel_share_channel_modal__copy {
+    color: var(--text);
+  }
+
+  .sk-client-theme--dark .p-channel_share_channel_modal__copy {
+    color: var(--text);
+  }
+
+  .p-channel_share_channel_modal__color {
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-channel_share_channel_modal__color {
+    color: var(--fg);
+  }
+
+  .p-channel_share_channel_modal__learn {
+    color: var(--text);
+  }
+
+  .p-channel_invite_form__input_subtext {
+    color: var(--text);
+  }
+
+  .p-channel_invite_modal__header {
+    border-bottom: var(--border);
+  }
+
+  .p-channel_invite_modal_coachmark {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-channel_invite_modal_coachmark {
+    background-color: var(--notif);
+  }
+
+  .p-channel_invite_modal_coachmark__caret {
+    border-top: 12px solid var(--border);
+  }
+
+  .sk-client-theme--dark .p-channel_invite_modal_coachmark__caret {
+    border-top-color: var(--notif);
+  }
+
+  .p-channel_invite_modal__link {
+    color: var(--accent2);
+  }
+
+  .p-message_pane_modal_rooster__header--dark,
+  .p-message_pane_modal_rooster__header {
+    background: var(--secondBg);
+  }
+
+  .p-message_pane_modal_rooster__header--animation.p-message_pane_modal_rooster__header--dark,
+  .p-message_pane_modal_rooster__header--animation {
+    background: var(--accent);
+  }
+
+  .p-spicy_sparrow_lottie_animation.p-spicy_sparrow_lottie_animation--light {
+    background-color: var(--primary);
+  }
+
+  .p-spicy_sparrow_lottie_animation.p-spicy_sparrow_lottie_animation--dark {
+    background-color: var(--primary);
+  }
+
+  .p-message_pane_modal_rooster__header--feature_at_here_warning {
+    background: var(--secondBg);
+  }
+
+  .p-message_pane_modal_rooster__header--dark {
+    background: var(--secondBg);
+  }
+
+  .p-channel_share_channel_paywall_modal__copy {
+    color: var(--text);
+  }
+
+  .p-channel_share_channel_paywall_modal__learn_more {
+    color: var(--text);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-shared_channel_introduction_modal__sub_header {
+    color: var(--text);
+  }
+
+  .p-shared_channel_introduction_modal__divider {
+    border: 0.5px solid var(--active);
+  }
+
+  .p-channel_share_channel_by_email_modal__header {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-channel_share_channel_by_email_modal__copy {
+    color: var(--text);
+  }
+
+  .p-channel_share_channel_by_email_modal__copy_link {
+    color: var(--accent2);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-channel_share_channel_by_email_modal__success_icon {
+    color: var(--green);
+    background-color: var(--button);
+  }
+
+  .p-channel_share_channel_by_email_modal__toast_icon {
+    color: var(--primary);
+  }
+
+  .p-channel_share_channel_by_email_modal__success_caption {
+    color: var(--fg);
+  }
+
+  .p-channel_share_channel_by_email_modal__success_subtitle {
+    color: var(--fg);
+  }
+
+  .p-channel_share_channel_by_email_modal__success_copy {
+    color: var(--primary);
+  }
+
+  .p-channel_share_channel_education_modal__copy {
+    color: var(--text);
+  }
+
+  .p-channel_share_channel_education_modal__learn_more {
+    font-weight: 400;
+    color: var(--accent2);
+
+    &:hover {
+      color: var(--accent2);
+    }
+  }
+
+  .p-channel_invite_form__default_channel_fieldset {
+    border: 1px solid var(--primary);
+
+    .p-channel_invite_form__default_channel_fieldset_legend {
+      color: var(--primary);
+    }
+  }
+
+  .p-channel_type_button {
+    border: 1px solid var(--active);
+
+    &.c-button--focus-visible:focus {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+  }
+
+  .p-channel_type_button__icon {
+    color: var(--bg);
+  }
+
+  .p-channel_type_button--large-with-icon {
+    &.p-channel_type_button--type-announcements .p-channel_type_button__icon_wrapper {
+      background-color: var(--purple);
+    }
+
+    &.p-channel_type_button--type-sync .p-channel_type_button__icon_wrapper {
+      background-color: var(--yellow);
+    }
+
+    &.p-channel_type_button--type-project .p-channel_type_button__icon_wrapper {
+      background-color: var(--blue);
+    }
+
+    &.p-channel_type_button--type-team .p-channel_type_button__icon_wrapper {
+      background-color: var(--green);
+    }
+
+    &.p-channel_type_button--type-brainstorming .p-channel_type_button__icon_wrapper {
+      background-color: var(--red);
+    }
+
+    &.p-channel_type_button--type-other .p-channel_type_button__icon_wrapper {
+      background-color: var(--text);
+    }
+
+    &:hover {
+      &.p-channel_type_button--type-announcements {
+        border-color: var(--purple);
+      }
+
+      &.p-channel_type_button--type-sync {
+        border-color: var(--yellow);
+      }
+
+      &.p-channel_type_button--type-project {
+        border-color: var(--blue);
+      }
+
+      &.p-channel_type_button--type-team {
+        border-color: var(--green);
+      }
+
+      &.p-channel_type_button--type-brainstorming {
+        border-color: var(--red);
+      }
+
+      &.p-channel_type_button--type-other {
+        border-color: var(--text);
+      }
+    }
+
+    &.p-channel_type_button--selected {
+      &.p-channel_type_button--type-announcements {
+        background-color: var(--purple);
+      }
+
+      &.p-channel_type_button--type-sync {
+        background-color: var(--yellow);
+      }
+
+      &.p-channel_type_button--type-project {
+        background-color: var(--blue);
+      }
+
+      &.p-channel_type_button--type-team {
+        background-color: var(--green);
+      }
+
+      &.p-channel_type_button--type-brainstorming {
+        background-color: var(--red);
+      }
+
+      &.p-channel_type_button--type-other {
+        background-color: var(--text);
+      }
+    }
+  }
+
+  .p-channel_type_button__plus {
+    color: var(--primary);
+  }
+
+  input[type='text'].c-input_text {
+    &.p-channel_name_input--input_with_warning {
+      background-color: var(--bg);
+    }
+  }
+
+  .p-channel_invite_modal_tokenized_option {
+    background-color: var(--secondBg);
+    color: var(--text);
+    border-color: var(--active);
+  }
+
+  .p-channel_invite_modal_access_choice_button_box {
+    color: var(--fg);
+    border: 1px solid var(--button);
+
+    &:hover {
+      color: var(--selectFg2);
+      background-color: var(--active);
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-channel_invite_modal_access_choice_button_box_selected {
+    background-color: var(--hl);
+    border: 1px solid var(--primaryT);
+
+    &:hover {
+      background-color: var(--selectBg);
+      border: 1px solid var(--primary);
+    }
+  }
+
+  .p-channel_invite_modal_option_not_available {
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .p-channel_invite_modal_tokenized_option_container {
+    scrollbar-color: var(--accent) var(--bg);
+
+    &::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var(--accent);
+    }
+  }
+
+  .p-channel_invite_modal__confirmation_radio {
+    border: 1px solid var(--active);
+
+    &:hover {
+      background-color: var(--active);
+      border-color: var(--active);
+    }
+  }
+
+  .p-channel_invite_modal_subtitle {
+    color: var(--text);
+  }
+
+  .p-channel_invite_modal_shared_channel_not_available {
+    background-color: var(--secondBg);
+  }
+
+  .p-channel_invite_modal__opinionated_access_choice_bullet_section {
+    background-color: var(--accentT);
+  }
+
+  .p-channel_invite_modal__opinionated_access_choice_bullet_header {
+    color: var(--accent);
+  }
+
+  .p-channel_invite_modal__opinionated_access_choice_bullet_text {
+    color: var(--fg);
+  }
+
+  .p-channel_share_unhappy_path_modal__color,
+  .p-channel_share_legacy_conversion_modal__color {
+    color: var(--text);
+  }
+
+  .p-step_channels_channel_info {
+    background-color: var(--secondBg);
+  }
+
+  .p-step_channels_channel_info--type-project {
+    .p-step_channels_channel_info__type,
+    svg {
+      color: var(--purple);
+    }
+  }
+
+  .p-step_channels_channel_info--type-announcements {
+    .p-step_channels_channel_info__type,
+    svg {
+      color: var(--blue);
+    }
+  }
+
+  .p-step_channels_channel_info--type-team {
+    .p-step_channels_channel_info__type,
+    svg {
+      color: var(--green);
+    }
+  }
+
+  .p-step_channels_channel_info--type-brainstorming {
+    .p-step_channels_channel_info__type,
+    svg {
+      color: var(--red);
+    }
+  }
+
+  .p-step_channels_channel_info--type-sync {
+    .p-step_channels_channel_info__type,
+    svg {
+      color: var(--yellow);
+    }
+  }
+
+  .p-step_channels_channel_info--type-other {
+    .p-step_channels_channel_info__type,
+    svg {
+      color: var(--text);
+    }
+  }
+
+  .p-channel_invite_modal_learn_more {
+    color: var(--text);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-channel_invite_modal_lock_icon {
+    color: var(--primary);
+  }
+
+  .p-channel_invite_modal_full_member_invites {
+    color: var(--text);
+  }
+
+  .p-channel_invite_modal_full_member_invites--overflow {
+    color: var(--text);
+  }
+
+  .p-channel_invite_modal_full_member_invites--light {
+    color: var(--text);
+  }
+
+  .p-channel_invite_modal__share_disabled {
+    color: var(--disabled);
+  }
+
+  .p-shared_invite_creator_welcome_modal__header--channel {
+    color: var(--primary);
+    background: var(--secondBg);
+  }
+
+  .p-shared_invite_creator_welcome_modal {
+    .p-shared_invite_creator_welcome_modal__body--pending {
+      color: var(--text);
+    }
+
+    .p-shared_invite_creator_welcome_modal__footer {
+      background-color: var(--secondBg);
+    }
+
+    .p-shared_invite_creator_welcome_modal__footer--dark_mode {
+      background-color: var(--secondBg);
+    }
+
+    .p-shared_invite_creator_welcome_modal__footer_body {
+      color: var(--text);
+    }
+
+    .p-shared_invite_creator_welcome_modal__ok_button {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    .p-shared_invite_creator_welcome_modal__ok_button:active,
+    .p-shared_invite_creator_welcome_modal__ok_button:hover {
+      background-color: var(--accentT);
+      border: none;
+    }
+
+    .p-shared_invite_creator_welcome_modal__ok_button[disabled] {
+      background-color: var(--button);
+      color: var(--disabled);
+    }
+
+    .p-shared_invite_creator_welcome_modal__team_icons--dot {
+      background-color: var(--secondBg);
+    }
+
+    .p-shared_invite_creator_welcome_modal__header--channel {
+      background: var(--excluded);
+      color: var(--primary);
+    }
+  }
+
+  .p-shared_channel_invite_flow_modal_tip__trial_container {
+    background-color: var(--contrast);
+    border-top: 1px solid var(--contrast);
+  }
+
+  .sk-client-theme--dark .p-shared_channel_invite_flow_modal_tip__trial_container {
+    background-color: var(--contrast);
+  }
+
+  .p-shared_channel_invite_flow_modal_tip__text_container {
+    color: var(--fg);
+  }
+
+  .p-shared_channel_invite_flow_modal_tip__container {
+    border-top: 1px solid var(--active);
+    background: var(--notif);
+  }
+
+  .p-shared_channel_invite_flow_modal_tip__icon {
+    background-color: var(--button);
+    color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-shared_channel_invite_flow_modal_tip__icon {
+    background-color: var(--button);
+    color: var(--accent);
+  }
+
+  .p-shared_channel_invite_flow_modal_tip__text {
+    color: var(--text);
+  }
+
+  .p-message_pane_modal_pigeon__header--dark {
+    background: var(--secondBg);
+  }
+
+  .p-channel_share_channel_by_email_modal__success_channel_name {
+    color: var(--text);
+  }
+
+  .p-shared_channel_member_orgs_modal__team_info_separator {
+    color: var(--border);
+  }
+
+  .p-shared_channel_member_orgs_modal__team_verified_icon {
+    color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-shared_channel_member_orgs_modal__team_verified_icon {
+    color: var(--accent);
+  }
+
+  .p-shared_channel_member_orgs_modal__team_additional_info {
+    color: var(--text);
+  }
+
+  .p-channel_set_block {
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+  }
+
+  .p-channel_set_block__channels_list {
+    border-bottom: thin solid var(--border);
+    border-top: thin solid var(--border);
+  }
+
+  .p-channel_set_block__channel:hover {
+    background-color: var(--excluded);
+  }
+}

@@ -1,0 +1,64 @@
+#mtslack {
+  .p-client {
+    background: var(--bg);
+  }
+
+  .p-client_desktop--ia-top-nav .p-prefs_dialog--peek_sidebar {
+    &:after {
+      background: linear-gradient(180deg, var(--secondBg) 0, var(--secondBg) 39px, transparent 40px);
+    }
+  }
+
+  .p-info_blurb__link {
+    color: var(--accent);
+  }
+
+  .p-info_blurb__link--highlighted {
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-info_blurb__sub_text,
+  .p-info_blurb__sub_text {
+    color: var(--text);
+  }
+
+  .p-info_blurb__sub_text--highlighted {
+    color: var(--selectFg2);
+  }
+
+  .p-ia4_client,
+  .p-window_layout_wrapper,
+  .p-client_desktop--ia-top-nav {
+    .c-message_list__day_divider__label__pill {
+      box-shadow: 0 0 0 1px var(--secondBg),
+      0 1px 3px 0 var(--tree);
+
+      &:focus,
+      &.c-button--focus-visible:focus {
+        box-shadow: 0 0 0 1px var(--primary),
+        0 0 0 5px var(--primaryT);
+      }
+
+      &:hover,
+      &.c-button--focus-visible:hover {
+        background: var(--hl);
+      }
+    }
+
+    .p-info_blurb__link {
+      color: var(--primary);
+    }
+
+    .p-info_blurb__link--highlighted {
+      color: var(--selectFg2);
+    }
+
+    .p-info_blurb__sub_text {
+      color: var(--text);
+    }
+
+    .p-info_blurb__sub_text--highlighted {
+      color: var(--selectFg2);
+    }
+  }
+}

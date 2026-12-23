@@ -1,0 +1,30 @@
+#mtslack {
+  .p-app-card {
+    background-color: var(--bg);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--active), 0 4px 12px 0 var(--active);
+    }
+
+    .p-app-card__text {
+      color: var(--fg);
+    }
+
+    .p-app-card__plus {
+      color: var(--accent);
+    }
+  }
+
+  .c-card_container {
+    background-color: var(--bg);
+  }
+
+  .c-card_container__actions {
+    background-color: var(--bg);
+  }
+}

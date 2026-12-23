@@ -1,0 +1,21 @@
+#mtslack {
+  .c-base_inline_entity--dim {
+    color: var(--text);
+    filter: none;
+  }
+
+  .c-base_inline_entity--highlight-dark {
+    color: var(--bg);
+    background-color: var(--primary);
+  }
+
+  .c-base_inline_entity--highlight-dim {
+    color: var(--text);
+    background: var(--button);
+  }
+
+  .c-base_inline_entity--highlight-light {
+    background: var(--button);
+    color: var(--text);
+  }
+}

@@ -1,0 +1,35 @@
+#mtslack {
+  .p-trouble_loading_overlay {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-trouble_loading {
+    background: var(--notif);
+    border-color: var(--notif);
+    color: var(--fg);
+  }
+
+  .Unreachable-Webdata {
+    background: var(--contrast);
+
+    .background {
+      background: var(--contrast) !important;
+    }
+
+    > div {
+      color: var(--fg) !important;
+    }
+
+    #downloadLogsButton {
+      background: var(--bg);
+      border-color: var(--fg);
+      color: var(--fg);
+    }
+
+    #restartButton {
+      background: var(--button);
+      color: var(--fg);
+    }
+  }
+}

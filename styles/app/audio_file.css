@@ -1,0 +1,27 @@
+#mtslack {
+  .p-audio_file__attach {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-audio_file__cancel {
+    background: var(--button);
+    color: var(--fg);
+  }
+
+  .p-audio_file__strip {
+    background: var(--bg);
+  }
+
+  .p-audio_file__strip--speedbump {
+    box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accentT);
+  }
+
+  .p-audio_file__timer--warning {
+    color: var(--red);
+  }
+
+  .p-audio_file__pending_file {
+    border-color: var(--border) !important;
+  }
+}

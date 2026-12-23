@@ -1,0 +1,77 @@
+#mtslack {
+  .p-connected_workspaces__empty {
+    background-color: var(--bg);
+  }
+
+  .p-connected_workspaces__header_description,
+  .p-manage_shared_channels__header_description {
+    color: var(--text);
+  }
+
+  .p-connected_workspaces__list,
+  .p-manage_shared_channels__list {
+    &::-webkit-scrollbar-thumb {
+      color: var(--accent);
+    }
+
+    &::-webkit-scrollbar-track {
+      color: var(--bg);
+      background: var(--secondBg);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    &::-webkit-scrollbar-corner {
+      background: var(--bg);
+    }
+  }
+
+  .p-connected_workspaces__list--loading:before {
+    background-color: var(--bg);
+  }
+
+  .p-connected_workspaces__spinner {
+    fill: var(--bg);
+  }
+
+  .p-connected_workspaces_row,
+  .p-manage_shared_channels_row {
+    border-bottom: 1px solid var(--active);
+
+    &:not(.p-connected_workspaces_row--header):hover,
+    &:not(.p-manage_shared_channels_row--header):not(.p-manage_shared_channels_row--footer):hover {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .p-connected_workspaces_row--header,
+  .p-manage_shared_channels_row--header {
+    color: var(--text);
+  }
+
+  .p-connected_workspaces_row__workspace_domain,
+  .p-manage_shared_channels_row__workspace_domain {
+    color: var(--text);
+  }
+
+  .p-connected_workspaces_row__actions,
+  .p-manage_shared_channels_row__actions {
+    color: var(--fg);
+
+    .active,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-manage_shared_channels_row__revoked_invites,
+  .p-manage_shared_channels_row__revoked_text {
+    color: var(--text);
+  }
+
+  .p-manage_shared_channels__inline_channel_entity {
+    color: var(--fg);
+  }
+}

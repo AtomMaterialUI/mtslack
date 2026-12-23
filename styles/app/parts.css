@@ -1,0 +1,55 @@
+#mtslack {
+  .parts-panel.no-shadow {
+    border: 1px solid var(--border);
+  }
+
+  .parts-panel > .body {
+    background-color: var(--notif);
+  }
+
+  .parts-bubble.white > .body {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .parts-bubble.dark-gray > .body {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .parts-bubble.dark-gray > .body a {
+    color: var(--accent2);
+  }
+
+  .parts-bubble.dark-theme > .body,
+  .parts-bubble.light-theme > .body {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .parts-bubble.dark-theme > .body a,
+  .parts-bubble.light-theme > .body a {
+    color: var(--accent2);
+  }
+
+  .tooltip.parts-tooltip-container.parts-bubble.slackified-tooltip .parts-tooltip {
+    background-color: var(--notif);
+  }
+
+  .tooltip.parts-tooltip-container.parts-bubble.slackified-tooltip .arrow {
+    background-color: var(--notif);
+  }
+
+  .dark-theme .tooltip.parts-tooltip-container.parts-bubble.slackified-tooltip .parts-tooltip {
+    border: 1px solid var(--border);
+  }
+
+  .dark-theme .tooltip.parts-tooltip-container.parts-bubble.slackified-tooltip .arrow {
+    border: 1px solid var(--border);
+  }
+
+  .dark-theme .tooltip.parts-tooltip-container.parts-bubble.slackified-tooltip .arrow.down {
+    border-left-color: var(--bg);
+    border-top-color: var(--bg);
+  }
+}

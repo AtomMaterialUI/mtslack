@@ -1,0 +1,403 @@
+#mtslack {
+  .p-bookmarks_bar {
+    background: var(--contrast);
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+
+    .c-button-unstyled:hover {
+      background: var(--button);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-bookmarks_bar_modal__preview {
+    border: 1px solid var(--active);
+    box-shadow: 0 0 4px var(--active);
+  }
+
+  .p-bookmarks_bar__pins_popover_button__icon {
+    color: var(--fg);
+  }
+
+  .p-tiles__tile {
+    &:not(:last-child) {
+      border-right: 1px solid var(--border);
+    }
+  }
+
+  .p-tiles__tile:not(.p-tiles__tile--active) {
+    .c-message_kit__background,
+    .c-message_list__day_divider,
+    .c-virtual_list__item,
+    .c-virtual_list__item--sticky,
+    .p-activity_page__item_background,
+    .p-bookmarks_bar,
+    .p-flexpane--iap1 .p-flexpane_header,
+    .p-message_pane .c-message_list.c-virtual_list--scrollbar > .c-scrollbar__hider:before,
+    .p-threads_flexpane,
+    .p-threads_view__default_background,
+    .p-threads_view_load_older_message,
+    .p-view_header--tiles,
+    .workspace__primary_view_footer {
+      background: var(--bg);
+    }
+
+    .c-wysiwyg_container--theme_light_bordered {
+      border-color: var(--active);
+    }
+
+    .c-wysiwyg_container--theme_dark_bordered {
+      border-color: var(--active);
+    }
+
+    &::after {
+      background-color: var(--contrast);
+    }
+  }
+
+  .p-bookmarks_bar--dropping {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-bookmarks_bar--with-hide-on-scroll {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-bookmarks_bar__folder_bookmarks_button button {
+    color: var(--fg);
+
+    &:active {
+      background-color: var(--border);
+    }
+  }
+
+  .p-bookmarks_bar__folder_bookmarks_button--collapsed button {
+    color: var(--fg);
+
+    &:active {
+      background-color: var(--border);
+    }
+  }
+
+  .p-bookmarks_bar__folder_bookmarks_add_bookmark {
+    &.c-menu_item__button {
+      color: var(--fg);
+    }
+
+    &.c-menu_item__button--highlighted {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-bookmarks_bar__item {
+    color: var(--fg);
+
+    &:active {
+      background-color: var(--button);
+    }
+  }
+
+  .p-bookmarks_bar__retry {
+    color: var(--disabled);
+  }
+
+  .p-bookmarks_bar__bookmark {
+    color: var(--fg);
+
+    &:active {
+      background-color: var(--button);
+    }
+  }
+
+  .p-bookmarks_bar__bookmark--dragging {
+    background: none !important;
+    color: var(--text) !important;
+  }
+
+  .p-bookmarks_bar__bookmark__icon {
+    background: var(--contrast);
+    border: 1px solid var(--border);
+  }
+
+  .p-bookmarks_bar__bookmark__tooltip_url {
+    color: var(--accent2);
+  }
+
+  .p-bookmarks_bar__add_bookmark_button {
+    color: var(--text);
+
+    &:active {
+      background-color: var(--button);
+    }
+  }
+
+  .p-bookmarks_bar__add_bookmark_button--add_new {
+    color: var(--text);
+
+    &:active {
+      background-color: var(--button);
+    }
+  }
+
+  .p-bookmarks_bar__add_bookmark_button__add_new_bookmark .c-menu_item__icon,
+  .p-bookmarks_bar__add_bookmark_button__suggested_bookmark .c-menu_item__icon {
+    background: var(--accent);
+  }
+
+  .p-bookmarks_bar__add_bookmark_button__add_new_bookmark {
+    &.c-menu_item__button--highlighted .c-icon:before,
+    &.c-menu_item__button .c-icon:before {
+      color: var(--primary);
+    }
+  }
+
+  .p-bookmarks_bar__add_bookmark_button__suggested_bookmark {
+    &.c-menu_item__button--highlighted .c-icon:before,
+    &.c-menu_item__button .c-icon:before {
+      color: var(--primary);
+    }
+  }
+
+  .p-bookmarks_bar__collapsed_bookmarks_button--hovering .c-button-unstyled {
+    background: var(--button);
+    color: var(--fg);
+  }
+
+  .p-bookmarks_bar__collapsed_bookmarks_button button {
+    color: var(--fg);
+
+    &:active {
+      background-color: var(--hl);
+    }
+  }
+
+  .p-bookmarks_bar__collapsed_bookmarks_button__item {
+    &.c-menu_item__button--highlighted .p-bookmarks_bar__bookmark {
+      color: var(--accent);
+
+      .p-bookmarks_bar__bookmark__icon {
+        color: var(--fg);
+      }
+
+      &:active {
+        background: none;
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-bookmarks_bar__bookmark--dropping_on_left {
+    border-left: 2px solid var(--hl);
+  }
+
+  .p-bookmarks_bar__bookmark--dropping_on_right {
+    border-right: 2px solid var(--hl);
+  }
+
+  .p-bookmarks_bar__bookmark--dropping_on_bottom {
+    border-bottom: 2px solid var(--hl) !important;
+  }
+
+  .p-bookmarks_bar__bookmark--dropping_on_top {
+    border-top: 2px solid var(--hl) !important;
+  }
+
+  .p-bookmarks_bar__folder_bookmarks_button__bookmark {
+    .p-bookmarks_bar__bookmark {
+      color: var(--fg);
+    }
+  }
+
+  .p-bookmarks_bar__folder_bookmarks_button__bookmark_pin_option,
+  .p-bookmarks_bar__collapsed_bookmarks_button__bookmark_pin_option {
+    color: var(--primary);
+  }
+
+  .p-bookmarks_bar__collapsed_bookmarks__add_bookmarks_option.c-menu_item__button--highlighted {
+    .p-bookmarks_bar__folder_bookmarks_button__bookmark_pin_option,
+    .p-bookmarks_bar__collapsed_bookmarks_button__bookmark_pin_option {
+      color: var(--primary);
+    }
+  }
+
+  .p-bookmarks_bar__pins_popover_button {
+    color: var(--primary);
+
+    &:active {
+      background-color: var(--button);
+    }
+  }
+
+  .p-bookmarks_bar_modal__input_section_title__container__image__icon {
+    color: var(--primary);
+  }
+
+  .p-bookmarks_bar_modal__bookmarks_intro {
+    background: var(--secondBg);
+  }
+
+  .p-bookmarks_bar_modal__bookmarks_intro--dark {
+    background: var(--secondBg);
+  }
+
+  .p-bookmarks_bar__meetings_popover_button {
+    color: var(--fg);
+  }
+
+  .p-bookmarks_bar__meetings_popover_button__icon {
+    color: var(--fg);
+  }
+
+  .p-bookmarks_bar__pins_popover_button__overflow--highlighted {
+    color: var(--primary);
+  }
+
+  .p-bookmarks_bar_modal__input_section_title__container__image__icon--chevron-down {
+    &:after {
+      border-left: 1px solid var(--active);
+    }
+  }
+
+  .p-bookmarks_bar__calls_button {
+    button {
+      color: var(--fg);
+
+      &:active {
+        background-color: var(--border);
+      }
+    }
+  }
+
+  .p-bookmarks_bar__ez_subscribe_button {
+    color: var(--fg);
+
+    &:active {
+      background-color: var(--border);
+    }
+  }
+
+  .p-bookmarks_bar__ez_subscribe_button__overflow--highlighted {
+    color: var(--primary);
+  }
+
+  .p-bookmarks_bar__last_updated_indicator {
+    background: var(--accent);
+  }
+
+  .p-bookmarks_bar--vertical {
+    .p-bookmarks_bar__bookmark {
+      color: var(--fg);
+    }
+
+    .p-bookmarks_bar__add_bookmark_button {
+      color: var(--text);
+
+      &:active {
+        background-color: var(--border);
+      }
+    }
+
+    .c-icon {
+      color: var(--text);
+    }
+
+    .p-bookmarks_bar__bookmark__folder_carat {
+      color: var(--text);
+    }
+
+    &.p-bookmarks_bar--dropping {
+      .p-bookmarks_bar__bookmark--dropping_on_bottom {
+        box-shadow: 0 2px 0 0 var(--accent);
+      }
+
+      .p-bookmarks_bar__bookmark--dropping_on_top {
+        box-shadow: 0 -2px 0 0 var(--accent);
+      }
+    }
+  }
+
+  .p-bookmarks_bar_vertical_header__title {
+    color: var(--fg);
+  }
+
+  .p-bookmarks_bar_vertical_header__actions button {
+    color: var(--fg) !important;
+  }
+
+  .p-bookmarks_bar_vertical_show_more_button {
+    color: var(--accent);
+  }
+
+  .p-bookmarks_bar_vertical_empty_state {
+    .p-bookmarks_bar_vertical_empty_state__text {
+      color: var(--text);
+    }
+
+    .p-bookmarks_bar_vertical_empty_state__actions {
+      color: var(--accent);
+    }
+  }
+
+  .p-bookmarks_bar--canvas_bar:hover {
+    background: var(--secondBg);
+  }
+
+  .p-bookmarks_bar__expand_canvas_button_icon {
+    color: var(--text);
+  }
+
+  .p-bookmarks_bar__channel_canvas_title--empty {
+    color: var(--text);
+
+    &:active {
+      background-color: var(--border);
+    }
+  }
+
+  .p-bookmarks_bar__channel_canvas_title__divider {
+    background-color: var(--border);
+  }
+
+  .p-bookmarks_bar__bookmark--disabled,
+  .p-bookmarks_bar__bookmark--dragging {
+    color: var(--text) !important;
+  }
+
+  .p-bookmarks_bar__bookmark__icon {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-bookmarks_bar__folder_bookmarks_button--hovering:not(.p-bookmarks_bar__bookmark--disabled) .c-button-unstyled {
+    background: var(--button);
+    color: var(--fg);
+  }
+
+  .p-bookmarks_bar__folder_bookmarks_button__item.c-menu_item__button--highlighted .p-bookmarks_bar__bookmark {
+    color: var(--selectFg2);
+
+    .p-bookmarks_bar__bookmark__icon {
+      color: var(--fg);
+    }
+  }
+
+  .p-bookmarks_bar_modal__input_section_title__container__image__icon--folder {
+    color: var(--text);
+
+    &:after {
+      border-left: 1px solid var(--active);
+    }
+  }
+
+  .p-bookmarks_bar__placeholder_holder--icon {
+    background: var(--excluded);
+  }
+
+  .p-bookmarks_bar__placeholder_holder--text {
+    background-color: var(--excluded);
+  }
+
+  .p-embedded_generic_bookmarks {
+    background: var(--bg);
+    color: var(--fg);
+  }
+}

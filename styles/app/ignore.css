@@ -1,0 +1,35 @@
+#mtslack {
+  .p-ignore_all_success_modal__icon_container {
+    background-color: var(--excluded);
+
+    i {
+      color: var(--red);
+    }
+  }
+
+  .p-ignore_forked_modal__button {
+    color: var(--fg);
+
+    i {
+      color: var(--text);
+    }
+
+    &.c-button-unstyled:hover {
+      background-color: var(--button);
+
+      i {
+        color: var(--fg);
+      }
+    }
+  }
+
+  .p-ignore_forked_modal__button--icon_container {
+    &:first-of-type {
+      background-color: var(--button);
+    }
+  }
+
+  .p-ignore_forked_modal__button--subtext {
+    color: var(--text);
+  }
+}

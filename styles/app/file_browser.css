@@ -1,0 +1,90 @@
+#mtslack {
+  .p-file_browser_file--media {
+    border: 1px solid var(--border);
+  }
+
+  .p-file_browser_file--detail {
+    + .p-file_browser_file--detail {
+      border-top: var(--border);
+    }
+  }
+
+  .p-file_browser_focused_grid__action,
+  .p-file_browser_focused_grid__title {
+    color: var(--text);
+  }
+
+  .p-file_browser_list {
+    .c-virtual_list__item:not(:first-child) {
+      border-top: var(--border);
+    }
+  }
+
+  .p-file_browser_focused_list__action,
+  .p-file_browser_focused_list__title {
+    color: var(--text);
+  }
+
+  .p-file_browser_section__action,
+  .p-file_browser_section__title {
+    color: var(--text);
+  }
+
+  .p-file_browser_search_results__title {
+    color: var(--text);
+  }
+
+  .p-file_storage_warning__results_warning_container {
+    color: var(--fg);
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-browse_page_results__channel_files_results_display {
+    background-color: var(--bg);
+  }
+
+  .p-browse_sidebar {
+    background-color: var(--contrast);
+  }
+
+  .p-browse_sidebar__divider {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-browse_sidebar__item {
+    &:not(.c-link--disabled) {
+      color: inherit;
+    }
+
+    &.p-browse_sidebar__item--selected {
+      background-color: var(--tree);
+      color: var(--primary);
+      position: relative;
+
+      &:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background-color: var(--accent);
+        border-radius: 6px;
+      }
+
+      &:hover {
+        background-color: var(--selectBg);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-ia4_client--theming .p-browse_sidebar__item.p-browse_sidebar__item--selected {
+    color: var(--primary);
+  }
+
+  .p-browse_sidebar__item:hover {
+    background-color: var(--tree);
+  }
+}

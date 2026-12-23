@@ -1,0 +1,82 @@
+#mtslack {
+  .c-member_slug--link {
+    background: var(--active);
+    color: var(--primary);
+    border-radius: 16px;
+    padding: 2px 4px;
+
+    &:hover {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+    }
+
+    &:visited,
+    &:link {
+      color: var(--primary);
+    }
+  }
+
+  .c-member_slug--grey {
+    background: var(--secondBg);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 2px 4px;
+
+    &:hover {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+    }
+
+    &:visited,
+    &:link {
+      color: var(--text);
+    }
+  }
+
+  .c-member_slug--unverified {
+    border: 1px dotted var(--active);
+    border-radius: 16px;
+    padding: 2px 4px;
+
+    &:hover {
+      border: 1px dotted var(--active);
+    }
+
+    &:before,
+    &:hover:before {
+      background: var(--primary);
+      color: var(--selectBg);
+    }
+
+    &:visited,
+    &:link {
+      color: var(--primary);
+    }
+  }
+
+  .c-member_slug--mention {
+    background: var(--active);
+    color: var(--fg);
+    border-radius: 16px;
+    padding: 2px 4px;
+
+    &:hover {
+      background: var(--selectBg);
+    }
+
+    &:visited,
+    &:link {
+      color: var(--primary);
+    }
+  }
+
+  .sk-client-theme--dark .c-member_slug--mention {
+    background: var(--active);
+    color: var(--fg);
+
+    &:hover {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+    }
+  }
+}

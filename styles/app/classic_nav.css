@@ -1,0 +1,385 @@
+/*.p-classic_nav {*/
+
+/*  background: $bg2;*/
+
+/*  color: $fg;*/
+
+/*}*/
+
+#mtslack {
+  .p-ia__view_header__info .p-classic_nav__model__title__info__topic--empty:hover {
+    color: var(--primary);
+  }
+
+  .p-classic_nav__team_messages_progress_bar_background {
+    stroke: var(--border) !important;
+  }
+
+  .p-classic_nav__team_messages_progress_bar_progress {
+    stroke: var(--accent) !important;
+  }
+
+  .p-classic_nav__team_messages_progress_bar_text {
+    fill: var(--fg) !important;
+  }
+
+  .c-menu_item__li--highlighted .p-classic_nav__team_messages_progress_bar_text {
+    fill: var(--primary) !important;
+  }
+
+  .p-classic_nav__team_messages_limit_meter {
+    color: var(--fg);
+  }
+
+  .p-classic_nav__team_messages_limit_meter__link {
+    color: var(--primary);
+  }
+
+  .p-classic_nav__team_messages_limit_meter__link--highlighted {
+    color: var(--selectFg2);
+  }
+
+  .p-classic_nav__team_messages_limit_meter__separator {
+    border-top: 2px var(--active) solid;
+  }
+
+  .p-classic_nav__team_menu__blurb__sub {
+    color: var(--text);
+  }
+
+  .p-classic_nav__channel_header__subtitle {
+    color: var(--text);
+  }
+
+  .p-classic_nav__model__title__name--dim {
+    color: var(--text);
+  }
+
+  .p-classic_nav__model__title__name__tabs__workspace {
+    background: var(--contrast);
+    color: var(--fg);
+  }
+
+  .p-classic_nav__model__title__name__status--im {
+    color: var(--text);
+  }
+
+  .p-ia__view_header .p-classic_nav__model__title__name__unmute {
+    color: var(--text);
+  }
+
+  .p-classic_nav__model__title__name__unmute {
+    &.c-button--focus-visible:focus,
+    &:hover {
+      color: var(--red);
+    }
+  }
+
+  .p-classic_nav__model__title__is_you {
+    color: var(--fg);
+  }
+
+  .p-classic_nav__model__title__info {
+    color: var(--fg);
+  }
+
+  .p-classic_nav__model__title__info__star--starred {
+    color: var(--yellow);
+  }
+
+  .p-classic_nav__model__title__info__star {
+    &.c-button--focus-visible:focus,
+    &:hover {
+      color: var(--yellow);
+    }
+  }
+
+  .p-classic_nav__model__title__info__members {
+    &.c-button--focus-visible:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-classic_nav__model__title__info__pins {
+    &.c-button--focus-visible:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-classic_nav__model__title__info__shared_teams {
+    &.c-button--focus-visible:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-classic_nav__model__title__info__topic__edit {
+    color: var(--primary);
+  }
+
+  .p-classic_nav__model__title__info__topic--focus-within .p-classic_nav__model__title__info__topic__text:before,
+  .p-classic_nav__model__title__info__topic:hover .p-classic_nav__model__title__info__topic__text:before {
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--border),
+    0 1px 1px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .p-classic_nav__model__button {
+    color: var(--text);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-classic_nav__model__button--active {
+    background: var(--border);
+    color: var(--fg);
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-classic_nav__model__button--tooltip {
+    color: var(--text);
+  }
+
+  .p-classic_nav__model__button--disabled {
+    color: var(--disabled);
+
+    &:hover {
+      color: var(--disabled);
+    }
+  }
+
+  .p-classic_nav__model__menu__jump {
+    color: var(--fg);
+  }
+
+  .p-classic_nav__model__menu__jump__back {
+    border-top: 1px solid var(--border);
+
+    &:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-shared_channels_team_menu_item__label--new {
+    background-color: var(--accent2);
+    color: var(--selectFg2);
+  }
+
+  .p-classic_nav__right__search {
+    background: var(--contrast);
+    border: 1px solid var(--button);
+    color: var(--fg);
+
+    &:hover {
+      border-color: var(--active);
+    }
+  }
+
+  .p-classic_nav__right__search--dark {
+    background: var(--contrast);
+  }
+
+  .p-classic_nav__right__search--is_highlighted {
+    background-color: var(--contrast);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .p-classic_nav__right__search__icon {
+    color: var(--text);
+  }
+
+  .p-classic_nav__right__search:hover .p-classic_nav__right__search__icon,
+  .p-classic_nav__right__search:not(.p-classic_nav__right__search--dark):hover .p-classic_nav__right__search__icon {
+    color: var(--primary);
+  }
+
+  .p-classic_nav__right__search__placeholder {
+    color: var(--disabled);
+  }
+
+  .p-classic_nav__right__search:hover .p-classic_nav__right__search__placeholder,
+  .p-classic_nav__right__search:not(.p-classic_nav__right__search--dark):hover
+  .p-classic_nav__right__search__placeholder {
+    color: var(--fg);
+  }
+
+  .p-classic_nav__right__search:hover .p-classic_nav__right__search__text,
+  .p-classic_nav__right__search:not(.p-classic_nav__right__search--dark):hover .p-classic_nav__right__search__text {
+    color: var(--primary);
+  }
+
+  .p-classic_nav__right__search__clear {
+    color: var(--text);
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-classic_nav__right__button {
+    color: var(--text);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-classic_nav__right__button--activity:hover {
+    color: var(--red);
+  }
+
+  .p-classic_nav__right__button--stars:hover {
+    color: var(--yellow);
+  }
+
+  .p-classic_nav__right__button--shortcuts:hover {
+    color: var(--accent2);
+  }
+
+  .p-classic_nav__right__button--flexpanes {
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-classic_nav__right__button--active {
+    color: var(--primary);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+
+    &:before {
+      background: var(--active);
+    }
+  }
+
+  .p-classic_nav__right__help_count {
+    background-color: var(--accent);
+    border: 2px solid var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-classic_nav__tip_shortcut,
+  .p-classic_nav__tip_sub {
+    color: var(--text);
+  }
+
+  .p-classic_nav__right__whats_new {
+    background-color: var(--accent2);
+    color: var(--selectFg2);
+  }
+
+  .p-classic_nav__search_small_divider {
+    background: var(--border);
+  }
+
+  .p-classic_nav__right__button--search_small_highlighted {
+    color: var(--primary);
+
+    &:hover {
+      color: var(--primary);
+    }
+
+    &:before {
+      background: var(--button);
+    }
+  }
+
+  .p-ia__view_header .p-classic_nav__model__title__info__sep {
+    color: var(--text);
+  }
+
+  .p-shared_channel_trial_banner__body_icon {
+    color: var(--primary);
+  }
+
+  .c-message_stats__msg__nav_next,
+  .c-message_stats__msg__nav_prev {
+    color: var(--fg);
+  }
+
+  .c-message_stats__msg__nav_next:disabled,
+  .c-message_stats__msg__nav_prev:disabled {
+    color: var(--disabled);
+  }
+
+  .p-shared_channel_trial_banner,
+  .p-shared_channel_trial_banner--persistent {
+    background-color: var(--notif);
+    border-top: 1px solid var(--excluded);
+    border-bottom: 1px solid var(--excluded);
+  }
+
+  .sk-client-theme--dark .p-shared_channel_trial_banner,
+  .sk-client-theme--dark .p-shared_channel_trial_banner--persistent {
+    background: var(--notif);
+    border-top: 1px solid var(--excluded);
+    border-bottom: 1px solid var(--excluded);
+  }
+
+  .p-shared_channel_trial_banner--persistent_edu {
+    background-color: var(--notif);
+  }
+
+  .p-classic_nav__model__title__name__tabs__workspace_ia {
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+
+    .p-bookmarks_bar__pins_popover_button_wrapper {
+      &:before {
+        border-left: 1px solid var(--active);
+      }
+    }
+  }
+
+  .p-classic_nav__model__title__name--active {
+    color: var(--fg);
+  }
+
+  .p-ia__view_header--with-bookmarks-bar {
+    background: var(--contrast);
+  }
+
+  .p-ia__view_header__button--huddles {
+    border: 1px solid var(--active);
+  }
+
+  .p-classic_nav__legacy-call-menu_icon {
+    background-color: var(--excluded);
+    color: var(--disabled);
+  }
+
+  .p-call_menu_call_button__learn_more_link_container.p-call_menu__huddle_discovery_link_container__phase3 {
+    color: var(--accent2);
+  }
+
+  .sk-client-theme--dark
+  .p-call_menu_call_button__learn_more_link_container.p-call_menu__huddle_discovery_link_container__phase3 {
+    color: var(--fg);
+  }
+
+  .p-call_menu_call_button__learn_more_link.p-call_menu_call_button__learn_more_link__phase3 {
+    color: var(--accent2);
+  }
+
+  .sk-client-theme--dark .p-call_menu_call_button__learn_more_link.p-call_menu_call_button__learn_more_link__phase3 {
+    color: var(--fg);
+  }
+
+  .p-classic_nav__team_menu__blurb__name--gov_slack_icon {
+    color: var(--accent2);
+  }
+
+  .p-classic_nav__team_menu__blurb__name--gov_slack_icon--dark {
+    color: var(--accent2);
+  }
+}

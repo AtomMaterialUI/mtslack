@@ -1,0 +1,41 @@
+#mtslack {
+  .c-toast {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .c-toast {
+    .c-link--button {
+      color: var(--fg);
+
+      &:active,
+      &:focus,
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+
+    a {
+      color: var(--primary);
+
+      &:active,
+      &:focus,
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-toast__close-button {
+    background: var(--button);
+    color: var(--fg);
+  }
+
+  .c-toast {
+    .c-button--focus-visible:focus,
+    .c-link--focus-visible:focus,
+    .focus-ring {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+}

@@ -1,0 +1,221 @@
+#mtslack {
+  .c-sk-modal_content {
+    background: var(--bg);
+  }
+
+  .c-sk-modal_content--indicateTop:after {
+    border-top: 1px solid var(--border);
+  }
+
+  .c-sk-modal_content--indicateBottom:after {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .c-sk-modal_header {
+    background-color: var(--bg);
+  }
+
+  .p-channel_section_modal_input__clear_icon {
+    color: var(--text);
+  }
+
+  .p-channel_section_modal_input__emoji_picker {
+    border-right: 1px solid var(--active);
+
+    .p-channel_section_modal_input__emoji_circle_icon {
+      color: var(--yellow);
+    }
+
+    .p-channel_section_modal_input__emoji_happy_icon {
+      color: var(--fg);
+    }
+  }
+
+  .p-channel_section_modal_input__emoji_picker:hover {
+    .p-channel_section_modal_input__emoji_circle_icon {
+      color: var(--yellow);
+    }
+
+    .p-channel_section_modal_input__emoji_happy_icon {
+      color: var(--black);
+    }
+  }
+
+  .p-channel_section_modal_input__empty_emoji {
+    color: var(--disabled);
+  }
+
+  .p-channel_section_modal_input__duration_picker--focus-visible {
+    box-shadow: 0 0 0 1px var(--accent),
+    0 0 0 5px var(--accentT);
+  }
+
+  .p-channel_section_modal_input__duration_picker_select {
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-webkit-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-moz-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-ms-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::placeholder,
+    .c-input_select__selected_value--placeholder {
+      color: var(--disabled);
+    }
+  }
+
+  .p-channel_section_modal_input__custom_expiration_picker {
+    color: var(--text);
+
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-webkit-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-channel_section_modal_input__chevron_down,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-moz-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-channel_section_modal_input__chevron_down,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-ms-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-channel_section_modal_input__chevron_down,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-channel_section_modal_input__chevron_down {
+      color: var(--disabled);
+    }
+  }
+
+  .p-channel_section_modal_input--for_modern_user_menu .p-channel_section_modal_input__presets,
+  .p-channel_section_modal_input--for_team_menu .p-channel_section_modal_input__presets {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-channel_section_modal_input--for_team_site
+  .p-channel_section_modal_input__duration_picker_select
+  .c-input_select__selected_value--placeholder {
+    color: var(--fg);
+  }
+
+  .p-channel_section_modal_input__presets_section_header {
+    color: var(--text);
+  }
+
+  .p-channel_section_modal_input__dialog {
+    .p-channel_section_modal_input__preset_option_description,
+    .p-channel_section_modal_input__preset_option_duration {
+      color: var(--text);
+    }
+  }
+
+  .p-channel_section_modal_input__dialog .p-channel_section_modal_input__preset_option {
+    &:focus {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+
+      &:link,
+      &:visited {
+        background-color: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+
+    &:hover {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+
+      &:link,
+      &:visited {
+        background-color: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+
+    &:focus {
+      .p-channel_section_modal_input__preset_option_description,
+      .p-channel_section_modal_input__preset_option_duration {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:hover {
+      .p-channel_section_modal_input__preset_option_description,
+      .p-channel_section_modal_input__preset_option_duration {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-channel_section_selector--has_standard_channel_section {
+    &.p-channel_section_selector--has_dropdown_focus,
+    &.p-channel_section_selector--has_star_focus,
+    &.p-channel_section_selector--is_dropdown_open,
+    &.p-channel_section_selector:hover {
+      border-color: var(--active);
+    }
+
+    &.p-channel_section_selector--has_dropdown_focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-channel_section_selector {
+    transition: border-color 0.16s cubic-bezier(0.36, 0.19, 0.29, 1);
+  }
+
+  .p-channel_section_selector__dropdown,
+  .p-channel_section_selector__star {
+    color: var(--text);
+  }
+
+  .p-channel_section_selector--has_star_focus .p-channel_section_selector__star,
+  .p-channel_section_selector__star:hover {
+    background-color: var(--active);
+  }
+
+  .p-channel_section_selector--has_dropdown_focus .p-channel_section_selector__dropdown,
+  .p-channel_section_selector--is_dropdown_open .p-channel_section_selector__dropdown {
+    color: var(--fg);
+    background-color: var(--active);
+  }
+
+  .p-channel_section_selector__dropdown {
+    &:hover {
+      color: var(--fg);
+      background-color: var(--active);
+    }
+  }
+
+  .p-channel_section_selector__star--active {
+    color: var(--yellow);
+  }
+
+  .c-sk-modal_footer--speedbump {
+    background-color: var(--bg);
+  }
+
+  .c-modal_speed_bump {
+    background-color: var(--bg);
+    border-top: 1px solid var(--active);
+  }
+
+  .p-async_modals__list {
+    &.top_border {
+      border-top: solid 1px var(--active);
+    }
+
+    > li {
+      border-bottom: solid 1px var(--active);
+    }
+  }
+
+  .c-modal_speed_bump_content {
+    background: var(--bg);
+    border-top-color: var(--active);
+  }
+}

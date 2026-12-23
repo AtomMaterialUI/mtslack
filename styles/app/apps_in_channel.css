@@ -1,0 +1,25 @@
+#mtslack {
+  .p-apps_in_channel_dialog__list_item {
+    &:hover {
+      background-color: var(--active);
+    }
+  }
+
+  .p-apps_in_channel_dialog__list {
+    border-bottom: var(--active);
+  }
+
+  .p-apps_in_channel_dialog__list--indicate-top {
+    border-top: var(--active);
+  }
+
+  .p-apps_in_channel_dialog__loading {
+    color: var(--accent);
+  }
+
+  .p-pages_list__list_item--focus-visible {
+    &:after {
+      box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accentT);
+    }
+  }
+}

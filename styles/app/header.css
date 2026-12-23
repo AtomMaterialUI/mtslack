@@ -1,0 +1,61 @@
+#mtslack {
+  .p-flexpane--iap1 .p-flexpane_header,
+  .p-flexpane_header {
+    background: var(--secondBg);
+    border-bottom: 1px solid var(--secondBg);
+  }
+
+  .p-flexpane_header__control {
+    color: var(--disabled);
+
+    &:hover {
+      color: var(--fg);
+    }
+
+    &:active {
+      color: var(--primary);
+    }
+  }
+
+  .p-flexpane__floating_loader {
+    background: var(--bg);
+  }
+
+  .p-flexpane__body--empty_loading {
+    background-color: var(--bg);
+
+    &:after {
+      background-image: linear-gradient(transparent, var(--bg));
+    }
+  }
+
+  .p-flexpane__body--empty {
+    background-color: var(--bg);
+  }
+
+  .p-header_banner {
+    background-color: var(--bg);
+  }
+
+  .p-flexpane_subheader {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-flexpane__footer {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-flexpane--ia_details_popover .p-flexpane_header {
+    border-bottom: none;
+  }
+}
+
+@keyframes p-flexpane--highlight {
+  20% {
+    background: var(--excluded);
+  }
+
+  60% {
+    background: var(--excluded);
+  }
+}

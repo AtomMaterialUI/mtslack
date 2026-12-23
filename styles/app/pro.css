@@ -1,0 +1,23 @@
+#mtslack {
+  .p-pro_badge--gold {
+    background-color: var(--primary);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-pro_badge--purple,
+  .p-pro_badge--purple {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .c-menu_item__li--highlighted .p-pro_badge--purple,
+  .c-menu_item__li--highlighted .p-pro_badge--purple {
+    background-color: var(--selectBg);
+    color: var(--selectFg2);
+  }
+
+  .p-pro_badge--white {
+    background-color: var(--selectFg2);
+    color: var(--accent);
+  }
+}

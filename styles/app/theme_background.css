@@ -1,0 +1,22 @@
+#mtslack {
+  .p-theme_background {
+    background: var(--contrast) !important;
+
+    &.p-theme_background--sunroof {
+      -webkit-mask: linear-gradient(180deg, var(--bg), var(--secondBg) 200px);
+    }
+  }
+
+  .p-theme_background.p-theme_background--huddle-mini {
+    border: 1px solid var(--border);
+  }
+
+  .p-ia4_client--blurred-window .p-theme_background.p-theme_background--sunroof,
+  .p-window--blurred .p-theme_background.p-theme_background--sunroof {
+    filter: brightness(0.9);
+  }
+
+  .p-theme_background.p-theme_background--huddle-mini {
+    border: 1px solid var(--border);
+  }
+}

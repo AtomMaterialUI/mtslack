@@ -1,0 +1,117 @@
+#mtslack {
+  input[type='radio'] {
+    /*opacity: 0 !important; // hide it*/
+    margin-right: 10px !important;
+    margin-left: 2px;
+    margin-bottom: 4px;
+    filter: none !important;
+    position: relative;
+
+    &:before {
+      position: relative !important;
+      cursor: pointer !important;
+      padding: 0 !important;
+    }
+
+    /* Box.*/
+
+    &:before {
+      position: relative;
+      content: '' !important;
+      display: inline-block !important;
+      vertical-align: text-top !important;
+      width: 18px !important;
+      height: 18px !important;
+      background: var(--bg) !important;
+      border: 2px solid var(--accent) !important;
+      border-radius: 50% !important;
+      left: -2px;
+      top: 0px;
+    }
+
+    /* Box hover*/
+
+    &:hover:before {
+      background: var(--contrast) !important;
+    }
+
+    /* Disabled state label.*/
+
+    &:disabled:before {
+      color: var(--disabled) !important;
+      cursor: auto !important;
+    }
+
+    /* Disabled box.*/
+
+    &:disabled:before {
+      box-shadow: none !important;
+      background: var(--disabled) !important;
+    }
+
+    /* Checkmark. Could be replaced with an image*/
+
+    &:checked:before {
+      content: '' !important;
+      position: absolute !important;
+      left: -2px !important;
+      top: 0px !important;
+      background: var(--bg) !important;
+      width: 18px !important;
+      height: 18px !important;
+      border: 2px solid var(--accent) !important;
+    }
+
+    &:checked:after {
+      content: '' !important;
+      position: absolute !important;
+      left: 0px !important;
+      top: 2px !important;
+      background: var(--accent) !important;
+      width: 14px !important;
+      height: 14px !important;
+      transform: scale(0.6) !important;
+      border-radius: 50% !important;
+    }
+  }
+
+  .c-legend--disabled {
+    color: var(--disabled);
+  }
+
+  .p-radio_option_panel_box {
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+
+  .p-radio_option_panel_box--disabled {
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .p-radio_option_panel_content__text--secondary {
+    color: var(--text);
+  }
+
+  .p-radio_option_panel_icon--selected {
+    color: var(--accent);
+  }
+
+  .p-radio_option_panel_icon--disabled {
+    color: var(--disabled);
+  }
+
+  .p-radio_option_panel_box--unselected {
+    &:focus,
+    &:hover {
+      background-color: var(--bg);
+    }
+  }
+
+  .p-radio_option_panel_box--selected {
+    &:focus,
+    &:hover {
+      background-color: var(--excluded);
+    }
+  }
+}

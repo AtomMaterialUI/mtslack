@@ -1,0 +1,133 @@
+#mtslack {
+  .c-tooltip__tip__arrow {
+    background: var(--notif);
+    border-color: var(--notif);
+  }
+
+  .sk-client-theme--dark {
+    ::-moz-selection,
+    ::selection {
+      background-color: var(--selectBg);
+      color: var(--selectFg2);
+    }
+
+    .c-tooltip__tip {
+      background-color: var(--notif);
+
+      .c-tooltip__tip__arrow {
+        background-color: var(--notif);
+        border: 1px solid var(--notif);
+      }
+    }
+
+    .c-tooltip__tip--left .c-tooltip__tip__arrow {
+      border-left-color: var(--notif);
+    }
+
+    .c-tooltip__tip--right .c-tooltip__tip__arrow {
+      border-right-color: var(--notif);
+    }
+
+    .c-tooltip__tip--top-left .c-tooltip__tip__arrow,
+    .c-tooltip__tip--top-right .c-tooltip__tip__arrow,
+    .c-tooltip__tip--top .c-tooltip__tip__arrow {
+      border-top-color: var(--notif);
+    }
+
+    .c-tooltip__tip--bottom-left .c-tooltip__tip__arrow,
+    .c-tooltip__tip--bottom-right .c-tooltip__tip__arrow,
+    .c-tooltip__tip--bottom .c-tooltip__tip__arrow {
+      border-bottom-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip {
+    color: var(--fg);
+    background-color: var(--notif);
+  }
+
+  .c-tooltip__subtitle {
+    color: var(--text);
+  }
+
+  .c-tooltip__tip_shortcut {
+    color: var(--text);
+  }
+
+  .c-tooltip__tip--left {
+    .c-tooltip__tip__arrow {
+      border-left-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip--right {
+    .c-tooltip__tip__arrow {
+      border-right-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip--top {
+    .c-tooltip__tip__arrow {
+      border-top-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip--top-left {
+    .c-tooltip__tip__arrow {
+      border-top-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip--top-right {
+    .c-tooltip__tip__arrow {
+      border-top-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip--bottom {
+    .c-tooltip__tip__arrow {
+      border-bottom-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip--bottom-left {
+    .c-tooltip__tip__arrow {
+      border-bottom-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip--bottom-right {
+    .c-tooltip__tip__arrow {
+      border-bottom-color: var(--notif);
+    }
+  }
+
+  .c-tooltip__tip.c-tooltip__tip--success {
+    background-color: var(--green);
+    color: var(--bg);
+
+    &.c-tooltip__tip--left .c-tooltip__tip__arrow {
+      border-left-color: var(--green);
+    }
+
+    &.c-tooltip__tip--right .c-tooltip__tip__arrow {
+      border-right-color: var(--green);
+    }
+
+    &.c-tooltip__tip--top-left .c-tooltip__tip__arrow,
+    &.c-tooltip__tip--top-right .c-tooltip__tip__arrow,
+    &.c-tooltip__tip--top .c-tooltip__tip__arrow {
+      border-top-color: var(--green);
+    }
+
+    &.c-tooltip__tip--bottom-left .c-tooltip__tip__arrow,
+    &.c-tooltip__tip--bottom-right .c-tooltip__tip__arrow,
+    &.c-tooltip__tip--bottom .c-tooltip__tip__arrow {
+      border-bottom-color: var(--green);
+    }
+  }
+
+  .c-tooltip__sonic_placeholder {
+    color: var(--disabled);
+  }
+}

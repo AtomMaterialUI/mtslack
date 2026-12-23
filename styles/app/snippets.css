@@ -1,0 +1,15 @@
+#mtslack {
+  .c-dialog__footer .p-snippet_dialog__footer_share_inputs,
+  .c-dialog__footer .p-create_gdoc_dialog__footer_share_inputs,
+  .p-snippet_dialog__footer_share_inputs {
+    color: var(--fg);
+  }
+
+  .p-snippet_editor__codemirror--focus-within .CodeMirror {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT) !important;
+  }
+
+  .p-snippet_editor__codemirror .CodeMirror-scroll {
+    background: var(--contrast);
+  }
+}

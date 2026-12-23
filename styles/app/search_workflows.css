@@ -1,0 +1,37 @@
+#mtslack {
+  .p-search_workflows_item {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-search_workflows_item--focused,
+  .p-search_workflows_item:hover {
+    border-color: var(--border);
+  }
+
+  .p-search_workflows_item-information {
+    color: var(--fg);
+  }
+
+  .p-search_workflows_item-information--description {
+    color: var(--text);
+  }
+
+  .p-search_workflows_nux_banner {
+    background-color: var(--notif);
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+
+    .p-search_workflows_nux_banner_close {
+      color: var(--fg);
+    }
+  }
+
+  .p-search_workflows_nux_banner_title {
+    color: var(--fg);
+  }
+
+  .p-search_workflows_nux_banner_description {
+    color: var(--text);
+  }
+}

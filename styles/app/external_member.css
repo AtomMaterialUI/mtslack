@@ -1,0 +1,50 @@
+#mtslack {
+  .p-external_member_awareness_banner {
+    background-color: var(--excluded);
+    border: 1px solid var(--hl);
+  }
+
+  .sk-client-theme--dark .p-external_member_awareness_banner {
+    background-color: var(--excluded);
+  }
+
+  .sk-client-theme--dark
+  .p-external_member_awareness_banner
+  .p-external_member_awareness_banner__company_pile_container
+  .p-connection_info_icon__icon
+  + .p-connection_info_icon__icon {
+    box-shadow: -2px 0 0 var(--button), -2px 1px 0 var(--button), -2px -1px var(--button);
+  }
+
+  .p-external_member_awareness_banner {
+    .p-external_member_awareness_banner__description__text {
+      color: var(--fg);
+    }
+
+    .p-external_member_awareness_banner__description__title {
+      color: var(--fg);
+    }
+
+    .p-external_member_awareness_banner__description__text__cta {
+      color: var(--primary);
+
+      &:hover {
+        color: var(--primary);
+      }
+
+      &:focus {
+        color: var(--primary);
+        --saf-0: $primary;
+        box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+      }
+    }
+
+    .p-external_member_awareness_banner__close_button {
+      &:focus {
+        color: var(--fg);
+        --saf-0: $primary;
+        box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+      }
+    }
+  }
+}

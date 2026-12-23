@@ -1,0 +1,14 @@
+#mtslack {
+  .p-starred_item {
+    border: none;
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-starred_item__file {
+    border-bottom: 1px solid var(--active);
+
+    &:hover {
+      background: var(--secondBg);
+    }
+  }
+}

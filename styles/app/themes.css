@@ -1,0 +1,43 @@
+#mtslack {
+  .p-prefs_modal__theme_thumb {
+    box-shadow: 0 0 0 1px var(--primary), 0 1px 3px 0 var(--primaryT);
+  }
+
+  .p-prefs_modal__theme {
+    background-color: var(--bg);
+  }
+
+  .p-prefs_modal__theme--light {
+    background-color: var(--bg);
+  }
+
+  .p-prefs_modal__theme--dark {
+    background-color: var(--bg);
+  }
+
+  .p-prefs_modal__theme--dark .p-prefs_modal__theme_placeholder {
+    background-color: var(--secondBg);
+  }
+
+  .p-prefs_modal__theme_placeholder {
+    &:first-child {
+      background-color: var(--accent);
+    }
+
+    &:nth-child(2) {
+      background-color: var(--accent2);
+    }
+
+    &:nth-child(3) {
+      background-color: var(--primary);
+    }
+  }
+
+  .p-ia_custom_theme__heading {
+    color: var(--text);
+  }
+
+  .p-ia_builtin_themes__heading {
+    color: var(--text);
+  }
+}

@@ -1,0 +1,256 @@
+/** {*/
+
+/*  transition: background-color 1s ease, color 1s ease;*/
+
+/*}*/
+
+#mtslack {
+  html {
+    /*background: $bg;*/
+  }
+
+  body {
+    /*background: $bg;*/
+    color: var(--fg);
+
+    input[readonly] {
+      background: var(--contrast);
+    }
+  }
+
+  header,
+  footer {
+    background: var(--bg);
+    border-top-color: var(--border);
+    color: var(--fg);
+
+    ul a,
+    ul a:link {
+      color: var(--fg);
+    }
+
+    ul a {
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+
+    ul a:link {
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+
+    label,
+    .label {
+      background: transparent;
+      color: var(--fg);
+    }
+
+    label {
+      &:hover {
+        background: var(--hl);
+        color: var(--selectFg2);
+      }
+    }
+
+    .label {
+      &:hover {
+        background: var(--hl);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  a:active,
+  a:focus,
+  a:hover {
+    color: var(--selectFg2);
+  }
+
+  a:visited,
+  a:link {
+    color: var(--accent2);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--fg);
+
+    a {
+      color: var(--fg);
+    }
+  }
+
+  code {
+    background-color: var(--hl);
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+
+  blockquote:before {
+    background: var(--secondBg);
+  }
+
+  hr,
+  .divider {
+    border-top: 1px solid var(--active);
+  }
+
+  textarea,
+  input[type='text'] {
+    background-color: var(--contrast);
+    border-color: var(--border);
+    color: var(--fg);
+  }
+
+  textarea {
+    &:focus {
+      border-color: var(--primary);
+      border-width: 2px;
+    }
+  }
+
+  input[type='text'] {
+    &:focus {
+      border-color: var(--primary);
+      border-width: 2px;
+    }
+  }
+
+  input {
+    &[type='url'] {
+      &:active,
+      &:focus {
+        border-color: var(--primary);
+        border-width: 2px;
+      }
+    }
+
+    &[type='text'] {
+      &:active,
+      &:focus {
+        border-color: var(--primary);
+        border-width: 2px;
+      }
+    }
+
+    &[type='number'] {
+      &:active,
+      &:focus {
+        border-color: var(--primary);
+        border-width: 2px;
+      }
+    }
+
+    &[type='email'] {
+      &:active,
+      &:focus {
+        border-color: var(--primary);
+        border-width: 2px;
+      }
+    }
+
+    &[type='password'] {
+      &:active,
+      &:focus {
+        border-color: var(--primary);
+        border-width: 2px;
+      }
+    }
+  }
+
+  input {
+    &[type='url'],
+    &[type='text'],
+    &[type='tel'],
+    &[type='number'],
+    &[type='email'],
+    &[type='password'] {
+      background: var(--contrast);
+      border: 1px solid var(--active);
+      color: var(--fg);
+    }
+  }
+
+  textarea {
+    border: 1px solid var(--active);
+    color: var(--fg);
+
+    &:active,
+    &:focus {
+      border-color: var(--primary);
+      border-width: 2px;
+    }
+  }
+
+  select {
+    background-color: var(--button);
+    border-color: var(--border);
+    color: var(--text);
+
+    &:active,
+    &:focus {
+      border-color: var(--primary);
+      border-width: 2px;
+    }
+  }
+
+  input:-moz-placeholder,
+  textarea:-moz-placeholder,
+  input:-ms-input-placeholder,
+  textarea:-ms-input-placeholder,
+  input::-webkit-input-placeholder,
+  textarea::-webkit-input-placeholder,
+  ::-webkit-input-placeholder,
+  ::-moz-placeholder,
+  ::-moz-placeholder,
+  ::-ms-input-placeholder {
+    color: var(--disabled);
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    background: var(--button);
+    border-color: var(--active);
+    color: var(--disabled);
+  }
+
+  abbr {
+    border-color: var(--border);
+  }
+
+  blockquote {
+    border-color: var(--border);
+
+    small {
+      color: var(--disabled);
+    }
+  }
+
+  legend {
+    border: none;
+    color: var(--text);
+
+    small {
+      color: var(--text);
+    }
+  }
+
+  .sk-client-theme--dark ::selection,
+  ::selection {
+    background-color: var(--tree) !important;
+    color: var(--selectFg2) !important;
+  }
+
+  .sk_foreground_max {
+    color: var(--text);
+  }
+}

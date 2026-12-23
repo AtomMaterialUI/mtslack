@@ -1,0 +1,243 @@
+#mtslack {
+  .p-ia__main_menu {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-ia__main_menu__separator {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-ia__main_menu__user__name_container {
+    background: var(--notif);
+  }
+
+  .p-ia__user_menu__blurb__status {
+    color: var(--text);
+  }
+
+  .p-ia__main_menu__user__status {
+    color: var(--text);
+  }
+
+  .p-ia__main_menu__user__status_alt {
+    color: var(--text);
+  }
+
+  .p-ia__nav__search {
+    border: 1px solid var(--active);
+  }
+
+  .p-ia__nav__history,
+  .p-ia__nav__search {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-ia__nav__history {
+    border: 1px solid var(--active);
+  }
+
+  .p-ia__nav__user__presence--stroke {
+    color: var(--bg);
+    -webkit-text-stroke: 4px var(--bg);
+  }
+
+  .p-ia__view_header {
+    border-bottom: 1px solid transparent;
+  }
+
+  .p-ia__view_header__info {
+    .p-classic_nav__model__title__info__topic {
+      color: var(--fg);
+    }
+  }
+
+  .p-ia__view_header__more,
+  .p-ia__view_header__tab {
+    color: var(--text);
+  }
+
+  .p-ia__view_header__more:hover,
+  .p-ia__view_header__tab--active,
+  .p-ia__view_header__tab:hover {
+    color: var(--selectFg2);
+  }
+
+  .p-ia__view_header__tab--active:after {
+    background: var(--active);
+  }
+
+  .p-classic_nav__model__title__info__actions {
+    &.c-button--focus-visible:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-ia__view_header__info .p-classic_nav__model__title__info__topic,
+  .p-ia__view_header__metadata,
+  .p-ia__view_header__subtitle {
+    color: var(--text);
+  }
+
+  .p-ia__view_header__details {
+    color: var(--text);
+
+    &:hover {
+      background-color: var(--active);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-channel_details_section__header--iap1 {
+    .p-channel_details_section__count {
+      color: var(--text);
+    }
+
+    .c-icon--inline.p-channel_details_section__icon {
+      color: var(--text);
+    }
+
+    .p-channel_details_section__caret_icon {
+      color: var(--fg);
+    }
+  }
+
+  .p-ia__main_menu__open_slack_app_icon {
+    background: var(--bg);
+  }
+
+  .p-ia__view_header__divider {
+    background-color: var(--border);
+  }
+
+  .p-ia__view_header__button {
+    color: var(--text);
+
+    &:hover {
+      background-color: var(--hl);
+      color: var(--selectFg2);
+    }
+
+    &:active {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-ia__view_header__button--open {
+    background-color: var(--button);
+    color: var(--fg);
+
+    &:focus,
+    &:hover {
+      background-color: var(--active);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-ia__view_header .p-classic_nav__model__button--calls {
+    color: var(--text);
+
+    &:hover {
+      background-color: var(--active);
+      color: var(--selectFg2);
+    }
+
+    &:active {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-user_group_base_row--active {
+    animation: p-user_group_base_row--highlighter 1s ease-out;
+  }
+
+  .p-ia__main_menu__user__presence {
+    color: var(--text);
+  }
+
+  .p-top_nav--iap2 .p-ia__nav__user__presence--stroke.c-presence--away {
+    background: transparent;
+  }
+
+  .p-ia__main_menu__user__availability-toggle:hover .c-presence {
+    color: var(--primary);
+  }
+
+  .p-ia__sidebar_header__mode__find_button {
+    background-color: var(--bg);
+  }
+
+  .p-top_nav--iap2 {
+    .p-ia__nav__user__presence--stroke {
+      -webkit-text-stroke: 3px var(--secondBg);
+    }
+  }
+
+  .p-ia__view_header__sidebar_toggle_button {
+    color: var(--text);
+
+    .p-ia__view_header__sidebar_toggle_dot.p-team_sidebar__unread_dot {
+      background-color: var(--fg);
+      border-color: var(--bg);
+    }
+
+    .p-ia__view_header__sidebar_toggle_dot--mentions.p-team_sidebar__unread_dot {
+      background-color: var(--accent);
+    }
+
+    &:hover {
+      background: var(--active);
+      color: var(--fg);
+
+      .p-ia__view_header__sidebar_toggle_dot.p-team_sidebar__unread_dot {
+        border-color: var(--accent);
+      }
+    }
+
+    &:active {
+      background: var(--active);
+
+      .p-ia__view_header__sidebar_toggle_dot.p-team_sidebar__unread_dot {
+        border-color: var(--accent);
+      }
+    }
+  }
+
+  .p-ia__view_header__sidebar_toggle_badge {
+    background: var(--accent);
+  }
+
+  .p-ia__view_header__sidebar_toggle_badge.p-team_sidebar__mentions_badge {
+    border-color: var(--active);
+  }
+
+  .p-ia__view_header__sidebar_toggle_dot.p-team_sidebar__unread_dot {
+    background: var(--accent);
+    border-color: var(--active);
+  }
+
+  .p-ia__sidebar_header__user__status {
+    background: var(--active);
+
+    &:hover {
+      background: var(--accentT);
+    }
+  }
+}
+
+@keyframes p-user_group_base_row--highlighter {
+  0% {
+    background: transparent;
+  }
+
+  10% {
+    background: var(--excluded);
+  }
+
+  to {
+    background: transparent;
+  }
+}

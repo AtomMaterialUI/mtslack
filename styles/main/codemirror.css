@@ -1,0 +1,344 @@
+#mtslack {
+  .cm-s-yonce.CodeMirror,
+  .CodeMirror {
+    background: var(--contrast);
+    color: var(--fg);
+    border-color: var(--hl);
+  }
+
+  .CodeMirror-gutter-filler,
+  .CodeMirror-scrollbar-filler {
+    background-color: var(--bg);
+  }
+
+  .CodeMirror-gutters {
+    border-right: 1px solid var(--border);
+    background-color: var(--secondBg);
+  }
+
+  .CodeMirror-linenumber {
+    color: var(--text);
+  }
+
+  .CodeMirror-guttermarker {
+    color: var(--fg);
+  }
+
+  .CodeMirror-guttermarker-subtle {
+    color: var(--disabled);
+  }
+
+  .CodeMirror-cursor {
+    border-left: 1px solid var(--accent);
+  }
+
+  .CodeMirror div.CodeMirror-secondarycursor {
+    border-left: 1px solid var(--active);
+  }
+
+  .cm-fat-cursor {
+    .CodeMirror-cursor {
+      background: var(--accent);
+    }
+  }
+
+  .cm-fat-cursor-mark {
+    background-color: var(--accentT);
+  }
+
+  .cm-animate-fat-cursor {
+    background-color: var(--accent);
+  }
+
+  .CodeMirror-ruler {
+    border-left: 1px solid var(--active);
+  }
+
+  .cm-s-yonce,
+  .cm-s-default {
+    div.CodeMirror-selected {
+      background: var(--selectBg);
+    }
+
+    .CodeMirror-line {
+      &::-moz-selection,
+      &::selection {
+        background: var(--selectBg);
+      }
+
+      > span {
+        &::-moz-selection,
+        &::selection {
+          background: var(--selectBg);
+        }
+
+        > span {
+          &::-moz-selection,
+          &::selection {
+            background: var(--selectBg);
+          }
+        }
+      }
+    }
+
+    .CodeMirror-selected,
+    .CodeMirror-selectedtext {
+      background: var(--selectBg);
+    }
+
+    .CodeMirror-gutters {
+      background: var(--contrast);
+    }
+
+    .CodeMirror-activeline .CodeMirror-linenumber.CodeMirror-gutter-elt {
+      background: var(--contrast);
+      color: var(--accent);
+    }
+
+    .CodeMirror-linenumber {
+      color: var(--text);
+    }
+
+    .CodeMirror-cursor {
+      border-left: 2px solid var(--accent);
+    }
+
+    .cm-searching {
+      background: var(--primary) !important;
+      outline: 1px solid var(--primary);
+      color: black;
+
+      &.CodeMirror-selectedtext {
+        background: var(--selectBg) !important;
+        color: var(--selectFg2);
+      }
+    }
+
+    .CodeMirror-activeline-background {
+      background: var(--hl);
+    }
+
+    .CodeMirror-matchingbracket {
+      color: var(--primary) !important;
+      outline: 1px solid var(--accent);
+    }
+
+    .cm-negative {
+      color: var(--red);
+    }
+
+    .cm-positive {
+      color: var(--green);
+    }
+
+    .cm-header {
+      color: var(--blue);
+    }
+
+    .cm-quote {
+      color: var(--green);
+    }
+
+    .cm-tag.cm-bracket,
+    .cm-operator,
+    .cm-qualifier {
+      color: var(--cyan);
+    }
+
+    .cm-keyword {
+      color: var(--purple);
+    }
+
+    .cm-atom {
+      color: var(--orange);
+    }
+
+    span.cm-type,
+    .cm-number {
+      color: var(--orange);
+    }
+
+    .cm-callee,
+    .cm-property.cm-def,
+    .cm-type.cm-def,
+    .cm-def {
+      color: var(--blue);
+    }
+
+    .cm-variable-2 {
+      color: var(--red);
+    }
+
+    .cm-type,
+    .cm-variable-3 {
+      color: var(--yellow);
+    }
+
+    .cm-comment {
+      color: var(--gray);
+    }
+
+    .cm-string {
+      color: var(--green);
+    }
+
+    .cm-string-2 {
+      color: var(--cyan);
+    }
+
+    .cm-meta,
+    .cm-qualifier {
+      color: var(--purple);
+    }
+
+    .cm-builtin {
+      color: var(--blue);
+    }
+
+    .cm-bracket {
+      color: var(--fg);
+    }
+
+    .cm-comment.cm-tag,
+    .cm-tag {
+      color: var(--red);
+    }
+
+    .cm-comment.cm-attribute,
+    .cm-attribute {
+      color: var(--yellow);
+    }
+
+    .cm-hr {
+      color: var(--active);
+    }
+
+    .cm-link {
+      color: var(--accent);
+    }
+
+    .cm-property,
+    .cm-variable {
+      color: var(--silver);
+    }
+
+    .cm-invalidchar,
+    .cm-error {
+      color: var(--red2);
+    }
+
+    span {
+      &.cm-variable {
+        color: var(--silver);
+        font-style: italic;
+      }
+
+      &.cm-variable-2 {
+        color: var(--purple);
+        font-style: italic;
+      }
+
+      &.cm-variable-3 {
+        color: var(--cyan);
+      }
+    }
+  }
+
+  div.CodeMirror span {
+    &.CodeMirror-matchingbracket {
+      color: var(--cyan);
+    }
+
+    &.CodeMirror-nonmatchingbracket {
+      color: var(--red);
+    }
+  }
+
+  .CodeMirror-matchingtag {
+    background: var(--orange);
+  }
+
+  .CodeMirror-activeline-background {
+    background: var(--tree);
+  }
+
+  .CodeMirror {
+    background: var(--contrast);
+  }
+
+  .CodeMirror-selected {
+    background: var(--selectBg);
+  }
+
+  .CodeMirror-focused .CodeMirror-selected {
+    background: var(--selectBg);
+  }
+
+  .CodeMirror-line {
+    &::-moz-selection {
+      background: var(--tree);
+    }
+
+    > span {
+      &::-moz-selection,
+      > span::-moz-selection {
+        background: var(--tree);
+      }
+    }
+
+    &::selection {
+      background: var(--tree);
+    }
+
+    > span {
+      &::selection,
+      > span::selection {
+        background: var(--tree);
+      }
+    }
+
+    &::-moz-selection {
+      background: var(--tree);
+    }
+
+    > span {
+      &::-moz-selection,
+      > span::-moz-selection {
+        background: var(--tree);
+      }
+    }
+  }
+
+  .cm-searching {
+    background-color: var(--accentT);
+  }
+
+  .CodeMirror {
+    border: 1px solid var(--active);
+    color: var(--fg);
+
+    .CodeMirror-gutters {
+      background-color: var(--bg);
+      border-color: var(--border);
+    }
+
+    .CodeMirror-linenumber {
+      color: var(--text);
+    }
+
+    &:focus,
+    &:hover {
+      border-color: var(--disabled);
+    }
+  }
+
+  .CodeMirror pre {
+    background-color: transparent;
+    border: none;
+  }
+
+  .CodeMirror pre.CodeMirror-line,
+  .CodeMirror pre.CodeMirror-line-like {
+    color: var(--fg);
+  }
+}

@@ -1,0 +1,530 @@
+#mtslack {
+  .c-menu_item__button {
+    color: var(--fg);
+
+    &:link,
+    &:visited {
+      color: var(--primary);
+    }
+  }
+
+  .c-menu_item__icon {
+    color: var(--fg);
+
+    .c-icon:before {
+      color: var(--fg);
+    }
+
+    img {
+      border: 1px solid var(--border);
+    }
+  }
+
+  .c-menu_item__link_icon,
+  .c-menu_item__shortcut {
+    color: var(--text);
+  }
+
+  .c-menu_item__button--highlighted {
+    .c-menu_item__link_icon,
+    .c-menu_item__shortcut {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-menu_item__glimmer {
+    color: var(--primary);
+  }
+
+  .c-menu_item__description {
+    color: var(--text);
+  }
+
+  .c-menu_item--standalone:hover {
+    background-color: var(--hl);
+    color: var(--selectFg2);
+
+    .c-menu_item__description,
+    .c-menu_item__glimmer {
+      color: var(--selectFg2);
+    }
+
+    .c-menu_item__icon {
+      color: var(--selectFg2);
+
+      .c-icon:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:link {
+      background-color: var(--hl);
+      color: var(--primary);
+
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--primary);
+      }
+
+      .c-menu_item__icon {
+        color: var(--primary);
+
+        .c-icon:before {
+          color: var(--primary);
+        }
+      }
+    }
+
+    &:visited {
+      background-color: var(--hl);
+      color: var(--accent2);
+    }
+  }
+
+  .c-menu_item__button--highlighted {
+    background-color: var(--selectBg);
+    color: var(--selectFg2);
+
+    .c-menu_item__description,
+    .c-menu_item__glimmer {
+      color: var(--selectFg2);
+    }
+
+    .c-menu_item__icon {
+      color: var(--selectFg2);
+
+      .c-icon:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:link {
+      background-color: var(--selectBg);
+      color: var(--primary);
+
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--primary);
+      }
+
+      .c-menu_item__icon {
+        color: var(--primary);
+
+        .c-icon:before {
+          color: var(--primary);
+        }
+      }
+    }
+
+    &:visited {
+      background-color: var(--selectBg);
+      color: var(--accent2);
+
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--accent2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--accent2);
+
+        .c-icon:before {
+          color: var(--accent2);
+        }
+      }
+    }
+  }
+
+  .no_touch a.c-menu_item__button--highlighted {
+    background-color: var(--selectBg);
+    color: var(--selectFg2);
+
+    .c-menu_item__description,
+    .c-menu_item__glimmer {
+      color: var(--selectFg2);
+    }
+
+    .c-menu_item__icon {
+      color: var(--selectFg2);
+
+      .c-icon:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:link {
+      background-color: var(--selectBg);
+      color: var(--primary);
+
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--primary);
+      }
+
+      .c-menu_item__icon {
+        color: var(--primary);
+
+        .c-icon:before {
+          color: var(--primary);
+        }
+      }
+    }
+
+    &:visited {
+      background-color: var(--selectBg);
+      color: var(--accent2);
+
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--accent2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--accent2);
+
+        .c-icon:before {
+          color: var(--accent2);
+        }
+      }
+    }
+  }
+
+  .c-menu_item--standalone:hover {
+    .c-menu_item__description,
+    .c-menu_item__glimmer,
+    .c-menu_item__icon {
+      color: var(--fg);
+    }
+
+    &:link {
+      .c-menu_item__description,
+      .c-menu_item__glimmer,
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:visited {
+      .c-menu_item__description,
+      .c-menu_item__glimmer,
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-menu_item__button--highlighted {
+    .c-menu_item__description,
+    .c-menu_item__glimmer,
+    .c-menu_item__icon {
+      color: var(--fg);
+    }
+
+    &:link {
+      .c-menu_item__description,
+      .c-menu_item__glimmer,
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:visited {
+      .c-menu_item__description,
+      .c-menu_item__glimmer,
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .no_touch a.c-menu_item__button--highlighted {
+    .c-menu_item__description,
+    .c-menu_item__glimmer,
+    .c-menu_item__icon {
+      color: var(--fg);
+    }
+
+    &:link {
+      .c-menu_item__description,
+      .c-menu_item__glimmer,
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:visited {
+      .c-menu_item__description,
+      .c-menu_item__glimmer,
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-menu_item__button--danger {
+    color: var(--red);
+
+    .c-menu_item__description {
+      color: var(--red);
+    }
+
+    &:link,
+    &:visited {
+      color: var(--red);
+
+      .c-menu_item__description {
+        color: var(--red);
+      }
+    }
+
+    &.c-menu_item__button--highlighted {
+      color: var(--selectFg2);
+      background-color: var(--red);
+
+      &:link,
+      &:visited {
+        color: var(--selectFg2);
+        background-color: var(--red);
+      }
+
+      .c-menu_item__description,
+      &:link .c-menu_item__description,
+      &:visited .c-menu_item__description {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-menu_item__button--disabled {
+    color: var(--disabled);
+
+    &.c-menu_item__button--danger {
+      color: var(--disabled);
+
+      &:link,
+      &:visited {
+        color: var(--disabled);
+      }
+    }
+
+    &:link,
+    &:visited {
+      color: var(--disabled);
+    }
+
+    &.c-menu_item__button--danger {
+      .c-menu_item__description,
+      &:link .c-menu_item__description,
+      &:visited .c-menu_item__description {
+        color: var(--disabled);
+      }
+    }
+
+    .c-menu_item__description,
+    &:link .c-menu_item__description,
+    &:visited .c-menu_item__description {
+      color: var(--disabled);
+    }
+  }
+
+  .c-menu_item__submenu-indicator {
+    color: var(--fg);
+  }
+
+  .c-menu_item__submenu-indicator:before {
+    color: var(--disabled);
+  }
+
+  .c-menu_item__button--highlighted .c-menu_item__submenu-indicator:before {
+    color: var(--fg);
+  }
+
+  .c-menu_item__new_label {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .c-menu_item__placeholder {
+    color: var(--disabled);
+  }
+
+  .c-menu_item__li--highlighted .c-menu_item__placeholder {
+    color: var(--disabled);
+  }
+
+  .c-menu_item_action_button--highlighted {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .c-menu_separator__separator {
+    border-top: 1px solid var(--active);
+  }
+
+  .c-menu {
+    background-color: var(--notif);
+    color: var(--fg);
+    box-shadow: 2px 4px 6px black;
+  }
+
+  .c-menu_item__header {
+    color: var(--fg);
+  }
+
+  .c-menu--nightshade_elevation {
+    background: var(--secondBg);
+  }
+
+  .c-menu_item__button--checked {
+    color: var(--primary);
+
+    &:hover {
+      color: var(--primary);
+    }
+
+    &.c-menu_item__button--highlighted {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-menu_item--standalone:hover {
+    .c-app_badge,
+    .c-menu_item__description,
+    .c-menu_item__glimmer {
+      color: var(--selectFg2);
+    }
+
+    .c-menu_item__icon {
+      color: var(--selectFg2);
+
+      .c-icon:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:link {
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--selectFg2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+
+        .c-icon:before {
+          color: var(--selectFg2);
+        }
+      }
+    }
+
+    &:visited {
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--selectFg2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+
+        .c-icon:before {
+          color: var(--selectFg2);
+        }
+      }
+    }
+  }
+
+  .c-menu_item__button--highlighted {
+    .c-app_badge,
+    .c-menu_item__description,
+    .c-menu_item__glimmer {
+      color: var(--selectFg2);
+    }
+
+    .c-menu_item__icon {
+      color: var(--selectFg2);
+
+      .c-icon:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:link {
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--selectFg2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+
+        .c-icon:before {
+          color: var(--selectFg2);
+        }
+      }
+    }
+
+    &:visited {
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--selectFg2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+
+        .c-icon:before {
+          color: var(--selectFg2);
+        }
+      }
+    }
+  }
+
+  .no_touch a.c-menu_item__button--highlighted {
+    .c-app_badge,
+    .c-menu_item__description,
+    .c-menu_item__glimmer {
+      color: var(--selectFg2);
+    }
+
+    .c-menu_item__icon {
+      color: var(--selectFg2);
+
+      .c-icon:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    &:link {
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--selectFg2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+
+        .c-icon:before {
+          color: var(--selectFg2);
+        }
+      }
+    }
+
+    &:visited {
+      .c-menu_item__description,
+      .c-menu_item__glimmer {
+        color: var(--selectFg2);
+      }
+
+      .c-menu_item__icon {
+        color: var(--selectFg2);
+
+        .c-icon:before {
+          color: var(--selectFg2);
+        }
+      }
+    }
+  }
+
+  .c-submenu .c-menu {
+    box-shadow: 2px 4px 6px black;
+  }
+}

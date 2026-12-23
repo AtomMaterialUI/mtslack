@@ -1,0 +1,35 @@
+#mtslack {
+  .c-basic_container {
+    background: var(--bg);
+  }
+
+  .c-basic_container--bordered {
+    border: 1px solid var(--active);
+
+    &:focus-within,
+    &.c-basic_container--focused {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+      border-color: transparent;
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+  }
+
+  .c-basic_container--disabled {
+    background: var(--secondBg);
+  }
+
+  .c-basic_container--invalid {
+    border-color: var(--red);
+
+    &:focus,
+    &:focus-within {
+      box-shadow: 0 0 0 1px var(--red), 0 0 0 5px var(--red);
+    }
+  }
+}

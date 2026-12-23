@@ -1,0 +1,33 @@
+#mtslack {
+  .p-team_sidebar__locked_badge {
+    background: var(--fg);
+    border: 3px solid var(--active);
+  }
+
+  .p-pinned_items__remove_item {
+    color: var(--text);
+
+    &.c-button--focus-visible:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-channel_details__pinned_items_section .p-channel_details_section__icon {
+    color: var(--accent2);
+  }
+
+  .p-pinned_items__empty_list {
+    color: var(--disabled);
+
+    .p-pinned_items__empty_list_action {
+      color: var(--fg);
+    }
+  }
+
+  .p-pinned_message--truncated .c-message__message_blocks {
+    &:after {
+      background: linear-gradient(180deg, transparent 70%, var(--bg));
+    }
+  }
+}

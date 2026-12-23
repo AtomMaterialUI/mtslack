@@ -1,0 +1,38 @@
+#mtslack {
+  .p-tiles__container--has_primary_tile {
+    background: var(--secondBg);
+    border-left: 1px solid var(--active);
+
+    .p-tiles__tile {
+      background: var(--bg);
+
+      .p-view_header--tiles {
+        &:not(.p-view_header--with-bookmarks-bar, .p-view_header--stacked) {
+          border-bottom: 1px solid var(--active);
+        }
+      }
+    }
+  }
+
+  .p-tiles__minimized_tile {
+    box-shadow: 0 0 0 1px var(--primary), 0 18px 48px 0 var(--primaryT);
+  }
+
+  .p-tiles__minimized_tile {
+    background-color: var(--bg);
+  }
+
+  .p-tiles__minimized_tile__title,
+  .p-tiles__minimized_tile__button.c-icon_button--light,
+  .p-tiles__minimized_tile__button.c-icon_button--light.c-button-unstyled:hover:hover {
+    color: var(--fg);
+  }
+
+  .p-tiles__heading {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-tiles__subtitle {
+    color: var(--text);
+  }
+}

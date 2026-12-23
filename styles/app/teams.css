@@ -1,0 +1,207 @@
+#mtslack {
+  .c-team__display-name,
+  .c-unified_member__display-name,
+  .c-usergroup__handle {
+    color: var(--fg);
+  }
+
+  .c-unified_member .presence.active,
+  .c-unified_member__presence.active {
+    color: var(--accent);
+  }
+
+  .c-unified_member__current-status--legacy:before,
+  .c-unified_member__secondary-name--large + .c-unified_member__current-status--large:before,
+  .c-unified_member__secondary-name--medium + .c-unified_member__current-status--medium:before {
+    color: var(--text);
+  }
+
+  .c-unified_member .external_team_badge {
+    box-shadow: 0 0 0 2px var(--selectFg2);
+    background-color: var(--selectBg);
+
+    &.default {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-team__name--small,
+  .c-unified_member__name--small,
+  .c-usergroup__name--small {
+    color: var(--text);
+  }
+
+  .c-unified_member--small {
+    .presence {
+      color: var(--text);
+    }
+  }
+
+  .c-unified_member--small .c-unified_member__draft_icon {
+    color: var(--text);
+  }
+
+  .c-unified_member--small {
+    .team_image {
+      &.icon_16 {
+        border: 1px solid var(--active);
+      }
+
+      &.default {
+        background-color: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-unified_member__context.c-unified_member__not-in-channel-context--small,
+  .c-unified_member__label--small,
+  .c-usergroup__context.c-usergroup__not-in-channel-context--small {
+    color: var(--disabled);
+  }
+
+  .c-unified_member--dark {
+    .c-presence {
+      color: var(--accent);
+    }
+
+    .c-unified_member__current-status {
+      color: var(--text);
+
+      &:before {
+        color: var(--text);
+      }
+    }
+
+    .c-unified_member__display-name,
+    .c-unified_member__label--small,
+    .c-unified_member__name,
+    .c-unified_member__not-in-channel-context--small,
+    .c-unified_member__secondary-name,
+    .presence {
+      color: var(--fg);
+    }
+  }
+
+  .c-unified_member--medium,
+  .c-usergroup--medium {
+    color: var(--text);
+  }
+
+  .c-base_list_entity--small.c-base_list_entity--active {
+    .c-base_entity__subtext,
+    .c-unified_member__display-name,
+    .c-unified_member__presence,
+    .c-unified_member__secondary-name {
+      color: var(--fg);
+    }
+  }
+
+  .c-unified_member__secondary-name--medium {
+    color: var(--text);
+  }
+
+  .c-unified_member--medium {
+    .presence {
+      color: var(--accent);
+    }
+  }
+
+  .c-unified_member--large {
+    color: var(--fg);
+  }
+
+  .c-unified_member__display-name--large,
+  .c-unified_member__title--large {
+    color: var(--fg);
+  }
+
+  .c-unified_member__other-names--large {
+    color: var(--text);
+  }
+
+  .c-usergroup--small .c-usergroup__icon {
+    background-color: var(--hl);
+    color: var(--fg);
+  }
+
+  .c-usergroup--medium .c-usergroup__icon {
+    background-color: var(--hl);
+    color: var(--fg);
+  }
+
+  .c-usergroup__name--medium {
+    color: var(--fg);
+  }
+
+  .c-usergroup__not-in-channel-context--small {
+    color: var(--text);
+  }
+
+  .c-usergroup--small_select__context {
+    color: var(--text);
+  }
+
+  .c-custom_status__expiration {
+    color: var(--disabled);
+  }
+
+  .c-base_entity--dim {
+    color: var(--disabled);
+    filter: none;
+  }
+
+  .c-base_entity__metadata,
+  .c-base_entity__subtext {
+    color: var(--text);
+  }
+
+  .c-base_list_entity--dim {
+    color: var(--disabled);
+  }
+
+  .c-base_list_entity--highlight-dark {
+    color: var(--fg);
+    background-color: transparent;
+  }
+
+  .c-base_list_entity--highlight-dim {
+    color: var(--text);
+    background-color: var(--excluded);
+  }
+
+  .c-base_list_entity--highlight-light {
+    background-color: transparent;
+  }
+
+  .c-base_list_entity--small {
+    &.c-base_list_entity--active {
+      color: var(--selectFg2);
+      background-color: var(--selectBg);
+    }
+  }
+
+  .c-base_list_entity--medium {
+    &.c-base_list_entity--active {
+      background-color: var(--selectBg);
+    }
+  }
+
+  .c-team_entity__icon--default {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .c-team_entity__icon--error {
+    color: var(--red);
+  }
+
+  .c-base_list_entity--highlight-dark .c-file_entity__icon:before {
+    color: var(--bg);
+  }
+
+  .c-base_list_entity--dim .c-file_entity__icon:before {
+    color: var(--text);
+  }
+}

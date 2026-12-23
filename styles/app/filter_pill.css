@@ -1,0 +1,34 @@
+#mtslack {
+  .c-filter-pill {
+    &:hover {
+      background: var(--hl);
+    }
+  }
+
+  .c-filter-pill.active {
+    background: var(--active);
+  }
+
+  .c-filter-pill--active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--selectFg2);
+
+    &.active,
+    &:hover {
+      background: var(--accentT);
+      border-color: var(--accentT);
+      color: var(--selectFg2);
+    }
+
+    .p-search_filter__mpim_avatars--bottom {
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+  }
+
+  .c-filter-pill--dark.c-filter-pill--active {
+    background: var(--accent);
+    color: var(--selectFg2);
+    border-color: var(--accent);
+  }
+}

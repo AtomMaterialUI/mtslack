@@ -1,0 +1,45 @@
+#mtslack {
+  .p-channel_tabs__header {
+    background: var(--secondBg);
+
+    .p-classic_nav__model__title__info__tab {
+      color: var(--text);
+    }
+
+    .p-classic_nav__model__title__info__tab--active {
+      color: var(--primary);
+
+      &:after {
+        background: var(--green);
+      }
+    }
+  }
+
+  .p-workspace--channel-tabs-header {
+    .p-message_pane .c-message_list.c-virtual_list--scrollbar > .c-scrollbar__hider:before,
+    .p-message_pane .c-message_list.c-virtual_list--scrollbar > .c-scrollbar2__hider:before {
+      background: var(--bg);
+    }
+  }
+
+  .p-workspace--feature_message_actions_refresh .c-message_actions__container,
+  .p-workspace--feature_message_actions_refresh .c-message_actions__group {
+    background-color: var(--bg);
+  }
+
+  .p-workspace--feature_message_actions_refresh .c-message_actions__button {
+    &:active,
+    &:focus {
+      color: var(--selectFg2);
+    }
+
+    &:hover {
+      color: var(--fg);
+      background: var(--hl);
+    }
+
+    &:active {
+      background: var(--active);
+    }
+  }
+}

@@ -1,0 +1,71 @@
+#mtslack {
+  .channel_options_modal {
+    .c-fullscreen_modal__title {
+      color: var(--fg);
+    }
+  }
+
+  .channel_options_header {
+    span {
+      color: var(--accent2);
+    }
+  }
+
+  .channel_option_item {
+    border-top: 1px solid var(--active);
+
+    .title {
+      color: var(--fg);
+    }
+
+    .channel_option_open {
+      color: var(--text);
+    }
+
+    &:hover {
+      background: var(--tree);
+      color: var(--selectFg2);
+    }
+  }
+
+  .channel_option_item--disabled {
+    .title {
+      color: var(--disabled);
+    }
+
+    &:hover {
+      background: var(--excluded);
+    }
+  }
+
+  .p-channel-options__retention_modal {
+    .c-button--primary.c-button--disabled {
+      background: var(--button);
+    }
+  }
+
+  .p-channel_options--retention_duration {
+    background-color: var(--bg);
+  }
+
+  .p-channel_options--retention_duration_add_on {
+    background-color: var(--secondBg);
+    border: 1px solid var(--active);
+  }
+
+  .p-channel_options--retention_duration_unit {
+    color: var(--primary);
+  }
+
+  .p-channel-options--workspace_access_heading {
+    border-top: 1px solid var(--active);
+
+    .ts_icon_org_shared_channel {
+      color: var(--green);
+    }
+
+    .ts_icon_warning {
+      color: var(--orange);
+    }
+  }
+}

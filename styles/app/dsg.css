@@ -1,0 +1,280 @@
+#mtslack {
+  :root {
+    --dsg-selection-border-radius: 4px;
+    --dsg-selection-border-width: 1px;
+    --dsg-selection-background-color: $contrast;
+    --dsg-selection-disabled-border-color: $disabled;
+    --dsg-selection-disabled-background-color: $excluded;
+    --dsg-corner-indicator-width: 10px;
+    --dsg-expand-rows-indicator-width: 7px;
+    --dsg-scroll-shadow-width: 7px;
+    --dsg-scroll-shadow-color: #0003;
+    --dsg-cell-hover-background-color: $hl;
+  }
+
+  .dsg-container {
+    background-color: var(--secondBg);
+    border-top: 1px solid var(--border);
+    color: var(--fg);
+
+    /*&.is-horizontally-scrolled .dsg-cell-stick-column-left:not(.dsg-cell-gutter) {*/
+
+    /*  --saf-0: rgba(var(--sk_foreground_min, 29, 28, 29), 0.04);*/
+
+    /*  box-shadow: 4px 0 0 0 var(--saf-0);*/
+
+    /*}*/
+  }
+
+  .dsg-corner-indicator {
+    border-bottom: var(--dsg-corner-indicator-width) solid var(--text);
+    border-left: var(--dsg-corner-indicator-width) solid #0000;
+  }
+
+  .dsg-row {
+    background-color: var(--bg);
+
+    &:hover:not(.dsg-row-active) {
+      .dsg-cell,
+      .p-thread_column__wrapper {
+        background-color: var(--tree);
+      }
+    }
+  }
+
+  .sk-client-theme--dark .dsg-row:hover:not(.dsg-row-active) {
+    .dsg-cell,
+    .p-thread_column__wrapper {
+      background-color: var(--tree);
+    }
+  }
+
+  .dsg-row:hover:not(.dsg-row-header) {
+    .p-thread_indicator__reply_count {
+      outline-color: var(--excluded);
+    }
+
+    .dsg-cell-gutter .p-list_detail__sticky_buttons,
+    .dsg-cell-sticky-right .p-list_detail__sticky_buttons {
+      background-color: var(--secondBg);
+    }
+
+    .dsg-cell-gutter .p-thread_column__row_hover,
+    .dsg-cell-sticky-right .p-thread_column__row_hover {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .dsg-cell-gutter .p-thread_column__row_grab:hover,
+    .dsg-cell-sticky-right .p-thread_column__row_grab:hover {
+      background-color: var(--secondBg);
+    }
+
+    .dsg-cell-focus input:focus {
+      background-color: var(--bg);
+    }
+  }
+
+  .dsg-cell-header:focus {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .dsg-row-active {
+    .dsg-cell,
+    .dsg-cell-bottom-right,
+    .dsg-cell-top-right,
+    .p-thread_column__wrapper {
+      background-color: var(--active);
+    }
+  }
+
+  .dsg-row-active--dark {
+    .dsg-cell,
+    .dsg-cell-bottom-right,
+    .dsg-cell-top-right,
+    .p-thread_column__wrapper {
+      background-color: var(--active);
+    }
+  }
+
+  .dsg-row-active {
+    .dsg-cell-gutter,
+    .dsg-cell-sticky-right {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .dsg-cell {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+
+    &.dsg-cell-focus {
+      background-color: var(--bg);
+    }
+  }
+
+  .dsg-cell-disabled {
+    background-color: var(--bg);
+  }
+
+  .dsg-cell-gutter {
+    box-shadow: none;
+    color: var(--text);
+  }
+
+  .dsg-cell-header {
+    box-shadow: none;
+    color: var(--text);
+  }
+
+  .dsg-cell-header.dsg-cell-sticky-right {
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 0 var(--border);
+  }
+
+  .dsg-cell-gutter {
+    background-color: var(--secondBg);
+    color: var(--disabled);
+  }
+
+  .dsg-cell-gutter-active,
+  .dsg-cell-header-active {
+    color: var(--fg);
+  }
+
+  .dsg-active-cell,
+  .dsg-selection-rect {
+    border: solid var(--dsg-selection-border-width) var(--accent);
+  }
+
+  .dsg-active-cell-disabled,
+  .dsg-selection-rect-disabled {
+    border-color: var(--border);
+  }
+
+  .dsg-selection-rect {
+    background-color: var(--selectBg);
+  }
+
+  .dsg-selection-rect-disabled {
+    background-color: var(--disabled);
+  }
+
+  .dsg-selection-col-marker,
+  .dsg-selection-row-marker {
+    background-color: var(--accent);
+  }
+
+  .dsg-selection-col-marker-disabled,
+  .dsg-selection-row-marker-disabled {
+    background-color: var(--disabled);
+  }
+
+  .dsg-add-row {
+    color: var(--secondBg);
+  }
+
+  .dsg-add-row-btn,
+  .dsg-add-row-input {
+    background-color: var(--accentT);
+    color: var(--selectFg2);
+  }
+
+  .dsg-add-row-btn:hover,
+  .dsg-add-row-input:hover {
+    border-color: var(--accent);
+  }
+
+  .dsg-add-row-btn:focus,
+  .dsg-add-row-input:focus {
+    border-color: var(--accent);
+  }
+
+  .dsg-add-row-btn {
+    &:after,
+    &:before {
+      background-color: #9da6ab;
+    }
+  }
+
+  .dsg-input {
+    .c-basic_container__body {
+      background-color: var(--bg);
+      border: solid var(--dsg-selection-border-width) var(--accent);
+      box-shadow: 0 1px 6px #0000004d;
+    }
+  }
+
+  .dsg-context-menu {
+    background-color: var(--secondBg);
+  }
+
+  .dsg-context-menu-item:hover {
+    background-color: var(--hl);
+  }
+
+  .dsg-expand-rows-indicator {
+    background-color: var(--bg);
+    border: 1px solid var(--accent);
+  }
+
+  .dsg-expand-rows-indicator-disabled {
+    border: 1px solid var(--disabled);
+  }
+
+  .dsg-expand-rows-rect {
+    &.dsg-expand-rows-rect-extend {
+      border: 1px solid var(--accent);
+    }
+  }
+
+  .dsg-cell-header--dragging {
+    background-color: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .dsg-cell-sticky-right {
+    background-color: var(--secondBg);
+  }
+
+  .dsg-row-top {
+    .dsg-cell:not(.dsg-cell-top-left, .dsg-cell-sticky-right),
+    .p-thread_column__wrapper {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  .dsg-cell-top-right {
+    border-right: 1px solid var(--border);
+  }
+
+  .dsg-cell-bottom-right,
+  .dsg-cell-top-right {
+    background-color: var(--bg);
+  }
+
+  .dsg-cell-bottom-right {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .dsg-cell-stick-column-left:not(.dsg-cell-gutter) {
+    border-right: 1px solid var(--border);
+  }
+
+  .dsg-cell-focus .p-list_detail__select_field {
+    background-color: var(--bg);
+    border: 1px solid var(--accent);
+  }
+
+  .p-data_sheet_grid__resize_handle {
+    &.p-data_sheet_grid__resize_handle--resizing .p-data_sheet_grid__col_indicator,
+    &:hover .p-data_sheet_grid__col_indicator {
+      background-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+  }
+}

@@ -1,0 +1,1145 @@
+@keyframes grow-right {
+  0% {
+    scale: 0 1;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes brick-down {
+  0% {
+    transform-origin: 50%;
+    transform: scale(1) translate(0, -200%) rotate(0deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform-origin: 50%;
+    transform: scale(1) translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  80% {
+    transform-origin: 50%;
+    transform: scale(1) translate(0, -20%) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform-origin: 50%;
+    transform: scale(1) translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.mtslack--animations {
+  /* Uses `scale` because Slack positions sidebar rows with `transform`*/
+
+  .c-message_kit__message {
+    animation-fill-mode: forwards;
+    animation-name: brick-down;
+    animation-duration: 0.3s;
+    animation-timing-function: linear;
+    transform: scale(0);
+  }
+
+  .p-channel_sidebar__static_list__item {
+    scale: 0 1;
+    transform-origin: 0% 50%;
+    animation-duration: 0.44s;
+    animation-fill-mode: forwards;
+    transition: opacity 0.2s ease-in-out;
+    animation-name: grow-right;
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+
+  .c-virtual_list__item:nth-last-child(1) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.05s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .c-virtual_list__item:nth-last-child(2) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.1s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(3) {
+    animation-delay: 0.15s;
+  }
+
+  .c-virtual_list__item:nth-last-child(3) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.15s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(4) {
+    animation-delay: 0.2s;
+  }
+
+  .c-virtual_list__item:nth-last-child(4) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.2s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(5) {
+    animation-delay: 0.25s;
+  }
+
+  .c-virtual_list__item:nth-last-child(5) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.25s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(6) {
+    animation-delay: 0.3s;
+  }
+
+  .c-virtual_list__item:nth-last-child(6) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.3s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(7) {
+    animation-delay: 0.35s;
+  }
+
+  .c-virtual_list__item:nth-last-child(7) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.35s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(8) {
+    animation-delay: 0.4s;
+  }
+
+  .c-virtual_list__item:nth-last-child(8) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.4s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(9) {
+    animation-delay: 0.45s;
+  }
+
+  .c-virtual_list__item:nth-last-child(9) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.45s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(10) {
+    animation-delay: 0.5s;
+  }
+
+  .c-virtual_list__item:nth-last-child(10) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.5s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(11) {
+    animation-delay: 0.55s;
+  }
+
+  .c-virtual_list__item:nth-last-child(11) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.55s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(12) {
+    animation-delay: 0.6s;
+  }
+
+  .c-virtual_list__item:nth-last-child(12) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.6s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(13) {
+    animation-delay: 0.65s;
+  }
+
+  .c-virtual_list__item:nth-last-child(13) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.65s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(14) {
+    animation-delay: 0.7s;
+  }
+
+  .c-virtual_list__item:nth-last-child(14) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.7s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(15) {
+    animation-delay: 0.75s;
+  }
+
+  .c-virtual_list__item:nth-last-child(15) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.75s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(16) {
+    animation-delay: 0.8s;
+  }
+
+  .c-virtual_list__item:nth-last-child(16) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.8s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(17) {
+    animation-delay: 0.85s;
+  }
+
+  .c-virtual_list__item:nth-last-child(17) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.85s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(18) {
+    animation-delay: 0.9s;
+  }
+
+  .c-virtual_list__item:nth-last-child(18) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.9s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(19) {
+    animation-delay: 0.95s;
+  }
+
+  .c-virtual_list__item:nth-last-child(19) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 0.95s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(20) {
+    animation-delay: 1s;
+  }
+
+  .c-virtual_list__item:nth-last-child(20) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(21) {
+    animation-delay: 1.05s;
+  }
+
+  .c-virtual_list__item:nth-last-child(21) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.05s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(22) {
+    animation-delay: 1.1s;
+  }
+
+  .c-virtual_list__item:nth-last-child(22) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.1s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(23) {
+    animation-delay: 1.15s;
+  }
+
+  .c-virtual_list__item:nth-last-child(23) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.15s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(24) {
+    animation-delay: 1.2s;
+  }
+
+  .c-virtual_list__item:nth-last-child(24) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.2s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(25) {
+    animation-delay: 1.25s;
+  }
+
+  .c-virtual_list__item:nth-last-child(25) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.25s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(26) {
+    animation-delay: 1.3s;
+  }
+
+  .c-virtual_list__item:nth-last-child(26) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.3s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(27) {
+    animation-delay: 1.35s;
+  }
+
+  .c-virtual_list__item:nth-last-child(27) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.35s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(28) {
+    animation-delay: 1.4s;
+  }
+
+  .c-virtual_list__item:nth-last-child(28) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.4s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(29) {
+    animation-delay: 1.45s;
+  }
+
+  .c-virtual_list__item:nth-last-child(29) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.45s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(30) {
+    animation-delay: 1.5s;
+  }
+
+  .c-virtual_list__item:nth-last-child(30) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.5s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(31) {
+    animation-delay: 1.55s;
+  }
+
+  .c-virtual_list__item:nth-last-child(31) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.55s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(32) {
+    animation-delay: 1.6s;
+  }
+
+  .c-virtual_list__item:nth-last-child(32) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.6s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(33) {
+    animation-delay: 1.65s;
+  }
+
+  .c-virtual_list__item:nth-last-child(33) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.65s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(34) {
+    animation-delay: 1.7s;
+  }
+
+  .c-virtual_list__item:nth-last-child(34) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.7s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(35) {
+    animation-delay: 1.75s;
+  }
+
+  .c-virtual_list__item:nth-last-child(35) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.75s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(36) {
+    animation-delay: 1.8s;
+  }
+
+  .c-virtual_list__item:nth-last-child(36) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.8s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(37) {
+    animation-delay: 1.85s;
+  }
+
+  .c-virtual_list__item:nth-last-child(37) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.85s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(38) {
+    animation-delay: 1.9s;
+  }
+
+  .c-virtual_list__item:nth-last-child(38) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.9s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(39) {
+    animation-delay: 1.95s;
+  }
+
+  .c-virtual_list__item:nth-last-child(39) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 1.95s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(40) {
+    animation-delay: 2s;
+  }
+
+  .c-virtual_list__item:nth-last-child(40) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(41) {
+    animation-delay: 2.05s;
+  }
+
+  .c-virtual_list__item:nth-last-child(41) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.05s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(42) {
+    animation-delay: 2.1s;
+  }
+
+  .c-virtual_list__item:nth-last-child(42) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.1s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(43) {
+    animation-delay: 2.15s;
+  }
+
+  .c-virtual_list__item:nth-last-child(43) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.15s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(44) {
+    animation-delay: 2.2s;
+  }
+
+  .c-virtual_list__item:nth-last-child(44) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.2s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(45) {
+    animation-delay: 2.25s;
+  }
+
+  .c-virtual_list__item:nth-last-child(45) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.25s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(46) {
+    animation-delay: 2.3s;
+  }
+
+  .c-virtual_list__item:nth-last-child(46) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.3s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(47) {
+    animation-delay: 2.35s;
+  }
+
+  .c-virtual_list__item:nth-last-child(47) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.35s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(48) {
+    animation-delay: 2.4s;
+  }
+
+  .c-virtual_list__item:nth-last-child(48) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.4s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(49) {
+    animation-delay: 2.45s;
+  }
+
+  .c-virtual_list__item:nth-last-child(49) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.45s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(50) {
+    animation-delay: 2.5s;
+  }
+
+  .c-virtual_list__item:nth-last-child(50) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.5s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(51) {
+    animation-delay: 2.55s;
+  }
+
+  .c-virtual_list__item:nth-last-child(51) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.55s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(52) {
+    animation-delay: 2.6s;
+  }
+
+  .c-virtual_list__item:nth-last-child(52) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.6s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(53) {
+    animation-delay: 2.65s;
+  }
+
+  .c-virtual_list__item:nth-last-child(53) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.65s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(54) {
+    animation-delay: 2.7s;
+  }
+
+  .c-virtual_list__item:nth-last-child(54) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.7s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(55) {
+    animation-delay: 2.75s;
+  }
+
+  .c-virtual_list__item:nth-last-child(55) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.75s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(56) {
+    animation-delay: 2.8s;
+  }
+
+  .c-virtual_list__item:nth-last-child(56) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.8s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(57) {
+    animation-delay: 2.85s;
+  }
+
+  .c-virtual_list__item:nth-last-child(57) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.85s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(58) {
+    animation-delay: 2.9s;
+  }
+
+  .c-virtual_list__item:nth-last-child(58) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.9s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(59) {
+    animation-delay: 2.95s;
+  }
+
+  .c-virtual_list__item:nth-last-child(59) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 2.95s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(60) {
+    animation-delay: 3s;
+  }
+
+  .c-virtual_list__item:nth-last-child(60) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(61) {
+    animation-delay: 3.05s;
+  }
+
+  .c-virtual_list__item:nth-last-child(61) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.05s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(62) {
+    animation-delay: 3.1s;
+  }
+
+  .c-virtual_list__item:nth-last-child(62) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.1s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(63) {
+    animation-delay: 3.15s;
+  }
+
+  .c-virtual_list__item:nth-last-child(63) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.15s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(64) {
+    animation-delay: 3.2s;
+  }
+
+  .c-virtual_list__item:nth-last-child(64) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.2s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(65) {
+    animation-delay: 3.25s;
+  }
+
+  .c-virtual_list__item:nth-last-child(65) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.25s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(66) {
+    animation-delay: 3.3s;
+  }
+
+  .c-virtual_list__item:nth-last-child(66) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.3s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(67) {
+    animation-delay: 3.35s;
+  }
+
+  .c-virtual_list__item:nth-last-child(67) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.35s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(68) {
+    animation-delay: 3.4s;
+  }
+
+  .c-virtual_list__item:nth-last-child(68) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.4s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(69) {
+    animation-delay: 3.45s;
+  }
+
+  .c-virtual_list__item:nth-last-child(69) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.45s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(70) {
+    animation-delay: 3.5s;
+  }
+
+  .c-virtual_list__item:nth-last-child(70) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.5s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(71) {
+    animation-delay: 3.55s;
+  }
+
+  .c-virtual_list__item:nth-last-child(71) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.55s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(72) {
+    animation-delay: 3.6s;
+  }
+
+  .c-virtual_list__item:nth-last-child(72) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.6s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(73) {
+    animation-delay: 3.65s;
+  }
+
+  .c-virtual_list__item:nth-last-child(73) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.65s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(74) {
+    animation-delay: 3.7s;
+  }
+
+  .c-virtual_list__item:nth-last-child(74) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.7s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(75) {
+    animation-delay: 3.75s;
+  }
+
+  .c-virtual_list__item:nth-last-child(75) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.75s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(76) {
+    animation-delay: 3.8s;
+  }
+
+  .c-virtual_list__item:nth-last-child(76) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.8s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(77) {
+    animation-delay: 3.85s;
+  }
+
+  .c-virtual_list__item:nth-last-child(77) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.85s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(78) {
+    animation-delay: 3.9s;
+  }
+
+  .c-virtual_list__item:nth-last-child(78) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.9s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(79) {
+    animation-delay: 3.95s;
+  }
+
+  .c-virtual_list__item:nth-last-child(79) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 3.95s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(80) {
+    animation-delay: 4s;
+  }
+
+  .c-virtual_list__item:nth-last-child(80) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(81) {
+    animation-delay: 4.05s;
+  }
+
+  .c-virtual_list__item:nth-last-child(81) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.05s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(82) {
+    animation-delay: 4.1s;
+  }
+
+  .c-virtual_list__item:nth-last-child(82) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.1s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(83) {
+    animation-delay: 4.15s;
+  }
+
+  .c-virtual_list__item:nth-last-child(83) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.15s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(84) {
+    animation-delay: 4.2s;
+  }
+
+  .c-virtual_list__item:nth-last-child(84) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.2s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(85) {
+    animation-delay: 4.25s;
+  }
+
+  .c-virtual_list__item:nth-last-child(85) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.25s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(86) {
+    animation-delay: 4.3s;
+  }
+
+  .c-virtual_list__item:nth-last-child(86) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.3s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(87) {
+    animation-delay: 4.35s;
+  }
+
+  .c-virtual_list__item:nth-last-child(87) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.35s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(88) {
+    animation-delay: 4.4s;
+  }
+
+  .c-virtual_list__item:nth-last-child(88) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.4s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(89) {
+    animation-delay: 4.45s;
+  }
+
+  .c-virtual_list__item:nth-last-child(89) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.45s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(90) {
+    animation-delay: 4.5s;
+  }
+
+  .c-virtual_list__item:nth-last-child(90) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.5s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(91) {
+    animation-delay: 4.55s;
+  }
+
+  .c-virtual_list__item:nth-last-child(91) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.55s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(92) {
+    animation-delay: 4.6s;
+  }
+
+  .c-virtual_list__item:nth-last-child(92) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.6s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(93) {
+    animation-delay: 4.65s;
+  }
+
+  .c-virtual_list__item:nth-last-child(93) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.65s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(94) {
+    animation-delay: 4.7s;
+  }
+
+  .c-virtual_list__item:nth-last-child(94) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.7s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(95) {
+    animation-delay: 4.75s;
+  }
+
+  .c-virtual_list__item:nth-last-child(95) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.75s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(96) {
+    animation-delay: 4.8s;
+  }
+
+  .c-virtual_list__item:nth-last-child(96) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.8s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(97) {
+    animation-delay: 4.85s;
+  }
+
+  .c-virtual_list__item:nth-last-child(97) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.85s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(98) {
+    animation-delay: 4.9s;
+  }
+
+  .c-virtual_list__item:nth-last-child(98) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.9s;
+    }
+  }
+
+  .p-channel_sidebar__static_list__item:nth-child(99) {
+    animation-delay: 4.95s;
+  }
+
+  .c-virtual_list__item:nth-last-child(99) {
+    .c-message_kit__actions,
+    .c-message_kit__message {
+      animation-delay: 4.95s;
+    }
+  }
+}

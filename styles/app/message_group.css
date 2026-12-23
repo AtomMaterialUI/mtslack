@@ -1,0 +1,80 @@
+#mtslack {
+  .c-message_group {
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+
+    .c-message_group__header--active,
+    .c-message_group__header:focus,
+    &:hover .c-message_group__header {
+      color: var(--primary);
+    }
+
+    .c-message_group__header--active a,
+    .c-message_group__header:focus a,
+    &:hover .c-message_group__header a {
+      color: var(--accent2);
+    }
+
+    .c-message_group__header--active {
+      .c-message_group__header_date,
+      .p-deprecated_channel_name,
+      .p-deprecated_channel_name__team_name {
+        color: var(--disabled);
+      }
+    }
+
+    .c-message_group__header:focus {
+      .c-channel_name,
+      .p-deprecated_channel_name,
+      .p-deprecated_channel_name__team_name,
+      .c-message_group__header_date {
+        color: var(--primary);
+      }
+    }
+
+    &:hover .c-message_group__header {
+      .c-channel_name,
+      .p-deprecated_channel_name,
+      .p-deprecated_channel_name__team_name,
+      .c-message_group__header_date {
+        color: var(--primary);
+      }
+    }
+
+    &:not(:hover) .p-deprecated_channel_name,
+    &:not(:hover) .p-deprecated_channel_name__team_name {
+      color: var(--disabled);
+    }
+
+    &:hover {
+      border-color: var(--border);
+    }
+  }
+
+  .c-message_group__header {
+    color: var(--text);
+
+    a {
+      color: var(--fg);
+    }
+  }
+
+  .c-focus_manage_list__item--focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .c-message_group {
+    .c-channel_name {
+      color: var(--text);
+    }
+  }
+
+  .c-message_group__header_view_label {
+    color: var(--text);
+  }
+
+  .c-message_group__divider_text {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+}

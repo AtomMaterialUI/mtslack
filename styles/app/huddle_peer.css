@@ -1,0 +1,69 @@
+#mtslack {
+  .p-huddle_peer_tile {
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+
+    .p-huddle_peer_tile__hidden_user_avatar,
+    &.p-huddle_peer_tile_hidden_user {
+      background: var(--button);
+    }
+  }
+
+  .p-huddle_peer_tile--black_background {
+    background-color: var(--contrast);
+  }
+
+  .p-huddle_peer_tile__actions_button {
+    background: var(--fg) !important;
+    box-shadow: 0 0 0 1px var(--border),
+    0 4px 12px 0 #00000014;
+    color: var(--bg) !important;
+  }
+
+  .p-huddle_peer_tile__mic_overlay,
+  .p-huddle_peer_tile__name_overlay,
+  .p-huddle_peer_tile__steps_overlay {
+    background: var(--fg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+    color: var(--bg);
+  }
+
+  .p-huddle_peer_tile__invite_status_overlay {
+    background: var(--fg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+    color: var(--bg);
+  }
+
+  .p-huddle_peer_tile__invite_status_overlay__compact {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-huddle_peer_tile__emoji_container,
+  .p-huddle_peer_tile__sticky_emoji_container {
+    background-color: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+  }
+
+  .p-huddle_peer_tile__active_speaker {
+    box-shadow: 0 0 8px 5px var(--primary);
+    outline: 3px solid var(--primary);
+
+    &.p-huddle_peer_tile__active_speaker_compact {
+      box-shadow: 0 0 4px 0 var(--primary);
+
+      .p-huddle_peer_tile__avatar .c-base_icon,
+      video {
+        outline: 2px solid var(--primary);
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+#mtslack {
+  .p-comment__timestamp {
+    color: var(--text);
+  }
+
+  .p-comment__actions {
+    color: var(--text);
+  }
+
+  .p-comment_list__toggle_container {
+    color: var(--text);
+  }
+
+  .p-comments_stream .c-virtual_list {
+    background: var(--secondBg);
+  }
+
+  .p-comments_stream_load_older_message {
+    background: var(--bg);
+    color: var(--accent);
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-comments_stream__default_background--first {
+    border: 1px solid var(--border);
+    border-bottom: none;
+  }
+
+  .p-comments_stream .p-comments_stream__default_background--last {
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+
+  .p-comments_stream__default_background {
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .c-link--button.p-skip_all_tips__link {
+    color: var(--accent2);
+  }
+}

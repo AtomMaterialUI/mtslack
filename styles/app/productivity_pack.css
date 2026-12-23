@@ -1,0 +1,28 @@
+#mtslack {
+  .p-productivity_pack_customize_button--active_flexpane {
+    background-color: var(--button);
+
+    &:active,
+    &:hover {
+      background-color: var(--hl);
+    }
+  }
+
+  .p-productivity_pack_card {
+    border: 1px solid var(--active);
+
+    &:active,
+    &:focus,
+    &:hover {
+      box-shadow: 0 0 10px #00000026;
+    }
+  }
+
+  .p-productivity_pack_card--expanded {
+    border: 2px solid var(--accent);
+  }
+
+  .p-productivity_pack_card__description {
+    color: var(--text);
+  }
+}

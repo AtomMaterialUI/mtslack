@@ -1,0 +1,142 @@
+#mtslack {
+  .p-integrations_page {
+    background: var(--bg);
+  }
+
+  .p-integrations_banner {
+    background: var(--contrast);
+  }
+
+  .p-integrations__icon_container {
+    background-color: var(--button);
+  }
+
+  .p-integrations__icon {
+    color: var(--primary);
+  }
+
+  .p-integrations__list_entity_row {
+    &:not(.p-integrations__list_entity_row--disabled):hover {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .p-integrations_page__category_item_button {
+    background: var(--button);
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+      box-shadow: none;
+    }
+  }
+
+  .p-integrations_page__category_item_button--selected {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-integrations_banner__subtext {
+    color: var(--fg);
+  }
+
+  .p-integrations_modal__text {
+    color: var(--text);
+
+    span {
+      color: var(--accent);
+    }
+  }
+
+  .p-integrations_modal__trigger-config-section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-integrations_modal__trigger-config-header {
+    background: var(--bg);
+    color: var(--primary);
+  }
+
+  .p-integrations_modal__trigger-config-icon {
+    background: var(--green);
+    color: var(--selectFg2);
+  }
+
+  .p-integrations_modal__trigger-config-text {
+    p {
+      color: var(--text);
+    }
+  }
+
+  .p-integrations_modal__integration-config-section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-integrations_modal__integration-config-header {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .p-integrations_modal__integration-config-icon {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-integrations_modal__integration-config-text {
+    p {
+      color: var(--text);
+    }
+  }
+
+  .p-integrations_modal__integration-inputs-list {
+    border: 1px solid var(--border);
+  }
+
+  .p-integrations_modal__integration-input-info {
+    color: var(--fg);
+    border-bottom: 1px solid var(--active);
+
+    span {
+      background: var(--secondBg);
+      color: var(--text);
+    }
+  }
+
+  .p-integrations_item {
+    background: var(--button);
+    border: 1px solid var(--border);
+
+    &:hover {
+      background: var(--active);
+    }
+  }
+
+  .p-integrations_item__name {
+    span {
+      color: var(--text);
+      background-color: var(--bg);
+    }
+  }
+
+  .p-integrations_item__details {
+    color: var(--text);
+  }
+
+  .p-integrations_item__author {
+    color: var(--accent);
+  }
+
+  .p-integrations_page {
+    background: var(--bg);
+  }
+
+  .p-integrations_page__category_filter_title {
+    color: var(--text);
+  }
+
+  .p-integrations_page__no_results {
+    color: var(--disabled);
+  }
+}

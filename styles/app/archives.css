@@ -1,0 +1,19 @@
+#mtslack {
+  .p-archives_banner {
+    color: var(--text);
+    background: var(--secondBg);
+  }
+
+  .p-ia4_client,
+  .p-window_layout_wrapper,
+  .p-client_desktop--ia-top-nav {
+    .p-archives_banner {
+      background: var(--accent);
+      color: var(--selectFg2);
+
+      &:hover {
+        background: var(--accent);
+      }
+    }
+  }
+}

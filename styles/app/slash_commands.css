@@ -1,0 +1,30 @@
+#mtslack {
+  .p-slash_commands_autocomplete_menu_entity__name {
+    color: var(--fg);
+  }
+
+  .p-slash_commands_autocomplete_menu_entity__description {
+    color: var(--text);
+  }
+
+  .p-slash_commands_autocomplete_menu_entity__container--selected .p-slash_commands_autocomplete_menu_entity__details > *,
+  .p-slash_commands_autocomplete_menu_entity__container--selected .p-slash_commands_autocomplete_menu_entity__name {
+    color: var(--selectFg2);
+  }
+
+  .c-texty_autocomplete.p-slash_commands_autocomplete_menu {
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+  }
+
+  .p-slash_commands_autocomplete_menu_heading {
+    color: var(--disabled);
+  }
+
+  .p-slash_commands_autocomplete_menu_heading__icon--highlighted {
+    color: var(--primary) !important;
+  }
+
+  .p-slash_commands_autocomplete_menu_heading__icon--app {
+    border: 1px solid var(--active);
+  }
+}

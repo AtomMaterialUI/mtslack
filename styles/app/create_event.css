@@ -1,0 +1,39 @@
+#mtslack {
+  .p-create_event_modal {
+    .conference-app-select {
+      .conference-link {
+        .link-icon {
+          color: var(--accent2);
+        }
+      }
+    }
+
+    .available-time-slots .suggested-option {
+      &:nth-last-child(2) {
+        border-bottom: 1px solid var(--active);
+      }
+
+      .time-slot-availability {
+        color: var(--text);
+      }
+    }
+
+    .custom-time-slots .custom-option {
+      &:nth-last-child(2) {
+        border-bottom: 1px solid var(--active);
+      }
+
+      .time-slot-range {
+        &.change-selection-mode {
+          color: var(--primary);
+        }
+      }
+    }
+
+    .suggested-timeslot-container {
+      .loader-with-message {
+        color: var(--fg);
+      }
+    }
+  }
+}

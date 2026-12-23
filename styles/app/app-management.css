@@ -1,0 +1,35 @@
+#mtslack {
+  .p-app_management_modal__channel_list_item {
+    &:not(:first-child) {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  .p-app_management_modal__member_list_item {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+
+    &:hover {
+      background: var(--hl);
+    }
+  }
+
+  .c-virtual_list__item:not(:first-child) .p-app_management_modal__member_list_item {
+    border-top: 1px solid var(--border);
+  }
+
+  .app_management_modal__member_list_secondary_name {
+    color: var(--disabled);
+  }
+
+  .p-app_management_modal__member_list_scope_info {
+    color: var(--text);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+}

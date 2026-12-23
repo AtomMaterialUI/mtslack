@@ -1,0 +1,81 @@
+#mtslack {
+  .mtslack {
+    #nav_bar_section.general_scope {
+      background: var(--secondBg);
+      border-color: var(--hl);
+    }
+
+    #nav_bar_section.general_scope .logo img {
+      border-color: var(--hl);
+    }
+
+    #nav_bar span,
+    #nav_bar a {
+      color: var(--fg);
+    }
+
+    .bg_lighter_gray,
+    .bg_white {
+      background: var(--bg);
+    }
+
+    p {
+      color: var(--fg);
+    }
+
+    .off_black {
+      color: var(--fg);
+    }
+
+    .off_gray {
+      color: var(--text);
+    }
+
+    #current_status .title_subheader > *:first-child {
+      border-right-color: var(--hl);
+    }
+
+    #services_legend .header {
+      background: var(--secondBg);
+      border-color: var(--hl);
+    }
+
+    #services {
+      border-color: var(--hl);
+
+      .service {
+        border-color: var(--hl);
+      }
+    }
+
+    .c-nav--footer__metasocial,
+    .c-nav--footer {
+      background: var(--secondBg);
+      border-color: var(--hl);
+    }
+
+    .c-nav--footer__listheader {
+      color: var(--text);
+    }
+
+    .button {
+      background: var(--button);
+      color: var(--fg);
+    }
+
+    .month {
+      background: var(--secondBg);
+    }
+
+    .c-tooltip__content {
+      color: var(--text);
+      background: var(--notif);
+      border-top-color: var(--accent);
+    }
+
+    .calendar_day.exists:hover {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+    }
+  }
+}

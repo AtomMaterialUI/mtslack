@@ -1,0 +1,65 @@
+#mtslack {
+  .p-clips_nux_pill {
+    background: var(--button);
+    color: var(--fg);
+  }
+
+  .p-clips_nux_pill__button {
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--hl);
+    }
+  }
+
+  .p-clips_nux_pill__play_icon {
+    color: var(--accent2);
+  }
+
+  .p-clips_nux_pill_text {
+    color: var(--accent2);
+  }
+
+  .p-clips_nux_pill__dismiss {
+    color: var(--fg);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--accent);
+      border-radius: 50%;
+    }
+  }
+
+  .p-clips_nux_pill__tooltip_span {
+    color: var(--text);
+  }
+
+  .p-video_composer_button--highlight.c-button-unstyled {
+    color: var(--text);
+    background: var(--button);
+
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--accent);
+    }
+  }
+
+  .p-clips_repackaging_coachmark .p-video_composer_button--highlight.c-button-unstyled {
+    color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-clips_repackaging_coachmark .p-video_composer_button--highlight.c-button-unstyled {
+    color: var(--accent);
+  }
+
+  .p-clips_repackaging_coachmark:after {
+    box-shadow: inset 0 0 0 2px var(--accent),
+    0 0 4px 0 var(--accent);
+  }
+
+  .sk-client-theme--dark .p-clips_repackaging_coachmark:after {
+    box-shadow: inset 0 0 0 2px var(--accent),
+    0 0 4px 0 var(--accent);
+  }
+}

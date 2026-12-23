@@ -1,0 +1,66 @@
+#mtslack {
+  .c-new_locale_toast {
+    box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 var(--primaryT);
+  }
+
+  .c-new_locale_toast__close_button.c-toast__close-button {
+    color: var(--fg);
+    background: var(--notif);
+  }
+
+  .c-new_locale_toast .c-link--button:hover,
+  .c-new_locale_toast__close_button:hover {
+    color: var(--accent2);
+  }
+
+  .c-new_locale_toast__close_button,
+  .c-new_locale_toast__close_button.c-toast__close-button {
+    color: var(--fg);
+    background: var(--bg);
+  }
+
+  .c-new_locale_toast .c-link--button:hover,
+  .c-new_locale_toast__close_button:hover {
+    color: var(--primary);
+  }
+
+  .c-sk-modal {
+    background-color: var(--bg);
+  }
+
+  .c-sk-modal__close_button--inverted {
+    background: var(--primary) !important;
+    color: var(--selectFg2);
+  }
+
+  .c-sk-modal_title_bar__text {
+    h2:nth-child(2) {
+      color: var(--text);
+    }
+  }
+
+  .c-sk-modal_title_bar__icon {
+    background-color: var(--bg);
+  }
+
+  .c-sk-modal_footer {
+    background-color: var(--bg);
+  }
+
+  .c-new_locale_toast .c-link--button:hover,
+  .c-new_locale_toast__close_button:hover {
+    color: var(--primary);
+  }
+
+  @media only screen and (max-width: 640px) {
+    .c-icon_button--default.c-sk-modal__close_button--responsive {
+      background: var(--button);
+      color: var(--text);
+
+      &:hover {
+        background: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+  }
+}

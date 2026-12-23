@@ -1,0 +1,49 @@
+#mtslack {
+  .p-shared_invite_creator_welcome_modal__image {
+    background-color: var(--contrast);
+  }
+
+  .sk-client-theme--dark .p-shared_invite_creator_welcome_modal__image {
+    background-color: var(--contrast);
+  }
+
+  .p-shared_invite_creator_welcome_modal__team_icon--dot {
+    background-color: var(--secondBg);
+  }
+
+  .p-shared_invite_creator_welcome_modal__footer--sandwich {
+    background-color: var(--tree);
+    color: var(--text);
+  }
+
+  .p-shared_invite_creator_welcome_modal__footer--scdm,
+  .sk-client-theme--dark .p-shared_invite_creator_welcome_modal__footer--sandwich {
+    background-color: var(--tree);
+  }
+
+  .p-shared_invite_creator_welcome_modal__footer--scdm {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-shared_invite_creator_welcome_modal__alert_link.c-link--button {
+    color: var(--accentT);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .p-gov_slack_modal__title_icon {
+    color: var(--notif);
+  }
+
+  .p-gov_slack_modal__title_icon--dark {
+    color: var(--notif);
+  }
+
+  .p-gov_slack_modal__header_img_container {
+    background-color: var(--notif);
+  }
+}

@@ -1,0 +1,367 @@
+#mtslack {
+  textarea.c-input_textarea,
+  .c-input_textarea {
+    border: 1px solid var(--active);
+    color: var(--fg);
+    background-color: var(--contrast);
+  }
+
+  textarea.c-input_textarea {
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--button);
+      border: 1px solid var(--button);
+      color: var(--disabled);
+    }
+
+    &::-webkit-input-placeholder,
+    &:-moz-placeholder,
+    &::-moz-placeholder,
+    &:-ms-input-placeholder,
+    &::-webkit-input-placeholder,
+    &::-moz-placeholder,
+    &::-ms-input-placeholder,
+    &::placeholder {
+      color: var(--disabled);
+    }
+  }
+
+  .c-input_textarea {
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--button);
+      border: 1px solid var(--button);
+      color: var(--disabled);
+    }
+
+    &::-webkit-input-placeholder,
+    &:-moz-placeholder,
+    &::-moz-placeholder,
+    &:-ms-input-placeholder,
+    &::-webkit-input-placeholder,
+    &::-moz-placeholder,
+    &::-ms-input-placeholder,
+    &::placeholder {
+      color: var(--disabled);
+    }
+  }
+
+  input.c-input_select__filter_input::placeholder,
+  textarea.c-input_textarea::placeholder {
+    color: var(--disabled);
+  }
+
+  .c-input_textarea--with_default {
+    border: 1px solid var(--button);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--border),
+      0 0 0 5px var(--border);
+    }
+  }
+
+  .c-input_textarea--with_info {
+    border: 1px solid var(--blue);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--blue),
+      0 0 0 5px var(--blue);
+    }
+  }
+
+  .c-input_textarea--with_success {
+    border: 1px solid var(--green);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--green),
+      0 0 0 5px var(--green);
+    }
+  }
+
+  .c-input_textarea--with_warning {
+    border: 1px solid var(--orange);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--orange),
+      0 0 0 5px var(--orange);
+    }
+  }
+
+  .c-input_textarea--with_error {
+    border: 1px solid var(--red);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+  }
+
+  textarea {
+    &.c-input_textarea {
+      border: 1px solid var(--active);
+      color: var(--fg);
+      background: var(--contrast);
+
+      &:focus {
+        box-shadow: 0 0 0 1px var(--primary),
+        0 0 0 5px var(--primaryT);
+
+        &:-moz-placeholder,
+        &:-ms-input-placeholder,
+        &::-moz-placeholder,
+        &::-webkit-input-placeholder {
+          color: var(--disabled);
+        }
+      }
+
+      &[disabled] {
+        background: var(--secondBg);
+        border: 1px solid var(--border);
+        color: var(--disabled);
+      }
+
+      &::-webkit-input-placeholder,
+      &:-moz-placeholder,
+      &::-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-webkit-input-placeholder,
+      &::-moz-placeholder,
+      &::-ms-input-placeholder,
+      &::placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &.c-input_textarea--with_default {
+      border: 1px solid var(--button);
+
+      &:focus {
+        box-shadow: 0 0 0 1px var(--button),
+        0 0 0 5px var(--button);
+      }
+    }
+
+    &.c-input_textarea--with_info {
+      border: 1px solid var(--blue);
+
+      &:focus {
+        box-shadow: 0 0 0 1px var(--blue),
+        0 0 0 5px var(--blue);
+      }
+    }
+
+    &.c-input_textarea--with_success {
+      border: 1px solid var(--green);
+
+      &:focus {
+        box-shadow: 0 0 0 1px var(--green),
+        0 0 0 5px var(--green);
+      }
+    }
+
+    &.c-input_textarea--with_warning {
+      border: 1px solid var(--orange);
+
+      &:focus {
+        box-shadow: 0 0 0 1px var(--orange),
+        0 0 0 5px var(--orange);
+      }
+    }
+
+    &.c-input_textarea--with_error {
+      border: 1px solid var(--red);
+
+      &:focus {
+        box-shadow: 0 0 0 1px var(--red),
+        0 0 0 5px var(--red);
+      }
+    }
+  }
+
+  .c-input_text {
+    border: 1px solid var(--button);
+    color: var(--fg);
+    background: var(--contrast);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--secondBg);
+      border: 1px solid var(--button);
+      color: var(--disabled);
+    }
+
+    &::-webkit-input-placeholder,
+    &:-moz-placeholder,
+    &::-moz-placeholder,
+    &:-ms-input-placeholder,
+    &::-webkit-input-placeholder,
+    &::-moz-placeholder,
+    &::-ms-input-placeholder,
+    &::placeholder {
+      color: var(--disabled);
+    }
+  }
+
+  .c-input_text--with_default {
+    border: 1px solid var(--button);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--active),
+      0 0 0 5px var(--active);
+    }
+  }
+
+  .c-input_text--with_info {
+    border: 1px solid var(--blue);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--blue),
+      0 0 0 5px var(--blue);
+    }
+  }
+
+  .c-input_text--with_success {
+    border: 1px solid var(--green);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--green),
+      0 0 0 5px var(--green);
+    }
+  }
+
+  .c-input_text--with_warning {
+    border: 1px solid var(--orange);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--orange),
+      0 0 0 5px var(--orange);
+    }
+  }
+
+  .c-input_text--with_error {
+    border: 1px solid var(--red);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+  }
+
+  .c-input_text--with_inline_alert {
+    border-color: var(--red);
+
+    &:focus,
+    &:focus-within {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+  }
+
+  .c-input_character_count__characters-remaining {
+    color: var(--text);
+    background: transparent;
+    border: none;
+  }
+
+  .c-input_character_count--invalid .c-input_character_count__characters-remaining {
+    color: var(--red);
+  }
+
+  .no_touch .plastic_select:hover,
+  .no_touch input:hover,
+  .no_touch select:hover,
+  .no_touch textarea:hover {
+    border-color: var(--hl);
+  }
+
+  .c-input_text_overlay {
+    &:before {
+      color: var(--disabled);
+    }
+
+    &:after {
+      color: var(--disabled);
+      background: var(--bg);
+    }
+  }
+
+  .c-input_text_icon__icon {
+    color: var(--fg);
+  }
+
+  .p-public_private_input__label {
+    &[disabled] {
+      color: var(--disabled);
+    }
+  }
+
+  input[type='text'].c-input_text {
+    &.p-channel_name_input--input_with_warning {
+      background-color: var(--contrast);
+    }
+  }
+
+  .p-message_pane_input__disabled {
+    background-color: var(--contrast);
+    color: var(--disabled);
+  }
+
+  .p-message_pane_input__preview {
+    background-color: var(--contrast);
+    border: 1px solid var(--border);
+  }
+
+  .p-message_pane_input__preview_back_to_channel_browser {
+    color: var(--fg);
+  }
+
+  .p-message_pane_input__preview_subtitle {
+    color: var(--fg);
+  }
+
+  .p-message_pane_input__preview_metadata {
+    color: var(--text);
+  }
+
+  .p-message_pane_input_barriered {
+    color: var(--disabled);
+    border-top: none;
+  }
+
+  .c-input_text::placeholder {
+    color: var(--disabled);
+  }
+}

@@ -1,0 +1,68 @@
+#mtslack {
+  .p-quip_system_messages {
+    background-color: var(--secondBg);
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-quip_system_messages {
+    background-color: var(--secondBg);
+    color: var(--selectFg2);
+  }
+
+  .p-quip_system_messages .c-link--button:focus {
+    box-shadow: 0 0 0 1px var(--accent2), 0 0 0 5px var(--accent2T);
+  }
+
+  .sk-client-theme--dark .p-quip_system_messages--offline svg,
+  .sk-client-theme--dark .p-quip_system_messages--quipOffline svg {
+    color: var(--fg);
+  }
+
+  .p-quip_system_messages--slackConnect {
+    background-color: var(--notif);
+    color: var(--primary);
+  }
+
+  .sk-client-theme--dark .p-quip_system_messages--slackConnect {
+    background-color: var(--secondBg);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-quip_system_messages--slackConnect .c-icon_button {
+    color: var(--selectFg2);
+  }
+
+  .p-quip_system_messages__app_notifications_modal {
+    background-color: var(--secondBg);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-quip_system_messages__app_notification {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .comment-icon svg {
+    text {
+      fill: var(--bg);
+    }
+
+    path {
+      fill: var(--primary);
+    }
+  }
+
+  .comment-icon svg.dark-mode {
+    text {
+      fill: var(--bg);
+    }
+
+    path {
+      fill: var(--primary);
+    }
+  }
+
+  .editor-drag-overlay .editor-drag-overlay-drop-location.--line:not(.disallowed) {
+    border-color: var(--primaryT);
+  }
+}

@@ -1,0 +1,145 @@
+#mtslack {
+  .p-about_tab__pile__count {
+    color: var(--text);
+  }
+
+  .p-about_tab__pile__add {
+    color: var(--fg);
+    border: 1px dashed var(--active);
+
+    &:hover {
+      border-color: var(--primary);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-about_tab__purpose {
+    background: var(--secondBg);
+  }
+
+  .p-about_tab__purpose__footer {
+    color: var(--secondBg);
+  }
+
+  .p-about_tab__purpose__footer__separator {
+    color: var(--border);
+  }
+
+  .p-about_modal__contents {
+    background-color: var(--bg);
+  }
+
+  .p-about_modal__section,
+  .p-about_modal__section_button {
+    border: 1px solid var(--border);
+    background-color: var(--secondBg);
+  }
+
+  .p-about_modal__section_button {
+    &:hover {
+      background-color: var(--hl);
+    }
+  }
+
+  .p-about_modal__empty_topic {
+    color: var(--text);
+  }
+
+  .p-about_modal__notifications {
+    color: var(--text);
+  }
+
+  .p-about_modal__meta {
+    color: var(--text);
+  }
+
+  .p-about_modal__mpdm_avatars {
+    .p-about_modal__member_avatar {
+      img {
+        border: 2px solid var(--border);
+      }
+    }
+  }
+
+  .p-about_modal__connected_section_heading {
+    color: var(--text);
+  }
+
+  .p-about_modal__connected_section_item {
+    &:hover {
+      background: var(--bg);
+
+      .c-team_icon,
+      .p-about_modal__workspace_overflow_icon {
+        border: 2px solid var(--active);
+      }
+    }
+  }
+
+  .p-about_modal__connected_subheading {
+    color: var(--text);
+  }
+
+  .p-about_modal__connected_icons {
+    .c-team_icon,
+    .p-about_modal__workspace_overflow_icon {
+      border: 2px solid var(--active);
+    }
+  }
+
+  .p-about_modal__workspace_overflow_icon {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-about_modal__debug_data_text {
+    color: var(--text);
+  }
+
+  .p-about_modal__tab_panel {
+    background-color: var(--bg);
+  }
+
+  .p-about_modal__header--tabless {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-about_modal__action_icon_prefix {
+    color: var(--text);
+  }
+
+  .p-about_modal__notifications--dimmed {
+    color: var(--text);
+  }
+
+  .p-about_modal__section_picker {
+    .c-icon--star-o {
+      color: var(--text);
+    }
+
+    .c-icon--star {
+      color: var(--primary);
+    }
+  }
+
+  .p-about_modal__member_title_meta {
+    color: var(--text);
+  }
+
+  .p-about_modal__mpdm_avatars {
+    .p-about_modal__member_avatar {
+      img {
+        border: 2px solid var(--bg);
+      }
+    }
+  }
+
+  .p-about_modal__badge {
+    color: var(--primary);
+    background-color: var(--accent);
+  }
+
+  .p-about_modal__contents--members {
+    background-color: var(--bg);
+  }
+}

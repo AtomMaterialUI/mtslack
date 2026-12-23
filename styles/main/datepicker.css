@@ -1,0 +1,235 @@
+#mtslack {
+  .c-date_picker__input {
+    border: 1px solid var(--border);
+    color: var(--disabled);
+  }
+
+  .c-date_picker__input--with_default {
+    border: 1px solid var(--border);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--disabled),
+      0 0 0 5px var(--tree);
+    }
+  }
+
+  .c-date_picker__input--with_info {
+    border: 1px solid var(--blue);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--blue),
+      0 0 0 5px var(--blue);
+    }
+  }
+
+  .c-date_picker__input--with_success {
+    border: 1px solid var(--green);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--green),
+      0 0 0 5px var(--green);
+    }
+  }
+
+  .c-date_picker__input--with_warning {
+    border: 1px solid var(--orange);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--orange),
+      0 0 0 5px var(--orange);
+    }
+  }
+
+  .c-date_picker__input--with_error {
+    border: 1px solid var(--red);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+  }
+
+  .c-date_picker__input {
+    &:hover {
+      border-color: var(--active);
+    }
+
+    &.c-date_picker__input--active {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .c-date_picker__input--disabled {
+    color: var(--disabled);
+    background: var(--excluded);
+  }
+
+  .c-date_picker__input__input {
+    &[disabled] {
+      color: var(--disabled);
+      background: var(--excluded);
+    }
+
+    &[type='text'] {
+      &::-webkit-input-placeholder,
+      &:-moz-placeholder,
+      &::-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-webkit-input-placeholder,
+      &::-moz-placeholder,
+      &::-ms-input-placeholder,
+      &::placeholder {
+        color: var(--disabled);
+      }
+    }
+  }
+
+  .c-date_range_picker_inputs {
+    > * {
+      border-color: var(--secondBg);
+    }
+  }
+
+  .c-date_range_picker_input__button {
+    border: 1px solid var(--active);
+    background-color: var(--secondBg);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--disabled);
+      border: 1px solid var(--active);
+    }
+  }
+
+  .c-date_range_picker_calendar {
+    background-color: transparent;
+  }
+
+  .c-date_range_picker_calendar__date {
+    background-color: var(--bg);
+    border: none;
+
+    &:hover,
+    &:focus {
+      background-color: var(--tree);
+      color: var(--selectFg2);
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .c-date_range_picker_calendar__date--is_today {
+    color: var(--accent);
+
+    &:after {
+      border: 1px solid var(--accent);
+    }
+  }
+
+  .c-date_range_picker_calendar__date--select_range_end,
+  .c-date_range_picker_calendar__date--select_range_start {
+    color: var(--primary);
+    background-color: var(--button);
+    border-color: var(--button);
+  }
+
+  .c-date_range_picker_calendar__date--select_range_end:hover,
+  .c-date_range_picker_calendar__date--select_range_start:hover {
+    background-color: var(--hl);
+    color: var(--selectFg2);
+  }
+
+  .c-date_range_picker_calendar__date--in_selected_range {
+    background-color: var(--active);
+    border-color: var(--active);
+
+    &:hover,
+    &:focus {
+      background-color: var(--selectBg);
+    }
+  }
+
+  .c-date_range_picker_calendar__date--disabled {
+    color: var(--disabled);
+    background-color: var(--excluded);
+
+    &:hover {
+      background-color: var(--excluded);
+    }
+  }
+
+  .c-date_range_picker_calendar__date--is_invalid {
+    background-color: var(--red);
+    border-color: var(--red);
+
+    &:hover {
+      background-color: var(--red);
+    }
+  }
+
+  .c-date_picker__icon,
+  .c-date_picker__select_btn {
+    color: var(--primary);
+  }
+
+  .c-date_picker__clear_selection_container {
+    border-top: 1px solid var(--active);
+  }
+
+  .c-date_picker__clear_selection_btn {
+    &:focus,
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .c-date-time_picker__date_picker_button {
+    border: 1px solid var(--active);
+    background: var(--button);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--button);
+      border: 1px solid var(--active);
+    }
+  }
+
+  .c-date-time_picker__calendar_icon,
+  .c-date-time_picker__caret_icon {
+    color: var(--text);
+  }
+
+  .c-date_range_picker_calendar--popover {
+    background-color: var(--bg);
+    box-shadow: 2px 4px 6px black;
+  }
+
+  .c-date_range_picker_calendar__date--first_week_start,
+  .c-date_range_picker_calendar__date--last_week_end,
+  .p-create_event_modal .conference-app-select .conference-link .link-icon {
+    color: var(--accent);
+  }
+}

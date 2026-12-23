@@ -1,0 +1,23 @@
+#mtslack {
+  .p-message_column__main_link {
+    color: var(--fg);
+
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-message_column__file_entity .c-icon--filetype-tiny:before {
+    color: var(--text);
+  }
+
+  .p-file_card__container.p-file_card__container--embedded {
+    border: 1px solid var(--border);
+  }
+
+  .p-file_card__container .p-file_card__callout_badge {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+}

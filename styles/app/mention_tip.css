@@ -1,0 +1,30 @@
+#mtslack {
+  .p-mention_tip {
+    color: var(--fg);
+    background: var(--notif);
+    box-shadow: 2px 4px 6px black;
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accentT);
+    }
+  }
+
+  .p-mention_tip--dark {
+    background: var(--notif);
+    box-shadow: 2px 4px 6px black;
+  }
+
+  .p-mention_tip_dismiss_button {
+    color: var(--fg);
+  }
+
+  .p-mention_tip_icon_lightbulb--dark {
+    color: var(--yellow);
+  }
+
+  .p-setup_suggest_message--in-prog-disc-tip {
+    .p-setup_suggest_message__btn:hover {
+      background: var(--bg);
+    }
+  }
+}

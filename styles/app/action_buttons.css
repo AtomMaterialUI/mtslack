@@ -1,0 +1,148 @@
+@keyframes buttons-fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+#mtslack {
+  .c-action_buttons {
+    border: 1px solid var(--border);
+
+    &:hover {
+      border-color: var(--button);
+    }
+  }
+
+  .c-action_buttons__icon {
+    color: var(--fg);
+  }
+
+  .c-action_buttons__button {
+    border-right: 1px solid var(--border);
+    background-color: var(--button);
+
+    &:only-child {
+      border: 1px solid var(--active);
+
+      &:hover {
+        border-color: var(--active);
+      }
+    }
+
+    &:focus {
+      background-color: var(--hl);
+    }
+
+    &:hover {
+      background: var(--accent);
+
+      .c-action_buttons__icon {
+        color: var(--primary);
+      }
+    }
+
+    .c-icon--small-star-filled,
+    &:hover .c-icon--small-star-filled {
+      color: var(--yellow);
+    }
+
+    .c-icon--bookmark-filled,
+    &:hover .c-icon--bookmark-filled {
+      color: var(--accent2);
+    }
+  }
+
+  .c-message_actions__group {
+    background: var(--button);
+  }
+
+  .c-message_actions__container {
+    animation: buttons-fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .c-message_actions__container,
+  .c-message_actions__group {
+    background: none;
+    border: none;
+    box-shadow: none;
+    overflow: hidden;
+    max-width: 40px;
+    transition: max-width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      border-color: var(--active);
+      max-width: 380px;
+    }
+  }
+
+  .c-message_actions__button-hover--text {
+    color: var(--text);
+  }
+
+  .c-message_actions__button {
+    color: var(--text);
+    border-right: 1px solid var(--border);
+    background: var(--button);
+
+    &:hover {
+      background: var(--hl);
+      color: var(--primary);
+    }
+
+    &:active {
+      background: var(--secondBg);
+    }
+
+    .c-icon--small-star-filled {
+      color: var(--yellow);
+    }
+
+    &:disabled {
+      color: var(--disabled);
+
+      &:hover {
+        color: var(--fg);
+      }
+    }
+  }
+
+  .c-message_actions__button .c-icon--small-star-filled,
+  .p-workspace--feature_message_actions_refresh .c-message_actions__button .c-icon--star {
+    color: var(--yellow);
+  }
+
+  .c-message_actions__button .c-icon--bookmark-filled {
+    color: var(--accent);
+  }
+
+  .c-message_actions__button--dividers:not(.c-message_actions__emoji_button):not(.c-message_actions__button--no-divider):not(:hover):after {
+    border-left: 1px solid var(--border);
+  }
+
+  .c-message_actions__emoji_button {
+    border-radius: 25px;
+
+    &:hover {
+      background: var(--active);
+    }
+  }
+
+  .c-message_actions__emoji_button--hover-light {
+    background-color: var(--hl);
+  }
+
+  .c-message_actions__emoji_button--hover-dark {
+    background-color: var(--hl);
+  }
+
+  .c-icon-selected--true {
+    border-radius: 25px;
+    background: var(--hl);
+    border: 14px solid var(--hl);
+    margin-right: 0.5em !important;
+  }
+}

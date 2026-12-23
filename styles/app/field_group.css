@@ -1,0 +1,79 @@
+#mtslack {
+  .p-field_group:not(:empty) {
+    background: var(--secondBg);
+    border: 1px solid var(--active);
+
+    .p-field {
+      + .p-field {
+        border-top: 1px solid var(--active);
+      }
+    }
+  }
+
+  .p-field_group__banner {
+    background: var(--bg);
+    color: var(--primary);
+
+    &:before {
+      background: var(--excluded);
+      border: 1px solid var(--primary);
+    }
+  }
+
+  .sk-client-theme--dark .p-field_group__banner {
+    background: var(--bg);
+    color: var(--primary);
+
+    &:before {
+      background: var(--excluded);
+      border: 1px solid var(--primary);
+    }
+  }
+
+  .p-field__disabled_text {
+    color: var(--text);
+  }
+
+  .p-field_group__banner_icon {
+    color: var(--primary);
+  }
+
+  .p-field--button {
+    &:focus,
+    &:hover:not(.p-field--disabled) {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-field--editable {
+    &:focus,
+    &:hover:not(.p-field--disabled) {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-field--button:hover:not(.p-field--disabled),
+  .p-field--editable:hover:not(.p-field--disabled) {
+    background-color: var(--hl);
+  }
+
+  .p-field--type_danger {
+    &:hover:not(.p-field--disabled),
+    &:not(.p-field--disabled) {
+      color: var(--red);
+    }
+  }
+
+  .p-field--disabled {
+    color: var(--disabled);
+  }
+
+  .p-field__edit_link,
+  .p-field__title_link {
+    color: var(--accent2);
+  }
+
+  .p-field__side_image {
+    background-color: var(--excluded);
+  }
+}

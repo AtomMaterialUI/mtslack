@@ -1,0 +1,107 @@
+#mtslack {
+  .c-dialog {
+    background: var(--bg);
+  }
+
+  .c-dialog_speed_bump_overlay {
+    background: var(--contrast);
+    opacity: 0.7;
+  }
+
+  .c-dialog_speed_bump {
+    background-color: var(--bg);
+    border-top: 1px solid var(--active);
+  }
+
+  .c-dialog__content {
+    background: var(--bg);
+  }
+
+  .c-dialog__cancel {
+    background: var(--bg);
+  }
+
+  .c-dialog__header {
+    background: var(--bg);
+  }
+
+  .c-dialog__header--overflow {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .c-dialog__title {
+    color: var(--fg);
+  }
+
+  .c-dialog__body--slack_scrollbar {
+    &::-webkit-scrollbar-thumb {
+      color: var(--accent);
+    }
+
+    &::-webkit-scrollbar-track {
+      color: var(--bg);
+      background: var(--secondBg);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    &::-webkit-scrollbar-corner {
+      background: var(--bg);
+    }
+  }
+
+  .c-dialog__body--slack_scrollbar_with_padding {
+    &::-webkit-scrollbar-thumb {
+      color: var(--accent);
+    }
+
+    &::-webkit-scrollbar-track {
+      color: var(--bg);
+      background: var(--secondBg);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    &::-webkit-scrollbar-corner {
+      background: var(--bg);
+    }
+
+    &::-webkit-scrollbar-thumb,
+    &::-webkit-scrollbar-track {
+      border-left: 4px solid var(--active);
+      border-right: 4px solid var(--active);
+    }
+  }
+
+  .c-dialog__footer {
+    background: var(--bg);
+  }
+
+  .p-block_kit_modal .c-dialog__footer {
+    border-top: none;
+  }
+
+  .c-dialog__footer--overflow {
+    border-top: 1px solid var(--active);
+  }
+
+  .c-dialog__overflow_padding--scroll_border {
+    border-top: 1px solid var(--active);
+  }
+
+  .c-dialog__footer_text {
+    color: var(--text);
+  }
+
+  a.c-dialog__footer_link {
+    color: var(--text);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}

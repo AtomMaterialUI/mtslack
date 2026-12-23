@@ -1,0 +1,90 @@
+#mtslack {
+  .p-story_root__pillow {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--primary), 0 1px 3px 0 var(--primaryT);
+  }
+
+  .p-story_root__overflow:hover,
+  .p-story_root__poster:hover,
+  .p-story_root__poster__placeholder:hover,
+  .p-story_root__reply:hover {
+    box-shadow: inset 0 0 0 1px var(--primary), 0 1px 3px 0 var(--primaryT);
+  }
+
+  .p-story_root__reply {
+    background: var(--bg);
+  }
+
+  .p-story_root__overflow__text {
+    background: var(--contrast);
+    color: var(--selectFg2);
+  }
+
+  .c-message_kit__tombstone__icon,
+  .p-story_root_avatar {
+    background: var(--button);
+  }
+
+  .p-story_root_avatar {
+    color: var(--text);
+  }
+
+  .p-story_adhoc_reply_button--primary {
+    background: var(--accent);
+    color: var(--selectFg2);
+
+    &:focus,
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--primary), 0 1px 2px var(--primaryT);
+    }
+  }
+
+  .p-story_adhoc_reply_button--secondary {
+    background: var(--button);
+
+    &:focus,
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--hl);
+      background: var(--hl);
+    }
+  }
+
+  .p-story_root_grid__poster__content {
+    color: var(--selectFg2);
+  }
+
+  .p-story_root_grid__placeholder {
+    background: var(--fg);
+
+    .p-story_root_grid__poster__content {
+      background: none;
+    }
+  }
+
+  .p-story_root_group_mention {
+    background: var(--excluded);
+  }
+
+  .p-story_meeting_block__header__timestamp {
+    color: var(--text);
+  }
+
+  .p-story_meeting_block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-story_meeting_block__reply__label {
+    color: var(--text);
+  }
+
+  .p-story_meeting_block__reply__button {
+    &.c-button--focus-visible:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-story_adhoc_block__header {
+    color: var(--text);
+  }
+}

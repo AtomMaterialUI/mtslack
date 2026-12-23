@@ -1,0 +1,115 @@
+@keyframes c-highlight {
+  0% {
+    background: var(--notif);
+  }
+
+  to {
+    background: var(--bg);
+  }
+}
+
+#mtslack {
+  .c-animation_wrapper-pulse--orange > button {
+    animation: btn-shadow-pulse-orange 2s 5;
+
+    &:before {
+      background: var(--yellow);
+    }
+
+    &:after {
+      box-shadow: 0 0 4px 2px var(--yellow);
+    }
+  }
+
+  .c-animation_wrapper--dark.c-animation_wrapper-pulse--orange > button {
+    animation: btn-shadow-pulse-orange-dark 2s 5;
+
+    &:before {
+      background: var(--primaryT);
+    }
+
+    &:after {
+      box-shadow: 0 0 4px 2px var(--primaryT);
+    }
+  }
+}
+
+@keyframes btn-shadow-pulse-orange {
+  0% {
+    box-shadow: none;
+  }
+
+  5% {
+    box-shadow: inset 0 0 0 1px var(--orange);
+  }
+
+  10%,
+  50% {
+    box-shadow: inset 0 0 0 1px var(--orange);
+  }
+
+  95%,
+  to {
+    box-shadow: none;
+  }
+}
+
+@keyframes btn-shadow-pulse-orange-dark {
+  0% {
+    box-shadow: none;
+  }
+
+  5% {
+    border: 1px solid var(--orange);
+  }
+
+  10%,
+  50% {
+    border: 1px solid var(--orange);
+  }
+
+  95%,
+  to {
+    box-shadow: none;
+  }
+}
+
+@keyframes btn-shadow-pulse-aubergine {
+  0% {
+    box-shadow: none;
+  }
+
+  5% {
+    border: 1px solid var(--accent);
+  }
+
+  10%,
+  50% {
+    border: 1px solid var(--accent);
+  }
+
+  95%,
+  to {
+    box-shadow: none;
+  }
+}
+
+@keyframes btn-shadow-pulse-orange-dark {
+  0% {
+    box-shadow: none;
+  }
+
+  5% {
+    border: 1px solid var(--primary);
+  }
+
+  10%,
+  50% {
+    border: 1px solid var(--primary);
+  }
+
+  95%,
+  to {
+    box-shadow: none;
+  }
+}

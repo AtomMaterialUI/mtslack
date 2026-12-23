@@ -1,0 +1,40 @@
+#mtslack {
+  .c-basic_unified_entity__avatar--unknown {
+    background: var(--secondBg);
+  }
+
+  .c-basic_unified_entity__description {
+    color: var(--text);
+  }
+
+  .c-basic_unified_entity--inverted,
+  .c-basic_unified_entity__description--inverted {
+    color: var(--fg);
+  }
+
+  .c-unified_channel--medium {
+    &.c-unified_channel--archived {
+      .c-unified_channel__name_text {
+        color: var(--text);
+      }
+
+      .c-unified_channel__prefix {
+        color: var(--text);
+      }
+    }
+  }
+
+  .c-unified_channel__team {
+    .c-channel_team {
+      color: var(--text);
+    }
+  }
+
+  .c-unified_channel__label .c-unified_channel__mentions {
+    background-color: var(--accent);
+  }
+
+  .c-unified_channel__inline_name_suffix {
+    color: var(--text);
+  }
+}

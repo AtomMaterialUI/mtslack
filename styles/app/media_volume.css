@@ -1,0 +1,32 @@
+#mtslack {
+  .p-media_volume_slider__track {
+    background: var(--button);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accentT);
+    }
+
+    &:after {
+      background: var(--accent);
+    }
+  }
+
+  .p-media_volume_slider--popover .p-media_volume_slider__track {
+    background: var(--button);
+  }
+
+  .p-media_volume_slider__fill {
+    background: var(--accent);
+  }
+
+  .p-media_volume_slider--vertical {
+    .p-media_volume_slider__track {
+      background: var(--excluded);
+    }
+  }
+
+  .p-media_viewer_modal .p-media_volume_slider__track,
+  .p-media_volume_slider--popover .p-media_volume_slider__track {
+    background: var(--excluded);
+  }
+}

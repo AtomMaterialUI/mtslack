@@ -1,0 +1,220 @@
+#mtslack {
+  .p-video_overlay {
+    color: var(--overlay);
+  }
+
+  .p-video_overlay--controls:before {
+    background: linear-gradient(180deg, #1d1c1d00, var(--overlay) 70%);
+  }
+
+  .p-video_overlay__controls__play_button {
+    background: var(--contrast);
+  }
+
+  .p-video_overlay__corner {
+    .p-video_overlay__controls_ellipsis,
+    .p-video_overlay__controls_overlay_fullscreen {
+      background: var(--overlay);
+    }
+
+    .p-video_overlay__controls_ellipsis:hover,
+    .p-video_overlay__controls_overlay_fullscreen:hover {
+      background: var(--overlay);
+    }
+  }
+
+  .p-video_block__row--subtle_color {
+    color: var(--text);
+  }
+
+  .p-video_block__thumb {
+    background-color: var(--overlay);
+  }
+
+  .p-video_block__html {
+    background-color: var(--overlay);
+  }
+
+  .p-video_block__author_subname {
+    color: var(--text);
+  }
+
+  .p-video_recorder_canvas__container {
+    background: var(--bg);
+  }
+
+  .p-video_recorder_canvas__container--screen_share {
+    background: var(--contrast);
+  }
+
+  .p-video_recorder_canvas__shroud {
+    background-color: var(--bg);
+  }
+
+  .p-video_recorder_canvas__shroud_text {
+    color: var(--fg);
+  }
+
+  .p-video_recorder_canvas__pause_icon_container {
+    background: var(--button);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    color: var(--fg);
+  }
+
+  .p-media_progress_bar {
+    background: var(--secondBg);
+  }
+
+  .p-media_progress_bar--dark {
+    background: var(--secondBg);
+  }
+
+  .p-video_recorder_footer {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-video_recorder_footer__separator {
+    background-color: var(--active);
+  }
+
+  .p-video_recorder_screen_picker_tile {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-video_recorder_screen_picker_tile--selected {
+    background-color: var(--selectBg);
+    color: var(--selectFg2);
+  }
+
+  .p-video_recorder_screen_picker__no_screen_tile {
+    background: var(--bg);
+  }
+
+  .p-video_recorder_minipanel__avatar {
+    border: 2px solid var(--accent);
+  }
+
+  .p-video_recorder_modal__header {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-video_recorder_modal__section_label {
+    color: var(--text);
+  }
+
+  .p-media_controls__control[disabled] {
+    color: var(--disabled);
+    border-color: var(--border);
+  }
+
+  .p-video_recorder__borderless_button {
+    border: none;
+    color: var(--text);
+
+    &:hover {
+      box-shadow: none;
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-media_progress_bar__bar {
+    background: var(--accent) !important;
+
+    &:after {
+      background: var(--accent);
+    }
+  }
+
+  .p-video_recorder_mic_button__level {
+    background-color: var(--accent);
+  }
+
+  .p-video_recorder_mic_button__level--dark {
+    background-color: var(--accent);
+  }
+
+  .p-video_recorder_canvas_buttons__button_slash {
+    color: var(--red);
+  }
+
+  .p-video_recorder_canvas__container--camera {
+    background: var(--contrast);
+  }
+
+  .p-video_recorder_header--bottom_border {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-video_recorder_canvas_buttons__background--over_video {
+    background: linear-gradient(#0000, var(--contrast));
+  }
+
+  .p-video_recorder_canvas_buttons__button.c-icon_button--dark:hover {
+    background: var(--hl);
+  }
+
+  .p-video_recorder_canvas_buttons__button--highlight,
+  .p-video_recorder_canvas_buttons__button--highlight:hover,
+  .p-video_recorder_canvas_buttons__button.c-icon_button--dark:hover.p-video_recorder_canvas_buttons__button--highlight {
+    background: var(--accentT);
+  }
+
+  .p-video_recorder_countdown_overlay__countdown {
+    color: var(--selectFg2);
+  }
+
+  .p-video_recorder_loading_spinner {
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-video_recorder_loading_spinner span {
+    color: var(--selectFg2);
+  }
+
+  .p-video_recorder_canvas_screen_picker_tile--no-screen {
+    background-color: var(--bg);
+  }
+
+  .p-video_recorder_screen_picker_tile--selected .p-video_recorder_canvas_screen_picker_tile--no-screen {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-video_recorder_screen_picker--gradient:after {
+    background: linear-gradient(to top, var(--bg), #0000);
+  }
+
+  .p-video_recorder_screen_picker__no_screen_tile {
+    background: var(--contrast);
+  }
+
+  .p-video_recorder_screen_picker_tile--selected .p-video_recorder_screen_picker__no_screen_tile {
+    background: none;
+  }
+
+  .p-video_thumbnail_dialog__timeline__canvas {
+    box-shadow: 0 0 0 2px var(--contrast);
+  }
+
+  .p-video_thumbnail_dialog__timeline__track:focus .p-video_thumbnail_dialog__timeline__canvas {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .p-video_thumbnail_dialog__timeline__elapsed {
+    border-right: 2px solid var(--red);
+  }
+
+  .p-video_thumbnail_dialog__timeline__elapsed__tooltip {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .p-video_thumbnail_dialog__timeline__elapsed__tooltip:after {
+    background: var(--notif);
+  }
+}

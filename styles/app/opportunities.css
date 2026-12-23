@@ -1,0 +1,95 @@
+#mtslack {
+  .p-opportunities_list_select_modal__heading,
+  .p-opportunities_list_select_modal__footer {
+    color: var(--text);
+  }
+
+  .m-square-list {
+    > li:not(.c-stat):before {
+      color: var(--fg);
+      font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+    }
+  }
+
+  .p-opportunities_data_sheet_grid {
+    background-color: var(--secondBg);
+
+    .lob_lock_icon {
+      color: var(--disabled);
+    }
+
+    .p-select_field_option {
+      background-color: var(--contrast);
+      color: var(--fg);
+    }
+
+    .p-opportunities_data_sheet_grid__row_locked {
+      .dsg-cell:not(.dsg-cell-gutter),
+      .p-thread_column__wrapper {
+        background-color: rgb(var(--dt_color-plt-honeycomb-0)) !important;
+      }
+    }
+  }
+
+  .sk-client-theme--dark .p-opportunities_data_sheet_grid .p-opportunities_data_sheet_grid__row_locked {
+    .dsg-cell:not(.dsg-cell-gutter),
+    .p-thread_column__wrapper {
+      background-color: rgb(var(--dt_color-plt-honeycomb-5)) !important;
+    }
+  }
+
+  .p-opportunities_data_sheet_grid .p-opportunities_data_sheet_grid__row_failed {
+    .dsg-cell:not(.dsg-cell-gutter),
+    .p-thread_column__wrapper {
+      background-color: rgb(var(--dt_color-plt-flamingo-0)) !important;
+    }
+  }
+
+  .sk-client-theme--dark .p-opportunities_data_sheet_grid .p-opportunities_data_sheet_grid__row_failed {
+    .dsg-cell:not(.dsg-cell-gutter),
+    .p-thread_column__wrapper {
+      background-color: rgb(var(--dt_color-plt-flamingo-5)) !important;
+    }
+  }
+
+  .p-opportunities_data_sheet_grid .p-opportunities_data_sheet_grid__row_saved {
+    .dsg-cell:not(.dsg-cell-gutter),
+    .p-thread_column__wrapper {
+      background-color: rgb(var(--dt_color-plt-jade-0)) !important;
+    }
+  }
+
+  .sk-client-theme--dark .p-opportunities_data_sheet_grid .p-opportunities_data_sheet_grid__row_saved {
+    .dsg-cell:not(.dsg-cell-gutter),
+    .p-thread_column__wrapper {
+      background-color: rgb(var(--dt_color-plt-jade-5)) !important;
+    }
+  }
+
+  .p-opportunities_sync_indicator {
+    color: var(--text);
+  }
+
+  .p-opportunities_list_view__icon {
+    background-color: var(--bg);
+  }
+
+  .p-opportunities_list_browser {
+    background-color: var(--secondBg);
+
+    .c-virtual_list__item {
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+
+      &:first-child {
+        border-top: 1px solid var(--border);
+      }
+    }
+  }
+
+  .p-opportunities_list_browser__entity_icon {
+    background-color: var(--bg);
+  }
+}

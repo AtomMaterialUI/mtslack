@@ -1,0 +1,72 @@
+#mtslack {
+  .p-identity_transfer_modal__member {
+    border: 1px solid var(--active);
+  }
+
+  .p-identity_transfer_modal__member_email {
+    color: var(--accent2);
+  }
+
+  .split_input_item {
+    border: 1px solid var(--active);
+
+    &.focused {
+      border: 1px double var(--primary);
+      box-shadow: 0 0 7px var(--primaryT);
+    }
+
+    input {
+      color: var(--fg);
+    }
+  }
+
+  .split_input_item--gov_slack {
+    border-color: var(--active);
+  }
+
+  .split_input_item--gov_slack.focused {
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 0 1px var(--accent),
+    0 0 7px var(--accentT);
+  }
+
+  .split_input_item--gov_slack input {
+    color: var(--fg);
+  }
+
+  .confirmation_code[data-state='error'] .split_input_item {
+    border-color: var(--red);
+  }
+
+  .confirmation_code_checker {
+    .confirmation_code_state_message {
+      color: var(--fg);
+    }
+  }
+
+  .p-identity_transfer_modal .c-sk-modal__close_button {
+    color: var(--fg);
+  }
+
+  .p-identity_transfer_modal__header__logo--left {
+    background-color: var(--accent);
+
+    img {
+      border: 2px solid var(--active);
+    }
+  }
+
+  .p-identity_transfer_modal__header__logo__lock {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-identity_transfer_modal__header__redirect {
+    background-color: var(--secondBg);
+    color: var(--primary);
+  }
+
+  .p-identity_transfer_modal__content_section {
+    background-color: var(--secondBg);
+  }
+}

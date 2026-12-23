@@ -1,0 +1,33 @@
+#mtslack {
+  .p-privacy_prefs_blocked_section__list_item,
+  .p-privacy_prefs_hidden_section__list_item {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  .p-privacy_prefs_blocked_section__verify_section {
+    background-color: var(--secondBg);
+  }
+
+  .p-privacy_prefs__alert {
+    .c-link--button {
+      color: var(--accent2);
+    }
+
+    .c-alert__message {
+      color: var(--text);
+
+      .c-alert__heading {
+        color: var(--fg);
+      }
+    }
+  }
+
+  .p-enforced_setting_badge {
+    color: var(--text);
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+}

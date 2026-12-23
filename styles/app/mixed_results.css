@@ -1,0 +1,45 @@
+#mtslack {
+  .p-mixed_results_module_card {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-mixed_results_module_card--see_all {
+    background-color: var(--bg);
+
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-mixed_results_module_card__text {
+    color: var(--text);
+  }
+
+  .p-mixed_results_module_card__text--focused,
+  .p-mixed_results_module_card__text--hovered {
+    color: var(--selectFg2);
+  }
+
+  .p-mixed_results_module__feedback_link .c-link--button {
+    color: var(--text);
+  }
+
+  .p-mixed_results_module--channel_result {
+    background: var(--bg);
+    border: 1px solid var(--active);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-mixed_results_module__title--small {
+    color: var(--text);
+  }
+}

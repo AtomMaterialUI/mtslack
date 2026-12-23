@@ -1,0 +1,37 @@
+#mtslack {
+  .p-config_section__container {
+    border: 1px solid var(--border);
+
+    + .p-config_section__container {
+      &:before {
+        background-color: var(--border);
+      }
+    }
+  }
+
+  .p-config_section__subtitle {
+    color: var(--text);
+    background-color: var(--bg);
+  }
+
+  .p-install_config_icon__container {
+    background-color: var(--contrast);
+    color: var(--fg);
+  }
+
+  .p-install_config_icon__container--rounded-top {
+    background-color: var(--green);
+  }
+
+  .p-install_config_icon__container--rounded-bottom {
+    background-color: var(--accent);
+  }
+
+  .p-install_config_icon__container--rounded {
+    background-color: var(--accent);
+  }
+
+  .p-config_preview__subtitle {
+    color: var(--text);
+  }
+}

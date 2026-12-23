@@ -1,0 +1,262 @@
+#mtslack {
+  .p-custom_status_input--for_team_site {
+    .p-custom_status_input__duration_picker_select .c-input_select__selected_value--placeholder {
+      color: var(--fg);
+    }
+  }
+
+  .p-custom_status_input__clear_icon {
+    color: var(--text);
+  }
+
+  .p-custom_status_input__emoji_picker {
+    border-right: 1px solid var(--active);
+  }
+
+  .p-custom_status_input__empty_emoji {
+    color: var(--disabled);
+  }
+
+  .p-custom_status_input__emoji_picker:hover {
+    .p-custom_status_input__emoji_circle_icon {
+      color: var(--orange);
+    }
+
+    .p-custom_status_input__emoji_happy_icon {
+      color: var(--fg);
+    }
+  }
+
+  .p-custom_status_input__duration_picker_select {
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-webkit-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-moz-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-ms-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::placeholder,
+    .c-input_select__selected_value--placeholder {
+      color: var(--disabled);
+    }
+  }
+
+  .p-custom_status_input__duration_picker--focus-visible {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-custom_status_input__custom_expiration_picker {
+    color: var(--disabled);
+
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-webkit-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-custom_status_input__chevron_down,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-moz-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-custom_status_input__chevron_down,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::-ms-input-placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-custom_status_input__chevron_down,
+    .c-input_select__chevron,
+    .c-input_select__filter_input::placeholder,
+    .c-input_select__selected_value--placeholder,
+    .p-custom_status_input__chevron_down {
+      color: var(--text);
+    }
+  }
+
+  .p-custom_status_input--for_modern_user_menu .p-custom_status_input__presets,
+  .p-custom_status_input--for_team_menu .p-custom_status_input__presets {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-custom_status_input__presets_section_header {
+    color: var(--text);
+  }
+
+  .p-custom_status_input__dialog {
+    .p-custom_status_input__preset_option_duration {
+      color: var(--text);
+    }
+  }
+
+  .p-custom_status_input__dialog .p-custom_status_input__preset_option {
+    &:focus {
+      background-color: var(--primary);
+      color: var(--bg);
+
+      &:link,
+      &:visited {
+        background-color: var(--primary);
+        color: var(--bg);
+      }
+    }
+
+    &:hover {
+      background-color: var(--primary);
+      color: var(--bg);
+
+      &:link,
+      &:visited {
+        background-color: var(--primary);
+        color: var(--bg);
+      }
+    }
+
+    &:focus .p-custom_status_input__preset_option_duration,
+    &:hover .p-custom_status_input__preset_option_duration {
+      color: var(--bg);
+    }
+  }
+
+  .p-custom_status_modal__input_action {
+    color: var(--text);
+  }
+
+  .p-custom_status_modal__input_action--emoji {
+    color: var(--text);
+  }
+
+  .p-custom_status_modal__input_action--close {
+    color: var(--text);
+  }
+
+  .p-custom_status_modal__expiration_default .c-select_button__placeholder {
+    color: var(--disabled);
+  }
+
+  .p-custom_status_modal__preset_title,
+  .p-custom_status_modal__content h2 {
+    color: var(--text);
+  }
+
+  .p-custom_status_modal__preset_container {
+    &.p-custom_status_modal__preset_container--active,
+    &:focus-within,
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    &.p-custom_status_modal__preset_container--active .p-custom_status_modal__preset_duration,
+    &:focus-within .p-custom_status_modal__preset_duration,
+    &:hover .p-custom_status_modal__preset_duration {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-custom_status_modal__preset {
+    &.p-custom_status_modal__preset--active,
+    &:focus,
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    &.p-custom_status_modal__preset--active .p-custom_status_modal__preset_duration,
+    &:focus .p-custom_status_modal__preset_duration,
+    &:hover .p-custom_status_modal__preset_duration {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-custom_status_modal__preset_duration {
+    color: var(--text);
+  }
+
+  .p-ia__main_menu__custom_status_button {
+    background: var(--button);
+    border: 1px solid var(--active);
+  }
+
+  .p-ia__main_menu__custom_status_item--empty:not(.p-ia__main_menu__custom_status_item--highlighted-kb)
+  .p-ia__main_menu__custom_status_button:not(:hover) {
+    color: var(--text);
+  }
+
+  .p-ia__main_menu__custom_status_button:hover {
+    border-color: var(--hl);
+  }
+
+  .p-ia__main_menu__custom_status_item--highlighted-kb .p-ia__main_menu__custom_status_button {
+    box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accentT);
+  }
+
+  .p-ia__main_menu__custom_status_smile--fill {
+    color: var(--yellow);
+  }
+
+  .p-ia__main_menu__custom_status_smile--happy {
+    color: var(--fg);
+  }
+
+  .p-custom_status_modal_calendar__footer {
+    color: var(--text);
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-custom_status_modal__pause_notifications {
+    .c-label__text {
+      color: var(--text);
+    }
+  }
+
+  .p-custom_status_modal__expiration_default_label .c-select_button--large {
+    border-color: var(--button);
+
+    svg path {
+      stroke: var(--button);
+    }
+  }
+
+  .p-custom_status_modal__expiration_custom {
+    .c-date_time_picker__date_picker_container {
+      .c-date_picker__select_btn--large,
+      .c-date_picker__select_input,
+      .c-input_text_icon__icon--large,
+      .c-select_input,
+      .c-select_input__content {
+        border-color: var(--button);
+      }
+    }
+
+    .c-date_time_picker__time_picker_container {
+      .c-date_picker__select_btn--large,
+      .c-date_picker__select_input,
+      .c-input_text_icon__icon--large,
+      .c-select_input,
+      .c-select_input__content {
+        border-color: var(--button);
+      }
+    }
+
+    .c-date_time_picker__date_picker_container {
+      .c-date_picker__select_btn--large:focus,
+      .c-date_picker__select_input:focus,
+      .c-input_text_icon__icon--large:focus,
+      .c-select_input:focus,
+      .c-select_input__content:focus {
+        border-color: #0000;
+      }
+    }
+
+    .c-date_time_picker__time_picker_container {
+      .c-date_picker__select_btn--large:focus,
+      .c-date_picker__select_input:focus,
+      .c-input_text_icon__icon--large:focus,
+      .c-select_input:focus,
+      .c-select_input__content:focus {
+        border-color: #0000;
+      }
+    }
+  }
+}

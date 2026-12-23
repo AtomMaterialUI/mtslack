@@ -1,0 +1,457 @@
+#mtslack {
+  .c-search_autocomplete__suggestion_item {
+    color: var(--fg);
+
+    .c-base_list_entity--highlight-dim {
+      .c-base_entity--dim {
+        color: var(--selectFg2);
+      }
+
+      .c-small_mpim_entity__count {
+        background-color: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-search_autocomplete__suggestion_item--selected {
+    background: var(--tree);
+    color: var(--selectFg2);
+    border-radius: 12px;
+    position: relative;
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--accent);
+      border-radius: 6px;
+    }
+
+    .c-file_entity__icon:before,
+    .c-icon,
+    .c-search_autocomplete__channel-membership {
+      color: var(--selectFg2);
+    }
+
+    .c-search_autocomplete__channel {
+      .c-deprecated-icon,
+      .c-icon--shared-channels,
+      .p-deprecated_channel_name__team_name,
+      .p-deprecated_channel_name__text {
+        color: var(--selectFg2);
+      }
+    }
+
+    .c-small_mpim_entity__member {
+      color: var(--selectFg2);
+    }
+
+    .c-search_autocomplete__icon--query {
+      color: var(--selectFg2);
+
+      &:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    .c-search_autocomplete__query_parts .token,
+    .c-search_query_entity__token {
+      color: var(--selectFg2);
+      background-color: var(--secondBg);
+    }
+  }
+
+  .c-search_autocomplete__unread_count {
+    background-color: var(--red);
+    color: var(--selectFg2);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected .c-search_autocomplete__unread_count {
+    background-color: var(--secondBg);
+    color: var(--primary);
+  }
+
+  .c-search_autocomplete__channel {
+    .c-icon {
+      color: var(--text);
+    }
+
+    .c-deprecated-icon {
+      color: var(--disabled);
+    }
+  }
+
+  .c-file_entity__detail,
+  .c-search_autocomplete__channel-membership {
+    color: var(--text);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected {
+    .c-icon,
+    .c-search_autocomplete__channel-membership {
+      color: var(--primary);
+    }
+
+    .c-search_autocomplete__channel {
+      .p-deprecated_channel_name__team_name,
+      .c-channel_name__text,
+      .c-deprecated-icon,
+      .c-icon--shared-channels {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .c-search_autocomplete__icon--file {
+    color: var(--text);
+  }
+
+  .c-search_autocomplete__filetype_description {
+    color: var(--text);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected {
+    .c-search_autocomplete__filetype_description {
+      color: var(--primary);
+    }
+
+    .c-search_autocomplete__icon--file {
+      color: var(--primary);
+
+      &:before {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .c-search_autocomplete__team {
+    .c-team_name__icon {
+      color: var(--primary);
+    }
+  }
+
+  .c-search_autocomplete__member {
+    .c-unified_member__name {
+      color: var(--primary);
+    }
+  }
+
+  .c-search_autocomplete__member--deleted {
+    .c-unified_member__display-name,
+    .c-unified_member__name,
+    .c-unified_member__secondary-name {
+      color: var(--disabled);
+    }
+
+    .c-unified_member__display-name:hover,
+    .c-unified_member__name:hover,
+    .c-unified_member__secondary-name:hover {
+      color: var(--fg);
+    }
+  }
+
+  .c-search_autocomplete__member {
+    .ts_icon_pencil {
+      color: var(--text);
+    }
+  }
+
+  .c-search_autocomplete__suggestion_item--selected {
+    .c-search_autocomplete__member .ts_icon_pencil {
+      color: var(--primary);
+    }
+
+    .c-unified_member {
+      .c-app_badge,
+      .c-app_label,
+      .c-icon,
+      .c-presence,
+      .presence,
+      .ts_icon_deactivated_user {
+        color: var(--primary);
+      }
+    }
+
+    .c-unified_member__display-name,
+    .c-unified_member__name,
+    .c-unified_member__secondary-name {
+      color: var(--primary);
+    }
+  }
+
+  .c-search_autocomplete__view {
+    .c-view_name__icon {
+      color: var(--text);
+    }
+  }
+
+  .c-search_autocomplete__suggestion_item--selected .c-search_autocomplete__view {
+    .c-view_name__icon,
+    .c-view_name__text {
+      color: var(--primary);
+    }
+  }
+
+  .c-search_autocomplete__icon--query {
+    color: var(--text);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected .c-search_autocomplete__icon--query {
+    color: var(--primary);
+
+    &:before {
+      color: var(--primary);
+    }
+  }
+
+  .c-search_autocomplete__query_parts {
+    .token {
+      background-color: var(--hl);
+      color: var(--fg);
+    }
+  }
+
+  .c-search_autocomplete__query_parts--dark .token {
+    background-color: var(--selectBg);
+    color: var(--primary);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected .c-search_autocomplete__query_parts .token {
+    color: var(--primary);
+    background-color: var(--selectBg);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected {
+    .c-unified_member__label--small {
+      color: var(--primary);
+    }
+  }
+
+  .c-search_autocomplete {
+    header {
+      color: var(--fg);
+    }
+
+    footer {
+      background-color: var(--secondBg);
+      color: var(--fg);
+
+      .c-search_autocomplete__footer_navigation_help_divider {
+        color: var(--border);
+      }
+    }
+  }
+
+  .c-search_autocomplete__suggestion_list {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .c-search_autocomplete__icon--create-channel {
+    color: var(--primary);
+  }
+
+  .c-search_autocomplete__icon--refinement {
+    color: var(--primary);
+  }
+
+  .c-search_autocomplete_section_header {
+    color: var(--fg);
+  }
+
+  .c-search_autocomplete footer {
+    background-color: var(--secondBg);
+    color: var(--fg);
+  }
+
+  .c-search_modal:not(.c-search_modal--primarysearch) .c-search__input_box {
+    background-color: var(--contrast);
+  }
+
+  .c-search_autocomplete__guided_search_item {
+    background-color: var(--button);
+    border: 1px solid transparent;
+  }
+
+  .c-search_autocomplete__guided_search_item--hover:hover {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+    box-shadow: 0 1px 3px var(--accent);
+  }
+
+  .c-search_autocomplete__guided_search_item--dark {
+    background-color: var(--button);
+  }
+
+  .c-search_autocomplete__guided_search_item--hover.c-search_autocomplete__guided_search_item--dark:hover {
+    color: var(--selectFg2);
+  }
+
+  .c-search_autocomplete__guided_search_item--selected {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .c-search_modal:not(.c-search_modal--autocomplete) {
+    background-color: var(--overlay);
+  }
+
+  .c-search_modal--ia4 {
+    .c-search__input_box {
+      box-shadow: none;
+    }
+
+    .c-search__input_box__icon,
+    .c-search__input_box__icon--ia4 {
+      color: var(--fg);
+    }
+
+    .c-search__input_and_close--focused_input_box .c-search__input_box {
+      box-shadow: none;
+    }
+  }
+
+  .c-search__input_and_close--focused {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .c-search_autocomplete__quick_message_item {
+    color: var(--fg);
+  }
+
+  .c-search_autocomplete__quick_message_item__top .c-missing_channel--private {
+    background-color: inherit;
+    color: inherit;
+  }
+
+  .c-search_autocomplete__quick_message_item__metadata {
+    color: var(--text);
+  }
+
+  .c-search_autocomplete__quick_message_item--selected {
+    background: var(--accent);
+    color: var(--selectFg2);
+
+    .c-file_entity__detail,
+    .c-file_entity__icon:before,
+    .c-icon,
+    .c-page_view_entity__icon {
+      color: var(--selectFg2) !important;
+    }
+
+    .c-search_autocomplete__channel {
+      .c-deprecated-icon,
+      .c-icon--shared-channels,
+      .p-deprecated_channel_name__team_name,
+      .p-deprecated_channel_name__text {
+        color: var(--selectFg2) !important;
+      }
+    }
+
+    .c-search_autocomplete__channel-membership,
+    .c-search_query_entity__icon {
+      color: var(--selectFg2) !important;
+    }
+
+    .c-small_mpim_entity__member {
+      color: var(--selectFg2);
+    }
+
+    .c-search_autocomplete__icon--query {
+      color: var(--selectFg2);
+
+      &:before {
+        color: var(--selectFg2);
+      }
+    }
+
+    .c-search_autocomplete__query_parts .token,
+    .c-search_query_entity__token {
+      background-color: var(--button);
+      color: var(--selectFg2);
+    }
+
+    .c-search_autocomplete__quick_message_item__metadata {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-search_autocomplete__workflow__badge {
+    color: var(--text);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected .c-search_autocomplete__workflow__badge {
+    color: var(--selectFg2);
+  }
+
+  .c-search_autocomplete__workflow__label__subtitle {
+    color: var(--text);
+  }
+
+  .c-search_autocomplete__suggestion_item--selected .c-search_autocomplete__workflow__label__subtitle {
+    color: var(--selectFg2);
+  }
+
+  .c-search_autocomplete_overrde_inline_channel_entity {
+    color: var(--fg);
+  }
+
+  .c-search_autocomplete__search_ai_nux_static {
+    color: var(--fg);
+
+    .c-search_autocomplete__search_ai_nux_static__secondary_text {
+      color: var(--text);
+    }
+  }
+
+  .foreground__7a\+OD {
+    color: var(--fg);
+  }
+
+  .foreground_max__fMSvw {
+    color: var(--text);
+  }
+
+  .foreground_max_solid__caRka {
+    color: var(--disabled);
+  }
+
+  .black_always__\+zBgQ {
+    color: var(--black);
+  }
+
+  .white_always__P9RPq {
+    color: var(--silver);
+  }
+
+  .container__fnRfa {
+    border: 1px solid var(--border);
+
+    &:focus-within,
+    &:hover {
+      background-color: var(--secondBg);
+    }
+
+    .imageContainer__7P4pv {
+      background-color: var(--overlay);
+    }
+  }
+
+  .heading__DYEwe {
+    background-color: var(--secondBg);
+    border-bottom: 1px solid var(--active);
+    border-top: 1px solid var(--active);
+  }
+}

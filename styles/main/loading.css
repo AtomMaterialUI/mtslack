@@ -1,0 +1,26 @@
+#mtslack {
+  .p-message_container_loading {
+    background-color: var(--bg);
+  }
+
+  .p-message_container_loading__msg {
+    color: var(--disabled);
+  }
+
+  .p-degraded_list__loading {
+    color: var(--disabled);
+    background: var(--excluded);
+  }
+
+  .p-degraded_list__loading--offline {
+    color: var(--disabled);
+  }
+
+  .p-flexpane_loading {
+    color: var(--text);
+  }
+
+  .p-app_view__loading_spinner {
+    background: transparent;
+  }
+}

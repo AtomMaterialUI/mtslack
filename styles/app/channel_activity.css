@@ -1,0 +1,59 @@
+#mtslack {
+  .p-channel_sidebar__activity__toast__tip_sub {
+    background: var(--notif);
+    color: var(--primary);
+  }
+
+  .p-channel_sidebar--iap1.p-channel_sidebar--bottom_banner_showing .p-channel_sidebar__list:after {
+    background: linear-gradient(to top, var(--bg), var(--bg)) !important;
+  }
+
+  .p-channel_sidebar__setup_channel_container {
+    &:after {
+      background: var(--bg);
+    }
+  }
+
+  .c-input_text.p-channel_sidebar__channel {
+    &.p-channel_sidebar__setup_channel_input--v-with-error {
+      &:active,
+      &:focus {
+        background-color: var(--tree);
+      }
+    }
+  }
+
+  .setup-caret-right {
+    border-right: 14px solid var(--active);
+  }
+
+  .p-channel_sidebar__loading_spacer_row {
+    background-color: var(--secondBg);
+  }
+
+  .p-channel_sidebar__section_heading--setup-sidebar:after,
+  .p-channel_sidebar__section_heading:after {
+    background: var(--bg);
+  }
+
+  .p-channel_sidebar__tip_highlighted_symbol {
+    background-color: var(--bg);
+  }
+
+  .sk-client-theme--dark {
+    .c-message_list__unread_divider--unread_threads .c-message_list__unread_divider__separator {
+      background-image: linear-gradient(90deg, var(--red) 0, var(--red));
+    }
+
+    .c-message_list__unread_divider__separator--is-unread-enter-active
+    .c-message_list__unread_divider--unread_threads
+    .c-message_list__unread_divider__separator {
+      box-shadow: 0 0 5px 0 var(--red);
+      box-shadow: 0 0 5px 0 var(--red), 0 0 5px 0 rgba(var(--red), 0.7), 0 0 5px 0 rgba(var(--red), 0.3);
+    }
+
+    .c-message_list__unread_divider--unread_threads .c-message_list__unread_divider__label {
+      color: var(--red);
+    }
+  }
+}

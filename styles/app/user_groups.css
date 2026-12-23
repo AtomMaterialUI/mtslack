@@ -1,0 +1,124 @@
+#mtslack {
+  .c-small_user_group__missing_icon {
+    color: var(--disabled);
+  }
+
+  .c-small_user_group__missing_icon--inverted {
+    color: var(--fg);
+    background-color: var(--excluded);
+  }
+
+  .p-user_group_member_management__dialog_body {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-user_group_member_management__search {
+    border-bottom: 1px solid var(--button);
+  }
+
+  .p-user_group_member_management__search--no_list_title {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-user_group_member_management__row_container--active {
+    background-color: var(--active);
+  }
+
+  .p-user_group_member_management__row {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-user_group_member_management__row_container--active .p-user_group_member_management__row_button {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-user_group_details__handle {
+    color: var(--text);
+  }
+
+  .p-user_group_details__description {
+    color: var(--fg);
+  }
+
+  .p-user_group_details__list_item {
+    &:not(.p-user_group_base_row__entity) {
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--active);
+
+      &:hover {
+        background-color: var(--active);
+      }
+    }
+  }
+
+  .p-user_group_details__channel_purpose {
+    color: var(--text);
+  }
+
+  .p-user_group_base_row__list_item {
+    background-color: var(--bg);
+    border-bottom: none;
+
+    &:focus,
+    &:focus-within,
+    &:hover {
+      background-color: var(--hl);
+
+      .p-user_group_base_row__list_item {
+        background-color: var(--hl);
+      }
+    }
+  }
+
+  .p-user_group_base_row__list_btn {
+    background-color: var(--button);
+
+    &.active {
+      color: var(--primary);
+    }
+  }
+
+  .p-user_group_create_form .c-lazy_filter_select__input_container.focus-ring {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-user_group_row {
+    &:hover {
+      background-color: var(--hl);
+    }
+  }
+
+  .p-user_group_row--inactive {
+    &:hover {
+      background-color: var(--excluded);
+    }
+  }
+
+  .p-user_group_row__handle {
+    color: var(--text);
+  }
+
+  .p-user_group_row__count {
+    color: var(--text);
+  }
+
+  .p-user_group_list__search {
+    border-bottom: 1px solid var(--button);
+
+    &:hover {
+      border-color: var(--active);
+    }
+  }
+
+  .p-user_group_list__context-menu-button:hover {
+    color: var(--accent);
+  }
+
+  .p-user_group_list__loading {
+    color: var(--fg);
+  }
+
+  .p-user_group_list__empty {
+    color: var(--disabled);
+  }
+}

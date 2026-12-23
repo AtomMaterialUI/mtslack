@@ -1,0 +1,29 @@
+#mtslack {
+  .p-identity_transfer_modal__member_card {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-identity_transfer_modal__logo--left img {
+    background-color: var(--bg);
+  }
+
+  .p-identity_transfer_modal__redirect {
+    color: var(--primary);
+  }
+
+  .p-identity_transfer_modal__marketing_consent {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-identity_transfer_modal__legal {
+    color: var(--primary);
+  }
+
+  .p-identity_transfer_modal__info_box {
+    background-color: var(--secondBg);
+  }
+}

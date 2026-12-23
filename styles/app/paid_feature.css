@@ -1,0 +1,205 @@
+#mtslack {
+  .p-paid_feature_badge {
+    background-color: var(--button);
+    color: var(--fg);
+
+    &:hover {
+      background-color: var(--hl);
+      color: var(--selectFg2);
+      border-color: var(--hl);
+    }
+  }
+
+  .p-paid_feature_badge__icon {
+    color: var(--selectFg2);
+  }
+
+  .p-paid_feature_badge__coachmark {
+    background-color: var(--notif);
+    border: 1px solid var(--hl);
+    color: var(--fg);
+
+    .c-coachmark__close i {
+      color: var(--fg);
+    }
+
+    &:before {
+      border-top-color: var(--hl);
+    }
+
+    &:after {
+      border-top-color: var(--notif);
+    }
+  }
+
+  .p-paid_feature_badge__coachmark--bottom {
+    &:before {
+      border-bottom-color: var(--active);
+    }
+
+    &:after {
+      border-bottom-color: var(--notif);
+    }
+  }
+
+  .p-paid_feature_badge__coachmark--dark {
+    color: var(--fg);
+
+    .c-coachmark__close i {
+      color: var(--fg);
+    }
+  }
+
+  .p-paid_feature_badge__anchor--selected .p-paid_feature_badge {
+    border: 1px solid var(--button);
+  }
+
+  .p-paid_feature_badge__anchor--selected .p-paid_feature_badge__icon {
+    color: var(--primary);
+  }
+
+  .p-channel_sidebar__link--page_ppaid-benefits_offer_container
+  > .p-channel_sidebar__link--page_ppaid-benefits:not(.p-channel_sidebar__link--selected) {
+    background: var(--tree);
+  }
+
+  .p-paid_feature_badge__coachmark_message_body {
+    color: var(--text);
+  }
+
+  .p-paid_feature_badge__coachmark_icon {
+    color: var(--primary);
+  }
+
+  .p-paid_feature_invite_member_banner {
+    background-color: var(--notif);
+
+    &:before {
+      border-bottom: 16px solid var(--notif);
+    }
+  }
+
+  .p-paid_feature_invite_member_banner--dark {
+    color: var(--fg);
+
+    .p-paid_feature_invite_member_banner__close_banner_icon.c-icon_button--light {
+      color: var(--text);
+
+      &:hover {
+        background: var(--notif);
+        color: var(--fg);
+      }
+    }
+  }
+
+  .p-paid_feature_invite_member_banner__icon {
+    color: var(--primary);
+  }
+
+  .p-paid_feature_invite_guest_banner {
+    background-color: var(--notif);
+    border: 1px solid var(--notif);
+  }
+
+  .p-paid_feature_invite_guest_banner--dark {
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge {
+    background-color: var(--button);
+    color: var(--fg);
+
+    &:hover {
+      background-color: var(--hl);
+      color: var(--selectFg2);
+      border-color: var(--hl);
+    }
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge__icon {
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge__coachmark {
+    background-color: var(--notif);
+    border: 1px solid var(--hl);
+    color: var(--fg);
+
+    .c-coachmark__close i {
+      color: var(--fg);
+    }
+
+    &:before {
+      border-top-color: var(--hl);
+    }
+
+    &:after {
+      border-top-color: var(--notif);
+    }
+  }
+
+  .p-paid_feature_badge__coachmark--top:before {
+    border-top-color: var(--hl);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge__coachmark--top:before {
+    border-top-color: var(--hl);
+  }
+
+  .p-paid_feature_badge__coachmark--top:after {
+    border-top-color: var(--hl);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge__coachmark--top:after {
+    border-top-color: var(--hl);
+  }
+
+  .p-paid_feature_badge__coachmark--bottom:before {
+    border-bottom-color: var(--hl);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge__coachmark--bottom:before {
+    border-bottom-color: var(--hl);
+  }
+
+  .p-paid_feature_badge__coachmark--bottom:after {
+    border-bottom-color: var(--hl);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge__coachmark--bottom:after {
+    border-bottom-color: var(--hl);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_badge__coachmark_icon {
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_invite_member_banner {
+    background-color: var(--notif);
+    border-top: 1px solid var(--hl);
+    border-bottom: 1px solid var(--hl);
+
+    &:before {
+      border-bottom: 16px solid var(--notif);
+    }
+  }
+
+  .p-paid_feature_invite_member_banner:before {
+    background: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_invite_member_banner:before {
+    border-right: 1px solid var(--hl);
+    border-bottom: 1px solid var(--hl);
+    background: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_invite_member_banner__icon {
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-paid_feature_invite_guest_banner {
+    background-color: var(--notif);
+    border: 1px solid var(--notif);
+  }
+}

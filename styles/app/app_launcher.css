@@ -1,0 +1,155 @@
+#mtslack {
+  .p-app-launcher {
+    .c-filter_input {
+      border-color: var(--active);
+    }
+  }
+
+  .p-app-launcher__link {
+    color: var(--primary);
+
+    &:active,
+    &:hover,
+    &:link,
+    &:visited {
+      color: var(--accent2);
+    }
+  }
+
+  .p-app-launcher__result--icon {
+    box-shadow: 0 0 0 1px var(--active),
+    0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .p-app-launcher__result--card {
+    box-shadow: 0 0 0 1px var(--active),
+    0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .p-app-launcher__footer {
+    background-color: var(--secondBg);
+  }
+
+  .p-app_launcher__app_card {
+    background-color: var(--secondBg);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    &:active {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 1px 3px 0 var(--accentT);
+    }
+
+    &:hover {
+      .p-app_launcher__app_card__pseudobutton {
+        background: var(--button);
+      }
+    }
+
+    &:active .p-app_launcher__app_card__pseudobutton {
+      background: var(--button);
+      border-color: var(--button);
+    }
+  }
+
+  .p-app_launcher__app_card__text {
+    color: var(--text);
+  }
+
+  .p-app_launcher__app_card__text--org {
+    color: var(--text);
+  }
+
+  .p-app_launcher__category_header__link,
+  .p-app_launcher__category_header__title {
+    color: var(--primary);
+  }
+
+  .p-app_launcher__category_header__link {
+    color: var(--primary);
+
+    &:active,
+    &:hover,
+    &:link,
+    &:visited {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-app_launcher__empty_state {
+    color: var(--text);
+  }
+
+  .p-app_launcher__list_container--loading {
+    &:before {
+      background-color: var(--bg);
+    }
+  }
+
+  .p-app_launcher_banner {
+    &.p-app_launcher_banner--focused,
+    &:hover {
+      background-color: var(--bg);
+    }
+  }
+
+  .p-app_launcher_banner__post_script {
+    border-top: 1px solid var(--border);
+  }
+
+  .p-app_launcher_filter_trigger {
+    &.active {
+      color: var(--fg);
+      background: var(--active);
+    }
+  }
+
+  .p-app_launcher {
+    .c-filter_input:not(.c-filter_input--active) {
+      border-color: var(--active);
+    }
+  }
+
+  .p-app_launcher--non_ia .c-filter_input:not(.c-filter_input--active) {
+    border-color: var(--active);
+  }
+
+  .p-app_launcher__app_card__org {
+    color: var(--text);
+  }
+
+  .p-activity_page {
+    background: var(--secondBg);
+  }
+
+  .p-app_launcher_actions__button_link:hover {
+    color: var(--selectFg2);
+  }
+
+  .c-virtual_list__item--focus .p-activity_page__education {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-activity_page__list .c-virtual_list__item--focus .p-xws_education {
+    box-shadow: 0 0 0 1px var(--primary),
+    0 0 0 5px var(--primaryT);
+  }
+
+  .p-xws_education__icon {
+    color: var(--accent2);
+  }
+
+  .p-activity_page__item__link {
+    color: inherit;
+
+    &:focus {
+      --saf-0: $accent2;
+      box-shadow: 0 0 0 1px var(--excluded),
+      0 0 0 5px var(--tree);
+    }
+  }
+}

@@ -1,0 +1,62 @@
+#mtslack {
+  .p-ia4_client .p-ia4_top_nav__middle_container .p-top_nav__search__container {
+    background-color: var(--contrast);
+    border-color: var(--contrast);
+  }
+
+  .p-ia4_client .p-top_nav__button.p-top_nav__help:hover {
+    background-color: var(--hl);
+  }
+
+  .p-ia4_client .p-top_nav__button.p-top_nav__help:active {
+    background-color: var(--active);
+  }
+
+  .p-ia4_client .p-top_nav__feedback {
+    color: var(--fg);
+  }
+
+  .p-ia4_client .p-top_nav__feedback:hover {
+    background-color: var(--hl);
+  }
+
+  .p-ia4_client .p-top_nav__feedback:active {
+    background-color: var(--active);
+  }
+
+  .p-ia4_client .p-client_workspace__layout {
+    background-color: var(--bg);
+  }
+
+  .sk-client-theme--dark .p-ia4_client .p-client_workspace__layout {
+    border: 1px solid var(--border);
+  }
+
+  .p-ia4_client .p-view_contents--sidebar {
+    background-color: var(--contrast);
+  }
+
+  .sk-client-theme--dark .p-ia4_client .p-view_contents--sidebar {
+    border-right: 1px solid var(--border);
+  }
+
+  .p-ia4_client .p-view_contents--sidebar.p-view_contents--channel-list-pry {
+    background-color: var(--contrast);
+  }
+
+  .p-ia4_client .p-view_contents--sidebar.p-view_contents--channel-list-ter {
+    background-color: var(--contrast);
+  }
+
+  .p-ia4_client .p-view_contents--primary {
+    background-color: var(--bg);
+  }
+
+  .p-ia4_client .p-view_contents--secondary {
+    background-color: var(--bg);
+  }
+
+  .sk-client-theme--dark .p-ia4_client .p-view_contents--secondary {
+    border-left: 1px solid var(--border);
+  }
+}

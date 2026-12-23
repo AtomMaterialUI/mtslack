@@ -1,0 +1,197 @@
+#mtslack {
+  .c-avatar--no_image {
+    background-color: var(--secondBg);
+  }
+
+  .c-avatar__additional_overlay {
+    color: var(--bg);
+  }
+
+  .c-avatar {
+    .c-avatar__team_icon {
+      box-shadow: 0 0 0 2px var(--active);
+    }
+
+    .c-avatar__nonteam_icon {
+      box-shadow: -1px 0 0 1px var(--selectFg2);
+    }
+  }
+
+  .c-avatar__badge--restricted {
+    background: var(--bg);
+
+    .c-avatar__badge_inner {
+      background: var(--disabled);
+    }
+  }
+
+  .c-avatar__badge--ultra_restricted {
+    &:before {
+      border-bottom: 16px solid var(--active);
+    }
+
+    .c-avatar__badge_inner {
+      border-bottom: 11px solid var(--disabled);
+
+      &:before {
+        box-shadow: inset -1px 2px var(--active);
+      }
+
+      &:after {
+        box-shadow: inset 2px -1px var(--active);
+      }
+    }
+  }
+
+  .c-avatar__tooltip_detail {
+    color: var(--hl);
+  }
+
+  .p-avatar_stack__count {
+    background: var(--bg);
+    color: var(--fg);
+
+    &.p-avatar_stack__count--in_banner {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+  }
+
+  .p-avatar_stack__stack {
+    &:hover {
+      .p-avatar_stack__count {
+        background-color: var(--bg);
+        color: var(--fg);
+
+        &.p-avatar_stack__count--in_banner {
+          background-color: var(--secondBg);
+        }
+      }
+
+      .p-avatar_stack__avatar--in_banner,
+      .p-avatar_stack__count.p-avatar_stack__count--in_banner {
+        box-shadow: 0 0 0 2px var(--secondBg);
+      }
+    }
+
+    &:active {
+      .p-avatar_stack__count {
+        background: var(--selectBg);
+
+        &.p-avatar_stack__count--in_banner {
+          background: var(--selectBg);
+        }
+      }
+
+      .p-avatar_stack__avatar--in_banner,
+      .p-avatar_stack__count.p-avatar_stack__count--in_banner {
+        box-shadow: 0 0 0 2px var(--secondBg);
+      }
+    }
+  }
+
+  .p-avatar_stack__add_button--highlight {
+    background-color: var(--button);
+
+    &:hover {
+      background: var(--accent);
+    }
+
+    &:active {
+      background: var(--accent);
+    }
+  }
+
+  .p-avatar_stack__tip_subtitle {
+    color: var(--text);
+  }
+
+  .p-avatar_stack--details {
+    box-shadow: 0 0 0 1px var(--bg);
+    color: var(--text);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--button) 0 1px 3px 0 var(--button);
+      background-color: var(--button);
+
+      .p-avatar_stack__avatar {
+        box-shadow: 0 0 0 2px var(--button);
+      }
+    }
+
+    &:active {
+      background-color: var(--hl);
+
+      .p-avatar_stack__avatar {
+        box-shadow: 0 0 0 2px var(--hl);
+      }
+    }
+  }
+
+  .p-avatar_stack--channel-details {
+    border: 1px solid var(--button);
+
+    &.p-avatar_stack--no-outline {
+      border: none;
+    }
+
+    &:not(.p-avatar_stack--no-outline) .p-avatar_stack__stack:hover {
+      background-color: var(--hl);
+      color: var(--selectFg2);
+    }
+
+    .p-avatar_stack__stack:hover .p-avatar_stack__count {
+      background-color: var(--active);
+    }
+
+    .p-avatar_stack__stack_divider {
+      background-color: var(--active);
+    }
+
+    .p-avatar_stack__count {
+      background: var(--button);
+      color: var(--fg);
+    }
+
+    .p-avatar_stack__stack:hover .p-avatar_stack__count {
+      background-color: var(--hl);
+      color: var(--primary);
+    }
+  }
+
+  .p-avatar_stack__avatar {
+    background: var(--button);
+    box-shadow: 0 0 0 2px var(--contrast);
+
+    &.p-avatar_stack__avatar--placeholder {
+      background-color: var(--button);
+    }
+  }
+
+  .p-avatar_stack {
+    color: var(--text);
+  }
+
+  .p-ia__view_header__avatar__presence--stroke {
+    color: var(--bg);
+    -webkit-text-stroke: 6px var(--bg);
+  }
+
+  .p-story_root_threads_message.p-threads_view_root {
+    border: 1px solid var(--secondBg);
+  }
+
+  .c-hidden_user_avatar,
+  .c-hidden_user_icon_and_name {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .p-ia4_client .p-avatar_stack--details,
+  .p-window_layout_wrapper--ia4 .p-avatar_stack--details {
+    border: 1px solid var(--active);
+  }
+
+  .p-avatar_stack__presence_bg {
+    background-color: var(--bg);
+  }
+}

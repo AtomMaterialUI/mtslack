@@ -1,0 +1,99 @@
+#mtslack {
+  .p-refreshed_page__heading {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-refreshed_page__heading_highlighted {
+    color: var(--accent);
+  }
+
+  .p-refreshed_page__heading_highlighted_redesigned {
+    color: var(--accent);
+  }
+
+  .p-refreshed_page__subheader_redesigned {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-refreshed_page__sub_heading {
+    color: var(--secondBg);
+  }
+
+  .p-refreshed_page__body,
+  .p-refreshed_page__sub_heading_redesigned {
+    color: var(--fg);
+  }
+
+  .p-refreshed_page__header--landing .p-confirmed_email_pill {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .p-refreshed_page__header--landing .p-confirmed_email_pill .email {
+    color: var(--fg);
+  }
+
+  .p-refreshed_page__header--is_horchata_landing_bg {
+    background: var(--contrast);
+  }
+
+  .p-refreshed_page__header--sf_slack_logo {
+    background: var(--contrast);
+  }
+
+  .p-refreshed_page__header_sidelink {
+    color: var(--accent2);
+  }
+
+  .p-refreshed_page_layout__children--gov_slack {
+    background-color: var(--secondBg);
+    color: var(--fg);
+  }
+
+  .p-refreshed_page__footer_container--gov_slack {
+    background-color: var(--secondBg);
+    color: var(--fg);
+  }
+
+  .p-refreshed_page__footer_link {
+    color: var(--disabled);
+  }
+
+  .p-refreshed_page__footer_link:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-refreshed_page__footer_locales {
+    background-color: var(--bg);
+  }
+
+  .p-refreshed_page__footer_link--gov_slack,
+  .p-refreshed_page__header--gov_slack,
+  .p-refreshed_page__layout--gov_slack,
+  .p-refreshed_page__sub_heading--gov_slack {
+    color: var(--fg);
+  }
+
+  .p-refreshed_page__header--gov_slack,
+  .p-refreshed_page__layout--gov_slack {
+    background: var(--secondBg);
+  }
+
+  .p-refreshed_page__footer_link--gov_slack:active,
+  .p-refreshed_page__footer_link--gov_slack:focus,
+  .p-refreshed_page__footer_link--gov_slack:hover {
+    color: var(--primary);
+  }
+
+  .p-refreshed_page__full_background {
+    background: var(--contrast);
+  }
+
+  .p-refreshed_page__two_column_section {
+    background-color: var(--contrast);
+  }
+
+  .p-refreshed_page__full_width_footer {
+    background: var(--contrast);
+  }
+}

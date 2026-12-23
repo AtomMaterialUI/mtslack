@@ -1,0 +1,35 @@
+#mtslack {
+  .p-presented_items_pane__container {
+    background-color: var(--bg);
+
+    .p-presented_items_pane__button {
+      color: var(--fg);
+
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-presented_items_pane__button {
+    color: var(--fg);
+  }
+
+  .p-presented_items_pane__button--left:before,
+  .p-presented_items_pane__button--right:before {
+    background-color: var(--bg);
+  }
+
+  .p-presented_items_pane__screenshare {
+    background-color: var(--bg);
+  }
+
+  .p-presented_items_pane__screenshare_overlay {
+    background-color: var(--overlay);
+
+    .p-presented_items_pane__screenshare_overlay__expand_label {
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+  }
+}

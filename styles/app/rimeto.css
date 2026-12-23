@@ -1,0 +1,241 @@
+#mtslack {
+  .p-rimeto_org_chart_page__item_content {
+    &:hover {
+      background: var(--excluded);
+      border: 1px solid var(--accent);
+    }
+
+    &.manager {
+      background: var(--secondBg);
+      border: 1px solid var(--border);
+
+      &:hover {
+        background: var(--excluded);
+        border: 1px solid var(--accent);
+
+        .p-rimeto_org_chart_page__item_name,
+        .p-rimeto_org_chart_page__item_title {
+          color: var(--fg);
+        }
+      }
+    }
+
+    &.current_employee {
+      background: var(--accentT);
+
+      .p-rimeto_org_chart_page__item_name,
+      .p-rimeto_org_chart_page__item_title {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-rimeto_org_chart_page__item_reports {
+    border: 1px solid var(--active);
+    background-color: var(--primary);
+    color: var(--fg);
+  }
+
+  .p-rimeto_org_chart_page__item_tick {
+    border-right: 3px solid var(--primary);
+  }
+
+  .p-rimeto_org_chart_page__list_arrow_box {
+    background: var(--selectFg2);
+    border: 1px solid var(--border);
+  }
+
+  .p-rimeto_org_chart_page__reports_header {
+    color: var(--fg);
+  }
+
+  .p-rimeto_org_chart_page__items_section {
+    border-top: 3px solid var(--active);
+
+    &.reports {
+      background: var(--excluded);
+    }
+  }
+
+  .p-rimeto_org_chart_page__item_image_overlay {
+    color: var(--fg);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-rimeto_member_profile_field__secondary {
+    background: var(--bg);
+  }
+
+  .p-rimeto_member_profile_field__label {
+    color: var(--text);
+  }
+
+  .p-rimeto_member_profile_field__status_expiration {
+    color: var(--text);
+  }
+
+  .p-rimeto_org_chart_page__skeleton_img {
+    background: var(--secondBg);
+  }
+
+  .p-member_profile_rimeto_link--flexpane_org_chart {
+    color: var(--accent);
+  }
+
+  .p-rimeto_member_profile_field_key_peoples__label {
+    color: var(--text);
+  }
+
+  .p-r_member_profile__link {
+    color: var(--accent);
+  }
+
+  .p-r_member_profile__buttons__button_icon {
+    background-color: var(--button);
+    color: var(--fg);
+
+    &:hover {
+      background-color: var(--hl);
+    }
+
+    &:active {
+      background-color: var(--active);
+    }
+  }
+
+  .p-r_member_profile__buttons__button_label {
+    color: var(--text);
+  }
+
+  .p-r_member_profile__classification_text {
+    background-color: var(--excluded);
+  }
+
+  .p-r_member_profile--link {
+    &:hover {
+      color: var(--accent2);
+    }
+  }
+
+  .p-r_member_profile_info_icon {
+    color: var(--fg);
+  }
+
+  .p-r_member_profile_section {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-rimeto_org_chart_page {
+    background-color: var(--bg);
+  }
+
+  .p-rimeto_org_chart_page_row {
+    &.reports {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .p-rimeto_org_chart_page_row_arrow {
+    background: var(--selectFg2);
+  }
+
+  .p-rimeto_org_chart_page_row_member_cards {
+    &.reports_container {
+      border-top: 1px solid var(--active);
+    }
+
+    &.valid_cards {
+      border-top: 1px solid var(--active);
+    }
+  }
+
+  .p-rimeto_org_chart_page_member_card_actions__group {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+  }
+
+  .p-rimeto_org_chart_member_card {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--border);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--border),
+      0 4px 12px 0 #00000014;
+    }
+
+    &:active {
+      background: var(--accent);
+      box-shadow: 0 0 0 2px var(--accentT);
+      box-shadow: 0 0 0 2px var(--accent),
+      0 1px 5px 0 var(--accentT);
+
+      .p-rimeto_org_chart_member_card_name,
+      .p-rimeto_org_chart_member_card_title {
+        color: var(--selectFg2);
+      }
+
+      &:active,
+      &:hover {
+        box-shadow: 0 0 0 2px var(--accent),
+        0 1px 5px 0 var(--accentT);
+      }
+    }
+  }
+
+  .p-rimeto_org_chart_member_card_outline {
+    box-shadow: 0 0 0 2px var(--accent);
+
+    &:active,
+    &:hover {
+      box-shadow: 0 0 0 2px var(--accent),
+      0 1px 5px 0 var(--accentT);
+    }
+  }
+
+  .p-rimeto_org_chart_member_card_selected {
+    background: var(--accent);
+
+    .p-rimeto_org_chart_member_card_name,
+    .p-rimeto_org_chart_member_card_title {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-rimeto_org_chart_member_card_reports {
+    box-shadow: 0 0 0 1px var(--secondBg),
+    0 2px 8px 0 var(--excluded);
+    background-color: var(--bg);
+  }
+
+  .p-rimeto_org_chart_member_card_tick {
+    border-right: 1px solid var(--active);
+  }
+
+  .p-rimeto_org_chart_member_card_dim {
+    color: var(--text);
+  }
+
+  .p-rimeto_member_profile_field__country--text {
+    color: var(--text);
+  }
+
+  .p-rimeto_profile_sections__edit--icon {
+    color: var(--accent);
+  }
+
+  .p-rimeto_profile_sections__element--edit {
+    color: var(--accent);
+  }
+
+  .p-rimeto_member_profile_field__contact_icon {
+    background-color: var(--overlay);
+  }
+
+  .p-rimeto_people_celebration_caption {
+    color: var(--text);
+  }
+}

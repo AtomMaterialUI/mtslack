@@ -1,0 +1,38 @@
+#mtslack {
+  .p-incoming_call {
+    color: var(--fg);
+  }
+
+  .p-incoming_call__external_team_banner {
+    background-color: var(--secondBg);
+  }
+
+  .p-incoming_call__external_team_icon {
+    border: 2px solid var(--border);
+  }
+
+  .p-incoming_call__member_name_wrapper {
+    color: var(--fg);
+  }
+
+  .p-incoming_call__user_caption {
+    color: var(--text);
+  }
+
+  .p-incoming_call__button {
+    width: 84px;
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-browser_incoming_call {
+    background: var(--contrast);
+    box-shadow: 0 7px 40px var(--active);
+  }
+
+  .p-browser_incoming_call--shroud {
+    /*background: rgba(0, 0, 0, 0.5);*/
+  }
+}

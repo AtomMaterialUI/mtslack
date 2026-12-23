@@ -1,0 +1,551 @@
+#mtslack {
+  .c-button {
+    transition: background-color 0.3s ease-in;
+  }
+
+  .c-deprecated_button--link {
+    color: var(--primary);
+  }
+
+  .c-deprecated_button--disabled {
+    color: var(--disabled);
+  }
+
+  .c-deprecated_rounded_button {
+    background-color: var(--button);
+    color: var(--text);
+
+    &:link,
+    &:visited {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-deprecated_rounded_button--outline {
+    &:active,
+    &:link,
+    &:visited {
+      color: var(--text);
+    }
+  }
+
+  .c-deprecated_rounded_button {
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-deprecated_rounded_button--outline,
+  .c-deprecated_rounded_button--transparent {
+    color: var(--text);
+  }
+
+  .c-deprecated_rounded_button--outline {
+    background-color: transparent;
+
+    &:active,
+    &:hover {
+      background-color: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-deprecated_rounded_button--danger {
+    background-color: var(--red);
+    color: var(--selectFg2);
+  }
+
+  .c-deprecated_rounded_button--disabled {
+    background: var(--button);
+    color: var(--disabled);
+  }
+
+  .sk-client-theme--dark .c-link--button,
+  .c-link--button {
+    color: var(--primary);
+  }
+
+  .sk-client-theme--dark .c-link--button {
+    &:active,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-link--button {
+    &:active,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-link--focus-visible:focus {
+    color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .c-link--disabled {
+    color: var(--disabled);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .sk-client-theme--dark .c-link--invert,
+  .c-link--invert {
+    color: var(--primary);
+  }
+
+  .sk-client-theme--dark .c-link--invert {
+    &:active,
+    &:hover,
+    &:visited {
+      color: var(--fg);
+    }
+  }
+
+  .c-link--invert {
+    &:active,
+    &:hover,
+    &:visited {
+      color: var(--fg);
+    }
+  }
+
+  .c-button--primary.c-button--disabled,
+  .c-button--primary.c-button--disabled:active,
+  .c-button--primary.c-button--disabled:hover {
+    background: var(--button);
+    border-color: var(--button);
+    color: var(--disabled);
+    opacity: 0.8;
+  }
+
+  .c-button--primary.c-button--disabled:active:hover,
+  .c-button--primary.c-button--disabled:hover,
+  .c-button--primary.c-button--disabled:hover:hover {
+    background: var(--button);
+    color: var(--fg);
+    opacity: 1;
+  }
+
+  .sk-client-scheme--purple .c-button--primary,
+  .c-button--primary {
+    background: var(--accentT);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-scheme--purple .c-button--primary {
+    &:link,
+    &:visited {
+      color: var(--selectFg2);
+    }
+
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--accent);
+    }
+
+    &:active {
+      background: var(--accent);
+      border-color: var(--primary);
+    }
+
+    &.c-button--disabled {
+      background: var(--bg);
+      color: var(--disabled);
+      border-color: var(--bg);
+
+      &:active,
+      &:hover {
+        background: var(--bg);
+        color: var(--fg);
+        border-color: var(--bg);
+      }
+    }
+  }
+
+  .c-button--primary {
+    &:link,
+    &:visited {
+      color: var(--selectFg2);
+    }
+
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--accent);
+    }
+
+    &:active {
+      background: var(--accent);
+      border-color: var(--primary);
+    }
+
+    &.c-button--disabled {
+      background: var(--bg);
+      color: var(--disabled);
+      border-color: var(--bg);
+
+      &:active,
+      &:hover {
+        background: var(--bg);
+        color: var(--fg);
+        border-color: var(--bg);
+      }
+    }
+  }
+
+  .sk-client-theme--dark .c-button--danger,
+  .c-button--danger {
+    background: var(--red);
+    color: var(--selectFg2);
+    opacity: 0.8;
+  }
+
+  .sk-client-theme--dark .c-button--danger {
+    &:link,
+    &:visited {
+      color: var(--selectFg2);
+    }
+
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--red);
+      opacity: 1;
+    }
+
+    &:active {
+      background: var(--red);
+      opacity: 1;
+    }
+  }
+
+  .c-button--danger {
+    &:link,
+    &:visited {
+      color: var(--selectFg2);
+    }
+
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--red);
+      opacity: 1;
+    }
+
+    &:active {
+      background: var(--red);
+      opacity: 1;
+    }
+  }
+
+  .c-button--danger.c-button--disabled,
+  .c-button--danger.c-button--disabled:active,
+  .c-button--danger.c-button--disabled:hover {
+    background: var(--button);
+    border-color: var(--button);
+    color: var(--disabled);
+    opacity: 0.8;
+  }
+
+  .c-button--danger.c-button--disabled:active:hover,
+  .c-button--danger.c-button--disabled:hover,
+  .c-button--danger.c-button--disabled:hover:hover {
+    background: var(--button);
+    color: var(--red);
+    opacity: 1;
+  }
+
+  .sk-client-theme--dark .c-button--outline,
+  .c-button--outline {
+    background: var(--button);
+    border: 1px solid var(--active);
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .c-button--outline {
+    &:link {
+      color: var(--primary);
+    }
+
+    &:visited {
+      color: var(--accent2);
+    }
+
+    &:active {
+      background: var(--hl);
+      border-color: var(--active);
+      color: var(--selectFg2);
+    }
+
+    &.c-button--focus-visible:focus,
+    &.focus-ring:focus:not(:hover) {
+      border: 1px solid var(--primary);
+    }
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-button--outline {
+    &:link {
+      color: var(--primary);
+    }
+
+    &:visited {
+      color: var(--accent2);
+    }
+
+    &:active {
+      background: var(--hl);
+      border-color: var(--active);
+      color: var(--selectFg2);
+    }
+
+    &.c-button--focus-visible:focus,
+    &.focus-ring:focus:not(:hover) {
+      border: 1px solid var(--primary);
+    }
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .sk-client-scheme--purple .c-button--outline-primary,
+  .sk-client-theme--dark .c-button--outline-primary,
+  .c-button--outline-primary {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+  }
+
+  .sk-client-scheme--purple .c-button--outline-primary,
+  .sk-client-theme--dark .c-button--outline-primary {
+    &:link,
+    &:visited {
+      color: var(--primary);
+    }
+
+    &:active {
+      background: var(--hl);
+      border-color: var(--primary);
+    }
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+
+    &.c-button--disabled {
+      background: var(--bg);
+      color: var(--disabled);
+    }
+
+    &.c-button--disabled:active,
+    &.c-button--disabled:hover {
+      background: var(--bg);
+      color: var(--fg);
+    }
+  }
+
+  .c-button--outline-primary {
+    &:link,
+    &:visited {
+      color: var(--primary);
+    }
+
+    &:active {
+      background: var(--hl);
+      border-color: var(--primary);
+    }
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+
+    &.c-button--disabled {
+      background: var(--bg);
+      color: var(--disabled);
+    }
+
+    &.c-button--disabled:active,
+    &.c-button--disabled:hover {
+      background: var(--bg);
+      color: var(--fg);
+    }
+  }
+
+  .sk-client-theme--dark .c-button--outline-danger,
+  .c-button--outline-danger {
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+  }
+
+  .sk-client-theme--dark .c-button--outline-danger {
+    &:link,
+    &:visited {
+      color: var(--red);
+    }
+
+    &:active {
+      background: var(--hl);
+      border-color: var(--red);
+    }
+
+    &:hover {
+      background: var(--red);
+      color: var(--selectFg2);
+    }
+
+    &.c-button--disabled {
+      background: var(--bg);
+      color: var(--red2);
+      border-color: var(--red2);
+
+      &:active,
+      &:hover {
+        background: var(--bg);
+        color: var(--selectFg2);
+        border-color: var(--bg);
+      }
+    }
+  }
+
+  .c-button--outline-danger {
+    &:link,
+    &:visited {
+      color: var(--red);
+    }
+
+    &:active {
+      background: var(--hl);
+      border-color: var(--red);
+    }
+
+    &:hover {
+      background: var(--red);
+      color: var(--selectFg2);
+    }
+
+    &.c-button--disabled {
+      background: var(--bg);
+      color: var(--red2);
+      border-color: var(--red2);
+
+      &:active,
+      &:hover {
+        background: var(--bg);
+        color: var(--selectFg2);
+        border-color: var(--bg);
+      }
+    }
+  }
+
+  .c-button--plan_page {
+    background: var(--button);
+    border: 1px solid var(--button);
+    color: var(--green);
+  }
+
+  .c-button--plan_page:link,
+  .c-button--plan_page:visited {
+    color: var(--green);
+  }
+
+  .c-button--plan_page:hover {
+    background: var(--hl);
+  }
+
+  .c-button--plan_page:active {
+    background: var(--active);
+    border-color: var(--active);
+  }
+
+  .sk-client-theme--dark .c-button--outline-primary.c-button--disabled,
+  .sk-client-theme--dark .c-button--outline-primary.c-button--disabled:active,
+  .sk-client-theme--dark .c-button--outline-primary.c-button--disabled:hover {
+    background: var(--button);
+    border-color: var(--button);
+    color: var(--disabled);
+    opacity: 0.8;
+  }
+
+  .sk-client-theme--dark .c-button--outline-primary.c-button--disabled:active:hover,
+  .sk-client-theme--dark .c-button--outline-primary.c-button--disabled:hover,
+  .sk-client-theme--dark .c-button--outline-primary.c-button--disabled:hover:hover {
+    background: var(--button);
+    color: var(--fg);
+    opacity: 1;
+  }
+
+  .sk-client-theme--dark .c-button--outline-danger.c-button--disabled,
+  .sk-client-theme--dark .c-button--outline-danger.c-button--disabled:active,
+  .sk-client-theme--dark .c-button--outline-danger.c-button--disabled:hover {
+    background: var(--button);
+    border-color: var(--button);
+    color: var(--disabled);
+    opacity: 0.8;
+  }
+
+  .sk-client-theme--dark .c-button--outline-danger.c-button--disabled:active:hover,
+  .sk-client-theme--dark .c-button--outline-danger.c-button--disabled:hover,
+  .sk-client-theme--dark .c-button--outline-danger.c-button--disabled:hover:hover {
+    background: var(--button);
+    color: var(--fg);
+    opacity: 1;
+  }
+
+  .sk-client-theme--dark .c-button--disabled,
+  .c-button--disabled {
+    background: var(--bg);
+    color: var(--disabled);
+    opacity: 0.8;
+  }
+
+  .sk-client-theme--dark .c-button--disabled {
+    &:active,
+    &:hover {
+      background: var(--bg);
+      color: var(--fg);
+      border-color: var(--bg);
+      opacity: 1;
+    }
+  }
+
+  .c-button--disabled {
+    &:active,
+    &:hover {
+      background: var(--bg);
+      color: var(--fg);
+      border-color: var(--bg);
+      opacity: 1;
+    }
+  }
+
+  .c-button--focus-visible:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .c-button.c-button--sonic-placeholder {
+    background: var(--button);
+    color: var(--text);
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .sk-client-theme--dark .p-button,
+  .p-button {
+    border-top: 1px solid var(--button);
+  }
+}

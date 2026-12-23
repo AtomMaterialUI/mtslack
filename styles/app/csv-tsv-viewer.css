@@ -1,0 +1,22 @@
+#mtslack {
+  .p-csv_tsv_viewer {
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    font-family: var(--monoFont, Monaco, Menlo, Consolas, 'Courier New', monospace !important) !important;
+
+    .c-virtual_list__item .p-csv_tsv_viewer__row {
+      &:before {
+        background: var(--secondBg);
+        border-right: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--monoFont, Monaco, Menlo, Consolas, 'Courier New', monospace !important) !important;
+      }
+
+      .p-csv_tsv_viewer__col {
+        border-bottom: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+    }
+  }
+}

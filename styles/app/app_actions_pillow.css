@@ -1,0 +1,30 @@
+#mtslack {
+  .p-app_actions_pillow__sender {
+    color: var(--fg);
+
+    a {
+      color: var(--primary);
+    }
+  }
+
+  .p-app_actions_pillow--light {
+    .p-app_actions_pillow__sender .p-app_actions_pillow__sender_link {
+      color: var(--accent2);
+    }
+  }
+
+  .p-app_actions_pillow--dense {
+    .p-app_actions_pillow__content_header .c-custom_status {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-app_actions_pillow {
+    border: 1px solid var(--active);
+    background-color: var(--secondBg);
+  }
+
+  .p-app_actions_pillow--gradient:after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), var(--secondBg));
+  }
+}

@@ -1,0 +1,60 @@
+#mtslack {
+  .p-container {
+    background: var(--bg);
+  }
+
+  .p-container__item__controls {
+    background: var(--bg);
+  }
+
+  .p-container__item__control {
+    border-left: 1px solid var(--active);
+
+    &:first-child {
+      border-left: none;
+    }
+  }
+
+  /*.p-container__add__button {*/
+
+  /*  --saf-0: rgba(var(--sk_foreground_low, 29, 28, 29), 0.13);*/
+
+  /*  box-shadow: 0 0 0 1px var(--saf-0), 0 1px 3px 0 rgba(0, 0, 0, 0.08);*/
+
+  /*}*/
+
+  /**/
+
+  /*.p-container__actions {*/
+
+  /*  --saf-0: rgba(var(--sk_foreground_low, 29, 28, 29), 0.13);*/
+
+  /*  box-shadow: 0 0 0 1px var(--saf-0), 0 1px 3px 0 rgba(0, 0, 0, 0.08);*/
+
+  /*}*/
+
+  .p-container__actions__button {
+    color: var(--text);
+
+    &:focus,
+    &:hover {
+      background: var(--button);
+      color: var(--fg);
+    }
+  }
+
+  .p-container__actions__huddle--active {
+    background: var(--accentT);
+    color: var(--selectFg2);
+
+    &:focus,
+    &:hover {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-container--placeholder {
+    color: var(--disabled);
+  }
+}

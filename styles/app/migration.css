@@ -1,0 +1,53 @@
+#mtslack {
+  .p-migration_blocker_page__wrapper {
+    background: var(--secondBg);
+  }
+
+  .p-migration_blocker_page {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-migration_blocker_page--large {
+    border: 1px solid var(--border);
+
+    .p-migration_blocker_text {
+      .p-migration_blocker_page__description {
+        color: var(--fg);
+      }
+    }
+  }
+
+  .p-migration_blocker_page__button {
+    background: var(--button);
+    border-top: 1px solid var(--border);
+    color: var(--fg);
+
+    &:active,
+    &:hover,
+    &:link,
+    &:visited {
+      color: var(--primary);
+    }
+
+    .p-migration_blocker_page__button_icon {
+      color: var(--text);
+    }
+
+    .p-migration_blocker_page__button__text {
+      .p-migration_blocker_page__button__subtitle {
+        color: var(--text);
+      }
+    }
+
+    &:hover {
+      .p-migration_blocker_page__button_icon {
+        color: var(--fg);
+      }
+
+      .p-migration_blocker_page__button__subtitle {
+        color: var(--fg);
+      }
+    }
+  }
+}

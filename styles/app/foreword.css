@@ -1,0 +1,68 @@
+#mtslack {
+  .p-message_pane__foreword__description {
+    color: var(--fg);
+  }
+
+  .p-message_pane__foreword__description--lighter {
+    color: var(--text);
+  }
+
+  .p-message_pane__limited_history_alert {
+    color: var(--fg);
+  }
+
+  .p-message_pane__foreword__notification_warning {
+    background: var(--notif);
+  }
+
+  .p-message_pane__newxp_foreword {
+    color: var(--fg);
+  }
+
+  .p-message_pane__newxp_foreword__pre_skip {
+    color: var(--disabled);
+  }
+
+  .p-message_pane__limited_history_foreword--dark,
+  .p-message_pane__limited_history_foreword {
+    color: var(--fg);
+    background-color: var(--notif);
+  }
+
+  .p-message_pane__limited_history_alert--dark,
+  .p-message_pane__limited_history_alert {
+    background-color: var(--notif);
+  }
+
+  .p-message_pane__foreword_description__container_icon {
+    background-color: var(--hl);
+  }
+
+  .sk-client-theme--dark .p-message_pane__foreword_description__container_icon {
+    background-color: var(--hl);
+
+    svg {
+      rect:first-of-type {
+        fill: var(--hl);
+      }
+
+      path:last-of-type {
+        stroke: none;
+        fill: var(--fg);
+      }
+    }
+  }
+
+  .p-message_pane__foreword_description__container_header {
+    color: var(--fg);
+  }
+
+  .p-message_pane__foreword_description__container_body {
+    color: var(--text);
+
+    .p-message_pane__foreword__notification_setting,
+    .p-message_pane__foreword__notification_warning {
+      color: var(--text);
+    }
+  }
+}

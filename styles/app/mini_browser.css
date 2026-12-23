@@ -1,0 +1,62 @@
+#mtslack {
+  .p-mini_browser {
+    border-left: 1px solid var(--active);
+  }
+
+  .p-mini_browser .p-mini_browser__title {
+    .p-mini_browser__title_text {
+      color: var(--fg);
+    }
+  }
+
+  .p-mini_browser {
+    .p-mini_browser-close-btn {
+      background: var(--bg);
+    }
+  }
+
+  .p-mini_browser_file_selector--has_standard_file_item {
+    &.p-mini_browser_file_selector--has_dropdown_focus,
+    &.p-mini_browser_file_selector--has_file_focus,
+    &.p-mini_browser_file_selector--is_dropdown_open,
+    &.p-mini_browser_file_selector:hover {
+      border-color: var(--text);
+    }
+
+    &.p-mini_browser_file_selector--has_dropdown_focus {
+      box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-mini_browser_file_selector__dropdown,
+  .p-mini_browser_file_selector__file {
+    background: var(--button);
+    color: var(--text);
+  }
+
+  .p-mini_browser_file_selector--has_file_focus .p-mini_browser_file_selector__file,
+  .p-mini_browser_file_selector__file:hover {
+    background-color: var(--active);
+  }
+
+  .p-mini_browser_file_selector--has_dropdown_focus .p-mini_browser_file_selector__dropdown,
+  .p-mini_browser_file_selector--is_dropdown_open .p-mini_browser_file_selector__dropdown {
+    color: var(--fg);
+    background-color: var(--active);
+  }
+
+  .p-mini_browser_file_selector__dropdown {
+    &:hover {
+      color: var(--fg);
+      background-color: var(--active);
+    }
+  }
+
+  .p-mini_browser_file_selector__file--active {
+    color: var(--accent);
+  }
+
+  .p-mini_browser_file_selector__app_name {
+    color: var(--fg);
+  }
+}

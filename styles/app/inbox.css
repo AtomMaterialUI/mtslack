@@ -1,0 +1,125 @@
+#mtslack {
+  .p-inbox {
+    background: var(--bg);
+  }
+
+  .p-inbox__day {
+    h4 {
+      color: var(--text);
+    }
+  }
+
+  .p-inbox__item {
+    background: var(--bg);
+    border-bottom: 1px solid var(--active);
+
+    &:last-child {
+      border-color: var(--active);
+      border-bottom: 1px solid var(--active);
+    }
+
+    &:hover {
+      background: var(--tree);
+      border-color: var(--active);
+    }
+
+    &:last-child {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-inbox__item_rationale {
+    .p-inbox__item_rationale_pill {
+      background: var(--button);
+    }
+  }
+
+  .p-inbox__item_timestamp {
+    color: var(--text);
+  }
+
+  .p-inbox__item_actions {
+    background: var(--secondBg);
+  }
+
+  .p-inbox__item_actions--archive.c-icon_button--light.c-button-unstyled:hover {
+    color: var(--primary);
+    background-color: var(--green);
+  }
+
+  .p-inbox__item_actions--mark-as-read.c-icon_button--light.c-button-unstyled:hover {
+    color: var(--primary);
+    background-color: var(--blue);
+  }
+
+  .p-inbox__item--expanded {
+    display: block;
+
+    .p-inbox__item_actions {
+      background: var(--button);
+    }
+  }
+
+  .p-inbox__item--read {
+    background: var(--disabled);
+  }
+
+  .p-inbox__item--archived {
+    background: var(--text);
+  }
+
+  .p-inbox__item--read .p-inbox__item_actions {
+    background: var(--secondBg);
+  }
+
+  .p-inbox__item--archived .p-inbox__item_actions {
+    background: var(--bg);
+  }
+
+  .p-inbox__item_header {
+    background: var(--secondBg);
+  }
+
+  .p-inbox__item_message {
+    background: var(--bg);
+  }
+
+  .p-inbox_empty_landing_page__header {
+    background-color: var(--secondBg);
+  }
+
+  .sk-client-theme--dark .p-inbox_empty_landing_page__header {
+    background-color: var(--secondBg);
+  }
+
+  .p-inbox_empty_landing_page__header_subtext {
+    color: var(--text);
+  }
+
+  .p-inbox_empty_landing_page__security_info__description {
+    color: var(--text);
+  }
+
+  .p-inbox_empty_landing_page__learn_more {
+    background-color: var(--secondBg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+
+  .sk-client-theme--dark .p-inbox_empty_landing_page__learn_more {
+    border-color: var(--border);
+  }
+
+  .p-inbox_page__prototype {
+    background: var(--red);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-inbox_page__prototype {
+    background: var(--red);
+  }
+
+  .p-inbox_page__body {
+    background: var(--contrast);
+  }
+}

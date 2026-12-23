@@ -1,0 +1,15 @@
+#mtslack {
+  .p-sync_google_contacts_banner {
+    background: var(--notif);
+    border: 1px solid var(--notif);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+    }
+  }
+
+  .p-sync_google_contacts_banner__description {
+    color: var(--text);
+  }
+}

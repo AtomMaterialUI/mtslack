@@ -1,0 +1,92 @@
+#mtslack {
+  .c-small_mpim_entity__count {
+    background-color: var(--accent2);
+    color: var(--selectFg2);
+  }
+
+  .c-small_mpim_entity__count--inverted {
+    background-color: var(--accent2);
+    color: var(--selectFg2);
+  }
+
+  .c-small_mpim_entity__member--deleted {
+    color: var(--disabled);
+  }
+
+  .c-small_mpim_entity--frozen {
+    color: var(--disabled);
+  }
+
+  .p-channel_sidebar__channel.p-channel_sidebar__channel--mpim.p-channel_sidebar__channel--selected
+  .p-channel_sidebar__mpim_counter {
+    background: var(--button);
+    box-shadow: none;
+  }
+
+  .p-channel_sidebar__channel.p-channel_sidebar__channel--mpim
+  .p-channel_sidebar__mpim_counter
+  .p-channel_sidebar__mpim_counter_inner,
+  .p-channel_sidebar__channel:not(.p-channel_sidebar__channel--typing)
+  .p-channel_sidebar__channel_icon_prefix--comfy:not(.p-channel_sidebar__channel_icon_prefix--comfy-extra) {
+    background: var(--contrast);
+  }
+
+  .c-search_autocomplete__suggestion_list {
+    .c-search_autocomplete__suggestion_item .c-small_mpim_entity__mpim_avatars {
+      .c-small_mpim_entity__mpim_counter {
+        box-shadow: 0 0 0 2px var(--bg);
+      }
+
+      &.c-small_mpim_entity__mpim_avatars--inverted {
+        &.c-small_mpim_entity__mpim_avatars--dark .c-small_mpim_entity__mpim_counter {
+          box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .c-small_mpim_entity__mpim_counter {
+          background-color: var(--accent);
+          box-shadow: 0 0 0 2px var(--primary);
+          color: var(--selectFg2);
+        }
+      }
+    }
+  }
+
+  .c-base_list_entity__profile_only_user_denotation {
+    color: var(--disabled);
+  }
+
+  .c-small_mpim_entity__mpim_counter {
+    color: var(--text);
+    background-color: var(--secondBg);
+    box-shadow: 0 0 0 2px var(--secondBg);
+  }
+
+  .c-small_mpim_entity__mpim_avatars {
+    &.c-small_mpim_entity__mpim_avatars--dark .c-small_mpim_entity__mpim_counter {
+      background-color: var(--secondBg);
+    }
+
+    &.c-small_mpim_entity__mpim_avatars--inverted {
+      &.c-small_mpim_entity__mpim_avatars--dark .c-small_mpim_entity__mpim_counter {
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      .c-small_mpim_entity__mpim_counter {
+        background-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--primaryT);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-channel_sidebar__mpim_avatars_mpim2 {
+    .c-avatar__image,
+    .c-base_icon {
+      box-shadow: 0 0 0 2px var(--contrast);
+    }
+  }
+
+  .p-channel_sidebar__mpim_counter {
+    box-shadow: 0 0 0 2px var(--contrast);
+  }
+}

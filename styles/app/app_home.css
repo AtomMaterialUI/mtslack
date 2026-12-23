@@ -1,0 +1,18 @@
+#mtslack {
+  .p-app_home__info {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-app_home__info_icon {
+    background: var(--fg);
+  }
+
+  .p-app_home__shortcuts_card {
+    background: var(--secondBg);
+  }
+
+  .p-app_home--focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+    color: var(--fg);
+  }
+}

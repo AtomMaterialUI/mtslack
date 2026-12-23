@@ -1,0 +1,425 @@
+#mtslack {
+  .c-channel_icon {
+    background-color: var(--bg);
+  }
+
+  .p-channel_name_input__prefix_description {
+    color: var(--text);
+  }
+
+  .c-select_options_list__option--active .p-channel_name_input__prefix_description {
+    color: var(--selectFg2);
+  }
+
+  .p-channel_name_input__select_input_wrapper {
+    .c-input_text--with_error:focus {
+      box-shadow: 0 0 0 1px var(--red), 0 0 0 5px var(--red);
+    }
+  }
+
+  .p-shared_channel_convert_modal__title {
+    border-bottom: 1px solid var(--secondBg);
+    color: var(--fg);
+  }
+
+  .p-channel_name_input--input_note {
+    color: var(--text);
+  }
+
+  .p-channel_name_input--alert {
+    border: 1px solid var(--red);
+    background-color: var(--secondBg);
+  }
+
+  .p-channel_details__channel_details_section .p-channel_details_section__icon {
+    color: var(--text);
+  }
+
+  .p-channel_details__heading {
+    color: var(--text);
+  }
+
+  .p-channel_details__created_link {
+    color: var(--accent2);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-channel_details__workspaces_row_member_count {
+    color: var(--text);
+  }
+
+  .p-channel_details__similar_channels_channel {
+    :hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-channel_details__similar_channels_channel_link {
+    color: var(--accent2);
+  }
+
+  .p-channel_details__member_count {
+    color: var(--text);
+  }
+
+  .p-channel_details_section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-channel_details_section__caret_icon {
+    color: var(--text);
+  }
+
+  .p-channel_details__highlights_section .p-channel_details_section__icon {
+    color: var(--accent);
+  }
+
+  .p-highlights_section__group_title_line {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-highlights_section__group_title_label {
+    background-color: var(--bg);
+  }
+
+  .p-channel_details__members_list_section {
+    .p-channel_details_section__icon {
+      color: var(--accent);
+    }
+  }
+
+  .p-channel_details__member_list__guests {
+    color: var(--text);
+  }
+
+  .p-channel_details__members_dialog__list--indicate-top {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-channel_details__apps_section {
+    .p-channel_details_section__icon {
+      color: var(--accent2);
+    }
+  }
+
+  .p-channel_details__shared_files_section .p-channel_details_section__icon {
+    color: var(--red);
+  }
+
+  .p-channel_details__shared_files__empty {
+    color: var(--text);
+  }
+
+  .p-channel_details__notification_prefs_section .p-channel_details_section__icon {
+    color: var(--red);
+  }
+
+  .p-channel_details__notification_prefs_section__pref_label {
+    color: var(--text);
+  }
+
+  .p-channel_details__notification_prefs_section__notification_warning {
+    background: var(--yellow);
+  }
+
+  .p-channel_details__dm_section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-channel_details__dm_section__tz_section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-channel_details__dm_section__tz_label {
+    color: var(--text);
+  }
+
+  .p-channel_details__subtitle {
+    color: var(--text);
+  }
+
+  .p-channel_action_menu__empty_state {
+    color: var(--fg);
+  }
+
+  .p-channel_actions_section_item__list_entity {
+    &:hover {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-channel_actions_section {
+    .p-channel_details_section__icon {
+      color: var(--primary);
+    }
+  }
+
+  .p-ia__channel_details__header_created {
+    color: var(--fg);
+  }
+
+  .p-ia__channel_details__blurb {
+    background-color: var(--bg);
+  }
+
+  .p-ia__channel_details__blurb_edit {
+    color: var(--primary);
+  }
+
+  .p-ia__channel_details__about {
+    background-color: var(--tree);
+  }
+
+  .p-ia__channel_details__about_title {
+    color: var(--text);
+  }
+
+  .p-ia__channel_details__about_edit {
+    color: var(--primary);
+  }
+
+  .p-ia__channel_details__prefs {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-ia__channel_details__prefs_title {
+    color: var(--text);
+  }
+
+  .p-ia__channel_details__prefs_control {
+    background-color: var(--tree);
+  }
+
+  .p-ia__channel_details__prefs_control__content {
+    color: var(--fg);
+  }
+
+  .p-ia__channel_details__actions {
+    background-color: var(--secondBg);
+  }
+
+  .p-ia__channel_details__action {
+    &.active .p-ia__channel_details__action_icon {
+      background-color: var(--active);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-ia__channel_details__action_icon {
+    background-color: var(--button);
+    color: var(--fg);
+
+    &:hover {
+      background-color: var(--hl);
+    }
+
+    &:active {
+      background-color: var(--active);
+    }
+  }
+
+  .p-ia__channel_details__action_label {
+    color: var(--text);
+  }
+
+  .p-ia__channel_details__action {
+    &.p-ia__channel_details__action--muted .p-ia__channel_details__action_icon,
+    &.p-ia__channel_details__action--starred .p-ia__channel_details__action_icon {
+      color: var(--fg);
+      background-color: var(--button);
+    }
+  }
+
+  .p-ia__channel_details__created {
+    background-color: var(--tree);
+  }
+
+  .p-pending_requests_v2_channel_card {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-channel_card h3 {
+    color: var(--text);
+  }
+
+  .p-channel_details__members_dialog__loading {
+    color: var(--accent);
+  }
+
+  .p-channel_details_about__blurb {
+    background-color: var(--secondBg);
+  }
+
+  button.p-channel_details_about__blurb {
+    &:hover {
+      background-color: var(--selectBg);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-channel_details_about__blurb_edit {
+    color: var(--primary);
+  }
+
+  .p-channel_details_about__empty {
+    color: var(--text);
+  }
+
+  .p-channel_details_about__about_title {
+    color: var(--text);
+  }
+
+  .p-channel_details_about__heading {
+    color: var(--text);
+  }
+
+  .p-channel_details_about__created {
+    .c-link--button {
+      color: var(--text);
+    }
+  }
+
+  .p-ia__channel_details__details {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-channel_details__header {
+    .p-member_profile_picture {
+      border-bottom: 1px solid var(--active);
+    }
+
+    .c-custom_status {
+      color: var(--text);
+    }
+  }
+
+  .p-channel_details__header__created {
+    color: var(--text);
+  }
+
+  .p-channel_card_team-caption {
+    color: var(--text);
+  }
+
+  .p-channel_card_team-disconnected,
+  .p-channel_card_team-pending {
+    color: var(--disabled);
+  }
+
+  .p-channel_email_address_modal__body__content {
+    color: var(--text);
+  }
+
+  .p-channel_email_address_modal__body__footer {
+    color: var(--text);
+  }
+
+  .p-channel_email_address_modal__body__button_section {
+    border-top: var(--active);
+  }
+
+  .p-channel_email_address_modal__body_customization_button {
+    color: var(--primary);
+    background: var(--button);
+    padding-left: 12px;
+
+    &:disabled,
+    &:hover {
+      color: var(--selectFg2);
+      background: var(--hl);
+      padding-left: 12px;
+    }
+  }
+
+  .p-channel_email_address_modal__body_message_preview {
+    background: var(--bg);
+  }
+
+  .p-channel_email_address_modal__body_message_preview_title {
+    color: var(--text);
+  }
+
+  .p-channel_email_address_modal__body_message_preview__icon {
+    background: var(--secondBg);
+  }
+
+  .p-channel_email_address_modal__body_message_preview__message {
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .p-ia_channel_details_section {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-ia_channel_details_section__title {
+    color: var(--text);
+  }
+
+  .p-ia_channel_details_section__see_all {
+    color: var(--primary);
+  }
+
+  .p-ia_channel_details__members_section {
+    .p-ia_channel_details_section {
+      border-bottom: 1px solid var(--active);
+    }
+  }
+
+  .p-ia_channel_details_channel_description__blurb_edit {
+    color: var(--primary);
+  }
+
+  .p-channel_email_address_modal__body_message_preview_alt {
+    background: var(--secondBg);
+  }
+
+  .p-channel_email_address_modal__body_message_preview_title_alt {
+    color: var(--text);
+  }
+
+  .p-channel_email_address_modal__body_density__sub_text {
+    color: var(--primary);
+  }
+
+  .p-channel_email_address_modal__options_overlay_options_list
+  .c-select_options_list__option--active
+  .p-channel_email_address_modal__body_density__sub_text {
+    color: var(--selectFg2);
+  }
+
+  .p-channel_details__member_list__limited_caption {
+    color: var(--text);
+  }
+
+  .p-ia_view_header__channel_files_results_display {
+    color: var(--fg);
+  }
+
+  .c-channel_entity__shared_icon_additional_team_icon {
+    background-color: var(--hl);
+    color: var(--primary);
+  }
+
+  .c-channel_icon--with-background {
+    background-color: var(--button);
+  }
+}
+
+@keyframes highlight-pinned-invite {
+  10% {
+    background: var(--bg);
+  }
+
+  to {
+    background: transparent;
+  }
+}

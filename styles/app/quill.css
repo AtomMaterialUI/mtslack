@@ -1,0 +1,382 @@
+#mtslack {
+  .ql-editor {
+    ul {
+      &[data-checked='false'] > li:before {
+        color: var(--button);
+      }
+
+      &[data-checked='true'] > li:before {
+        color: var(--button);
+      }
+    }
+
+    .ql-bg-black {
+      background-color: var(--silver);
+    }
+
+    .ql-bg-red {
+      background-color: var(--red);
+    }
+
+    .ql-bg-orange {
+      background-color: var(--orange);
+    }
+
+    .ql-bg-yellow {
+      background-color: var(--yellow);
+    }
+
+    .ql-bg-green {
+      background-color: var(--green);
+    }
+
+    .ql-bg-blue {
+      background-color: var(--blue);
+    }
+
+    .ql-bg-purple {
+      background-color: var(--purple);
+    }
+
+    .ql-color-white {
+      color: var(--bg);
+    }
+
+    .ql-color-red {
+      color: var(--red);
+    }
+
+    .ql-color-orange {
+      color: var(--orange);
+    }
+
+    .ql-color-yellow {
+      color: var(--yellow);
+    }
+
+    .ql-color-green {
+      color: var(--green);
+    }
+
+    .ql-color-blue {
+      color: var(--blue);
+    }
+
+    .ql-color-purple {
+      color: var(--purple);
+    }
+
+    &.ql-blank:before {
+      color: var(--text);
+    }
+  }
+
+  .c-texty_input.c-texty_input--sticky_composer.focus .c-texty_input__button_composer--active,
+  .c-texty_input.c-texty_input--sticky_composer.focus ~ .c-texty_buttons .c-texty_input__button_composer--active {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .c-texty_input.c-texty_input--sticky_composer.focus .c-texty_input__button_composer--active {
+    &:hover {
+      background-color: var(--hl);
+      color: var(--primary);
+    }
+  }
+
+  .c-texty_input.c-texty_input--sticky_composer.focus ~ .c-texty_buttons .c-texty_input__button_composer--active {
+    &:hover {
+      background-color: var(--hl);
+      color: var(--primary);
+    }
+  }
+
+  .p-message_input__input_container_unstyled {
+    .p-message_input__attachments .p-composer_attachments__separator,
+    .p-message_input__files .p-composer_attachments__separator {
+      border-left: 1px solid var(--active);
+    }
+  }
+
+  .p-message_input__input_container_unstyled--day1 .c-texty_input_unstyled__container--size_medium .ql-placeholder {
+    color: var(--primary);
+  }
+
+  .p-message_input__input_container_unstyled {
+    .p-message_input__attachments .p-composer_attachments__separator,
+    .p-message_input__files .p-composer_attachments__separator {
+      border-left: 1px solid var(--active);
+    }
+  }
+
+  .c-texty_input_unstyled__container,
+  .c-texty_input {
+    &.c-texty_input--sticky_composer {
+      &.focus {
+        .ql-attachments,
+        .ql-files {
+          box-shadow: 0 -1px 0 0 var(--active);
+        }
+
+        .ql-composer-sticky {
+          background: var(--bg);
+        }
+      }
+
+      ::-moz-selection,
+      ::selection {
+        background-color: var(--selectBg);
+        color: var(--selectFg2);
+      }
+    }
+
+    &.focus {
+      .c-texty_input__button_composer--active {
+        background-color: var(--button);
+        color: var(--fg);
+
+        &:hover {
+          background-color: var(--hl);
+          color: var(--primary);
+        }
+      }
+
+      .p-composer__body--sticky {
+        background: var(--bg);
+      }
+
+      ~ .c-texty_buttons .c-texty_input__button_composer--active {
+        color: var(--fg);
+        background-color: var(--active);
+      }
+
+      ~ .c-texty_buttons .c-texty_input__button_composer--active:hover {
+        background-color: var(--hl);
+        color: var(--primary);
+      }
+
+      .ql-composer-sticky {
+        border-color: var(--active);
+      }
+
+      .ql-buttons,
+      .ql-composer-sticky,
+      ~ .c-texty_buttons {
+        background: var(--button);
+      }
+    }
+
+    .ql-editor {
+      .ql-code-block {
+        border-left: 1px solid var(--active);
+        border-right: 1px solid var(--active);
+        background: var(--contrast);
+
+        &:after {
+          background: var(--contrast);
+          border-bottom: 1px solid var(--active);
+          border-left: 1px solid var(--active);
+          border-right: 1px solid var(--active);
+        }
+
+        &[class*='ql-border-'] {
+          &:before {
+            background-color: var(--active);
+          }
+        }
+      }
+
+      > .ql-code-block:first-child,
+      > :not(.ql-code-block) + .ql-code-block {
+        border-top: 1px solid var(--active);
+      }
+
+      ul {
+        &[data-checked='false'] > li:before {
+          color: var(--fg);
+        }
+
+        &[data-checked='true'] > li {
+          color: var(--fg);
+
+          &:before {
+            color: var(--accent);
+          }
+
+          > .slack-docs-list-item-checkbox:before {
+            color: var(--accent);
+          }
+        }
+
+        &[data-checked='true'] > li:before {
+          background: var(--accent);
+          color: var(--bg);
+        }
+
+        &[data-checked='false'] > li > .slack-docs-list-item-checkbox:before {
+          color: var(--fg);
+        }
+
+        &[data-checked='false'] > li > .slack-docs-list-item-checkbox:focus:before {
+          color: var(--hl);
+        }
+
+        &[data-checked='true'] > li > .slack-docs-list-item-checkbox {
+          &:focus:before {
+            box-shadow: none;
+            color: var(--accent);
+          }
+
+          &:before {
+            color: var(--accent);
+          }
+        }
+      }
+
+      blockquote[class*='ql-border-']:after {
+        background-color: var(--active);
+      }
+    }
+
+    .ql-placeholder {
+      opacity: 1;
+      filter: none;
+      color: var(--disabled);
+    }
+  }
+
+  .sk-client-theme--dark .c-texty_input .ql-editor .ql-code-block[class*='ql-border-']:before {
+    background-color: var(--secondBg);
+  }
+
+  .c-texty_input .ql-editor {
+    ol[class*='ql-border-']:before,
+    ul[class*='ql-border-']:before {
+      background-color: var(--secondBg);
+    }
+
+    ul[data-checked='false'] > li > .slack-docs-list-item-checkbox:before,
+    ul[data-checked='true'] > li > .slack-docs-list-item-checkbox:before {
+      color: var(--disabled);
+    }
+
+    ul[data-checked='true'] > li {
+      color: var(--fg);
+    }
+
+    ul[data-checked='false'] > li > .slack-docs-list-item-checkbox:focus:before,
+    ul[data-checked='true'] > li > .slack-docs-list-item-checkbox:focus:before {
+      box-shadow: 0 0 0 5px var(--accentT);
+      color: var(--accent);
+    }
+
+    ul[data-checked='true'] > li > .slack-docs-list-item-checkbox:before {
+      color: var(--accent);
+    }
+  }
+
+  .c-texty_input__warning {
+    background: var(--red);
+    color: var(--selectFg2);
+  }
+
+  .c-texty_input__button {
+    color: var(--fg);
+
+    &:hover {
+      .c-texty_input__button_icon--mention {
+        color: var(--primary);
+      }
+
+      .c-texty_input__button_icon--emoji_background {
+        color: var(--secondBg);
+      }
+
+      .c-texty_input__button_icon--emoji_active {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-texty_input__button_emoji,
+  .c-texty_input__button_mention {
+    color: var(--fg);
+  }
+
+  .c-texty_input__button_emoji:hover .c-texty_input__button_icon--mention,
+  .c-texty_input__button_mention:hover .c-texty_input__button_icon--mention {
+    color: var(--selectFg2);
+  }
+
+  .c-texty_input__button_emoji:hover .c-texty_input__button_icon--emoji_background,
+  .c-texty_input__button_mention:hover .c-texty_input__button_icon--emoji_background {
+    color: var(--selectFg2);
+  }
+
+  .c-texty_input__button_emoji:hover .c-texty_input__button_icon--emoji_active,
+  .c-texty_input__button_mention:hover .c-texty_input__button_icon--emoji_active {
+    color: var(--primary);
+  }
+
+  .c-icon_button.c-texty_input__button--emoji:hover {
+    color: var(--selectFg2);
+
+    .c-icon {
+      background: var(--button);
+    }
+  }
+
+  .sk-client-theme--dark .c-icon_button.c-texty_input__button--emoji:hover .c-icon {
+    color: var(--selectFg2);
+  }
+
+  .c-texty_workflow_token {
+    > button {
+      background: var(--button);
+      color: var(--fg);
+      border: 1px solid var(--button);
+
+      &:hover {
+        background: var(--hl);
+        color: var(--selectFg2);
+      }
+    }
+
+    &.is-missing {
+      > button {
+        color: var(--red);
+        background: var(--button);
+        border: 1px solid var(--button);
+
+        &:hover {
+          cursor: text;
+          background: var(--hl);
+          border: 1px solid var(--hl);
+        }
+      }
+    }
+
+    .c-texty_workflow_token__property {
+      border-left: 1px solid var(--accent);
+      color: var(--text);
+    }
+  }
+
+  .c-texty_input.c-texty_input--invalid {
+    border-color: var(--red);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+
+    &.c-texty_input--use_focus_ring.focus {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+  }
+
+  .sk-client-theme--dark .c-texty_input code {
+    color: var(--fg);
+  }
+}

@@ -1,0 +1,33 @@
+#mtslack {
+  .p-champion_suggest_message_container {
+    background: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-champion_suggest_message_container {
+    background-color: var(--secondBg);
+    color: var(--selectFg2);
+  }
+
+  .p-champion_suggest_message {
+    .p-champion_suggest_message_dismissal .p-champion_suggest_message_dismissal_icon,
+    .p-champion_suggest_message_text {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-champion_suggest_message__btn {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-champion_suggest_message__btn {
+    background-color: var(--button);
+    border-color: var(--button);
+
+    &:active,
+    &:hover {
+      background-color: var(--hl);
+      border-color: var(--hl);
+    }
+  }
+}

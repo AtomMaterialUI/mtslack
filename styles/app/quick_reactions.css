@@ -1,0 +1,54 @@
+#mtslack {
+  .p-quick_reactions_customization_tooltip {
+    color: var(--fg);
+    background: var(--notif);
+    box-shadow: 0 0 0 1px var(--notif);
+  }
+
+  .p-quick_reactions_customization_tooltip--dark {
+    background: var(--notif);
+    box-shadow: 0 0 0 1px var(--notif);
+  }
+
+  .p-quick_reactions_customization_tooltip_arrow_outer {
+    border-top: 9px solid var(--notif);
+  }
+
+  .p-quick_reactions_customization_tooltip_arrow_inner {
+    border-top: 10px solid var(--notif);
+  }
+
+  .p-quick_reactions_customization_tooltip_arrow_inner--dark {
+    border-top: 10px solid var(--notif);
+  }
+
+  .p-quick_reactions_customization_tooltip_arrow_outer--dark {
+    border-top: 10px solid var(--notif);
+  }
+
+  .p-quick_reactions_customization_tooltip_dismiss_button {
+    color: var(--accent);
+  }
+
+  .p-quick_reactions_customization_tooltip_icon_lightbulb--dark {
+    color: var(--yellow);
+  }
+
+  .p-prefs_modal--quick_reactions_customization_slots {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 25px;
+    border: 1px solid var(--button);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .p-prefs_modal--quick_reactions_customization_slots--dark {
+    border: 1px solid var(--button);
+  }
+
+  .p-prefs_modal--quick_reactions_customization_slots:hover {
+    background-color: var(--hl);
+  }
+}

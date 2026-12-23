@@ -1,0 +1,110 @@
+#mtslack {
+  .p-instant_slack_message_pane__foreword {
+    &:before {
+      background: linear-gradient(180deg, var(--tree), #0000);
+    }
+  }
+
+  .p-instant_slack_message_pane__foreword__channel_icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-instant_slack_message_pane__foreword__description {
+    color: var(--text);
+
+    > h2 {
+      color: var(--fg);
+
+      > .c-inline_channel_entity {
+        color: var(--accent);
+      }
+    }
+  }
+
+  .p-instant_slack_message_pane__foreword__actions {
+    grid-gap: 12px;
+    list-style: none;
+
+    button {
+      border-color: var(--tree);
+      color: var(--accent);
+
+      > :last-child {
+        color: var(--text);
+      }
+    }
+  }
+
+  .p-instant_slack_leave_conversation_modal__body {
+    background-color: var(--contrast);
+
+    .p-instant_slack_leave_conversation_modal__body_content > p {
+      color: var(--fg);
+    }
+  }
+
+  .p-instant_slack_you_sidebar_section__profile_name {
+    color: var(--fg);
+  }
+
+  .p-ia4_client--theming .p-instant_slack_you_sidebar_section__profile_name {
+    color: var(--text);
+  }
+
+  .p-instant_slack_you_sidebar_section__cta--secondary {
+    background-color: initial;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .p-ia4_client--theming .p-instant_slack_you_sidebar_section__cta--secondary {
+    color: var(--text);
+  }
+
+  .p-instant_slack_you_sidebar_section__cta--secondary:hover {
+    background-color: var(--tree);
+    color: var(--text);
+  }
+
+  .p-ia4_client--theming .p-instant_slack_you_sidebar_section__cta--secondary:hover {
+    color: var(--text);
+  }
+
+  .p-desktop_dogfood_update_banner__container {
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    color: var(--selectFg2);
+
+    &:hover {
+      background: var(--accentT);
+    }
+  }
+
+  .p-threads_education_banner__container {
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    color: var(--selectFg2);
+
+    &:hover {
+      background: var(--accentT);
+    }
+
+    .p-threads_education_banner__close_icon {
+      color: var(--fg);
+    }
+  }
+
+  .container__zanHz {
+    color: var(--text);
+  }
+
+  .p-ia4_client--theming__VJR0P .container__zanHz {
+    color: var(--text);
+  }
+
+  .container__zanHz.isSelected__RyFNk {
+    background-color: var(--selectBg);
+    color: var(--selectFg2);
+  }
+}

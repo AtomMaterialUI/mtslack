@@ -1,0 +1,173 @@
+#mtslack {
+  .welcome-card {
+    &.default {
+      background-color: var(--secondBg);
+      color: var(--fg);
+    }
+  }
+
+  .p-welcome-place.newxp3100_v1_a {
+    .sendMessageVariantStyle.c-workflow-item-card .c-button {
+      background-color: var(--primary);
+      color: var(--selectFg2);
+    }
+  }
+
+  .message-suggestion-button {
+    background: var(--button);
+    color: var(--fg);
+
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+
+    &:active {
+      color: var(--primary);
+      background: var(--active);
+      box-shadow: none;
+    }
+  }
+
+  .welcome-message-workflow-card__dialog-box {
+    background: var(--bg);
+    border: 1px solid var(--active);
+
+    &:after {
+      border: 8px solid var(--active);
+      border-color: transparent transparent var(--primary) var(--primary);
+    }
+  }
+
+  .joiner-welcome-message__contents {
+    background: var(--bg);
+    border: 1px solid var(--active);
+  }
+
+  .welcome-message {
+    &:hover {
+      background-color: var(--secondBg);
+    }
+  }
+
+  .welcome-place-send-message-pane {
+    background: var(--secondBg);
+  }
+
+  .welcome-place-message-input {
+    background-color: var(--contrast);
+  }
+
+  .welcome-place-send-message-card {
+    border: 1px solid var(--active);
+  }
+
+  .welcome-place-send-message-card--header-subtitle {
+    color: var(--text);
+  }
+
+  .welcome-place-page-container--border-inset {
+    box-shadow: inset 1px 0 0 0 var(--active);
+  }
+
+  .supports_custom_scrollbar .welcome-place-channel-preview {
+    &:hover {
+      border-right: 0.25rem solid transparent;
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--accent);
+      }
+    }
+  }
+
+  .welcome-place-channel-description {
+    color: var(--text);
+  }
+
+  .welcome-place-header__text__arrow {
+    color: var(--primary);
+  }
+
+  .sk-client-theme--dark {
+    .welcome-place-header__text,
+    .welcome-place-header__text__arrow {
+      color: var(--selectFg2);
+    }
+  }
+
+  .welcome-place-header-gradient {
+    background-image: var(--secondBg);
+  }
+
+  .sk-client-theme--dark .welcome-place-header-gradient {
+    background-image: var(--secondBg);
+  }
+
+  .p-welcome-place {
+    background: var(--bg);
+  }
+
+  .p-welcome-place__sidebar_content__link_caption {
+    color: var(--fg);
+  }
+
+  .p-welcome-place--iap1__sidebar_content__link_progress,
+  .p-welcome-place__sidebar_content__link_progress {
+    background-color: var(--button);
+  }
+
+  .p-welcome-place__sidebar_content__link_progress_inner {
+    background-color: var(--accent);
+  }
+
+  .p-welcome-place__sidebar_content__gradient {
+    background-image: linear-gradient(180deg, var(--bg), transparent);
+  }
+
+  .welcome-place-send-message-card--caret_left {
+    &:after {
+      border-right-color: var(--active);
+    }
+
+    &:before {
+      border-right-color: var(--active);
+    }
+  }
+
+  .welcome-place-send-message-card--caret_right {
+    &:after {
+      border-left-color: var(--active);
+    }
+
+    &:before {
+      border-left-color: var(--active);
+    }
+  }
+
+  .welcome-message-option {
+    background: var(--bg);
+    border: 1px solid var(--active);
+  }
+
+  .welcome-message-option--custom {
+    color: var(--text);
+  }
+
+  .welcome-remote-banner__subtitle {
+    color: var(--text);
+
+    .c-link {
+      color: var(--primary);
+
+      &:hover {
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .sk-client-theme--dark .p-message_pane_input__wrapper--welcome-place,
+  .p-message_pane_input__wrapper--welcome-place {
+    background: var(--bg);
+    color: var(--fg);
+  }
+}

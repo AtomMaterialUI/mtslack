@@ -1,0 +1,261 @@
+#mtslack {
+  .p-member_profile_buttons_huddle_icon:before {
+    color: var(--text);
+  }
+
+  .p-member_profile_restriction {
+    background-color: var(--secondBg);
+    color: var(--fg);
+  }
+
+  .p-member_profile_restriction_deleted {
+    background-color: var(--secondBg);
+    color: var(--disabled);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-member_profile__picture {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-member_profile_restriction__text_deleted {
+    color: var(--disabled);
+  }
+
+  .p-member_profile_name__link {
+    color: var(--accent2);
+
+    &:focus {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-member_profile_name__pronouns {
+    color: var(--text);
+  }
+
+  .p-member_profile_field__label {
+    color: var(--text);
+  }
+
+  .p-member_profile_field__status_expiration {
+    color: var(--text);
+  }
+
+  .p-member_profile_field__secondary {
+    background: var(--secondBg);
+  }
+
+  .member-card__top-link {
+    color: var(--accent2) !important;
+  }
+
+  .p-profile_page__header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-profile_page__header__info__status,
+  .p-profile_page__header__info__title {
+    color: var(--text);
+  }
+
+  .p-profile_page__section {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-member_organization_entity--dim {
+    color: var(--text);
+  }
+
+  .p-member_organization_entity__subtext {
+    color: var(--text);
+  }
+
+  .p-member_profile_card__verified_footer {
+    background: var(--bg);
+  }
+
+  .p-member_profile_card__verified_footer_text {
+    color: var(--text);
+  }
+
+  .p-member_profile_card__verified_footer_icon {
+    color: var(--accent);
+  }
+
+  .p-member_profile_base_entity__title {
+    color: var(--fg);
+  }
+
+  .p-member_profile_base_entity__pronouns {
+    color: var(--text);
+  }
+
+  .p-member_profile_base_entity__primary .p-app_external_team_banner {
+    background: var(--notif);
+  }
+
+  .p-member_profile_base_entity__celebration-new-hire,
+  .sk-client-theme--dark .p-member_profile_base_entity__celebration-new-hire {
+    background-color: var(--hl);
+  }
+
+  .p-member_profile_base_entity__celebration-anniversary,
+  .sk-client-theme--dark .p-member_profile_base_entity__celebration-anniversary {
+    background-color: var(--hl);
+  }
+
+  .p-member_profile_buttons_deleted_hover_card button:hover {
+    background: var(--hl);
+  }
+
+  .p-member_profile_outofoffice {
+    .c-alert__message {
+      a {
+        color: var(--accent2);
+      }
+
+      .c-member_slug--link {
+        background: var(--tree);
+        color: var(--accent2);
+
+        &:hover {
+          background: var(--hl);
+          color: var(--selectFg2);
+        }
+      }
+    }
+
+    .p-member_profile_outofoffice_coverage_plan:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-member_profile_name__on_slack:before {
+    color: var(--accent);
+  }
+
+  .p-r_member_profile__avatar__img_container {
+    background-color: var(--button);
+
+    &:after {
+      box-shadow: inset 0 0 0 1px var(--button);
+    }
+
+    &.p-r_member_profile_avatar_img_container--hidden_user {
+      background-color: var(--excluded);
+      color: var(--text);
+    }
+  }
+
+  .p-r_member_profile__avatar__celebration_title {
+    color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-r_member_profile__avatar__celebration_title {
+    color: var(--accent);
+  }
+
+  .p-r_member_profile__avatar__anniversary_subtitle {
+    color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-r_member_profile__avatar__anniversary_subtitle {
+    color: var(--accent);
+  }
+
+  .p-r_member_profile__avatar__anniversary_container {
+    background-color: var(--contrast);
+  }
+
+  .sk-client-theme--dark .p-r_member_profile__avatar__anniversary_container {
+    background-color: var(--contrast);
+  }
+
+  .p-r_member_profile__avatar__new_hire_container {
+    background-color: var(--contrast);
+  }
+
+  .sk-client-theme--dark .p-r_member_profile__avatar__new_hire_container {
+    background-color: var(--contrast);
+  }
+
+  .p-r_member_profile--link.p-r_member_profile--link {
+    &:hover {
+      color: var(--accent2);
+    }
+  }
+
+  .p-r_member_profile_channel--link {
+    &:hover {
+      color: var(--accent2);
+    }
+  }
+
+  .p-r_member_profile_info_icon {
+    color: var(--disabled);
+  }
+
+  .p-r_member_profile_section {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-r_member_profile_name_pronunciation--volume:hover {
+    background-color: var(--bg);
+  }
+
+  .p-r_member_profile--add-pronunciation-btn {
+    color: var(--accent);
+  }
+
+  .p-r_member_profile--animated-sound-icon .p-r_member_profile--animated-sound-icon-child {
+    color: var(--accent);
+
+    &:hover {
+      background: #0000;
+      color: var(--accent);
+    }
+  }
+
+  .p-r_member_profile__preview-menu {
+    background-color: var(--contrast);
+  }
+
+  .p-r_member_profile__preview-menu-select-button {
+    background: var(--accentT);
+    border-color: var(--accentT);
+    color: var(--selectFg2);
+
+    &:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-r_member_profile__preview-view-as-icon.external {
+    color: var(--fg);
+
+    &.is-selected {
+      color: var(--primary);
+    }
+  }
+
+  .c-menu_item__li--highlighted .p-r_member_profile__preview-view-as-icon.external {
+    color: var(--selectFg2);
+  }
+
+  .p-r_member_profile__menu-item-report.c-menu_item__button--highlighted {
+    background-color: var(--accent);
+  }
+
+  .p-flexpane__preview-mode-overlay {
+    background: var(--contrast);
+  }
+}

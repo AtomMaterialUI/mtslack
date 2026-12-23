@@ -1,0 +1,207 @@
+#mtslack {
+  .p-saved_for_later_page__list {
+    .p-saved_item {
+      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+      background: var(--bg);
+
+      &:hover {
+        box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+      }
+
+      &:hover {
+        .c-message_kit__background {
+          background: var(--secondBg);
+        }
+
+        .p-saved_item__header {
+          background: var(--bg);
+          color: var(--selectFg2);
+        }
+      }
+    }
+
+    .p-saved_item--selected {
+      background-color: var(--selectBg);
+      color: var(--selectFg2);
+    }
+
+    .p-saved_item .p-file_card__entity {
+      background-color: var(--secondBg);
+    }
+
+    .c-virtual_list__item--focus .p-saved_item {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+
+    .p-saved_item--completed .c-icon--bookmark-filled {
+      color: var(--accent);
+    }
+
+    .p-saved_item__undo {
+      color: var(--accent);
+    }
+
+    .p-saved_item__header {
+      background: var(--contrast);
+      color: var(--fg);
+      box-shadow: 2px 4px 6px black;
+    }
+
+    .p-saved_item__header__date_due {
+      background: var(--accentT);
+
+      &.p-saved_item__header__date_due--ia4 {
+        background-color: var(--accent);
+      }
+    }
+
+    .p-saved_item__header__date_due--overdue {
+      background: var(--bg);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+
+      &.p-saved_item__header__date_due--ia4 {
+        background-color: var(--excluded);
+        color: var(--text);
+      }
+    }
+
+    .p-saved_item__inline_actions__button--mark-done {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .p-saved_item__inline_actions__button--mark-done:hover {
+      background-color: var(--button);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .p-saved_item--file_preview .c-icon--bookmark-filled {
+      color: var(--accent);
+    }
+  }
+
+  .c-icon_button--default.p-saved_item__action--saved,
+  .c-icon_button--default:hover.p-saved_item__action--saved {
+    color: var(--accent);
+  }
+
+  .p-saved_for_later_page {
+    background-color: var(--bg);
+  }
+
+  .p-saved_for_later_page__header {
+    background: var(--contrast);
+  }
+
+  .p-saved_for_later_page__tabs {
+    .c-tabs__tab_menu {
+      background: var(--contrast);
+    }
+
+    .c-tabs__tab--highlight {
+      animation: tab--highlight 0.5s 2 forwards;
+    }
+  }
+
+  .p-saved_for_later_page__icon {
+    color: var(--accent);
+  }
+
+  .p-saved_for_later_page__icon_copy {
+    color: var(--fg);
+  }
+
+  .c-empty_state__image_wrapper {
+    filter: invert(1);
+  }
+
+  .p-ia4_client .p-saved_for_later_page__list .p-saved_item__header {
+    color: var(--fg);
+  }
+
+  .p-ia4_client--theming .p-saved_for_later_page__list .p-saved_item:hover {
+    background-image: var(--hl);
+  }
+
+  .p-ia4_client--theming
+  .p-saved_for_later_page__list
+  .p-saved_item__header__date_due.p-saved_item__header__date_due--ia4 {
+    color: var(--fg);
+  }
+
+  .p-ia4_client--theming
+  .p-saved_for_later_page__list
+  .p-saved_item__header__date_due--overdue.p-saved_item__header__date_due--ia4 {
+    color: var(--text);
+  }
+
+  .p-saved_for_later_page__list .p-saved_item__header__snooze {
+    color: var(--accent);
+
+    &:hover {
+      background-color: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-ia4_client .p-saved_for_later_page__list .p-saved_item__actions {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+  }
+
+  .p-saved_for_later_page__list {
+    .p-saved_item__actions__button--mark-done {
+      border-color: var(--green);
+      color: var(--green);
+
+      &:hover {
+        background-color: var(--green);
+        color: var(--selectFg2);
+      }
+    }
+
+    .p-saved_item--file_preview .c-icon--bookmark-filled {
+      color: var(--accent);
+    }
+  }
+
+  .c-icon_button--default {
+    &.p-saved_item__action--saved,
+    &:hover.p-saved_item__action--saved {
+      color: var(--accent);
+    }
+  }
+
+  .p-ia4_client .p-saved_for_later_page__tabs .c-tabs__tab_menu {
+    box-shadow: 0 1px 0 0 var(--border);
+  }
+}
+
+@keyframes tab--highlight {
+  0% {
+    background: #0000;
+  }
+
+  50% {
+    background: var(--hl);
+  }
+
+  to {
+    background: #0000;
+  }
+}
+
+@keyframes p-saved_item--highlight {
+  20% {
+    background: var(--hl);
+  }
+
+  60% {
+    background: var(--hl);
+  }
+}

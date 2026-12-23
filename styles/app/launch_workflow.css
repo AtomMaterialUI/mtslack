@@ -1,0 +1,75 @@
+#mtslack {
+  .p-launch_workflow_builder__pill {
+    background-color: var(--button);
+    color: var(--primary);
+  }
+
+  .c-workflow-item-card {
+    border: none;
+    border-left: 4px solid var(--active);
+    padding-left: 8px;
+    background-color: var(--bg);
+    color: var(--fg);
+
+    .video-player .video-player__title-card {
+      background-color: var(--secondBg);
+    }
+
+    svg * {
+      stroke: var(--fg);
+      fill: var(--fg);
+    }
+
+    button,
+    .c-button {
+      background: var(--button);
+      border: 1px solid var(--button);
+      color: var(--fg);
+    }
+
+    /*.c-button.c-button--primary {*/
+
+    /*  background: $primary;*/
+
+    /*  color: $selectFg;*/
+
+    /*}*/
+
+    .c-link--button {
+      background: transparent;
+      border: none;
+      color: var(--fg);
+    }
+
+    &.complete {
+      background-color: var(--excluded);
+      border: none;
+      opacity: 0.5;
+      border-left: 4px solid var(--green);
+
+      button {
+        background-color: var(--button);
+        color: var(--disabled);
+      }
+
+      .cta--complete {
+        color: var(--selectFg2);
+
+        .c-workflow-item-card__number {
+          padding: 8px 16px;
+          background-color: var(--green);
+        }
+      }
+    }
+  }
+
+  .c-workflow-item-container {
+    border-left: none;
+    margin-top: 16px;
+  }
+
+  .c-workflow-item-card__number {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+}

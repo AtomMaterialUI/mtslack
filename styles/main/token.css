@@ -1,0 +1,241 @@
+#mtslack {
+  .c-token--dark,
+  .c-token {
+    background: var(--button);
+    color: var(--text);
+
+    &:hover {
+      background: var(--active);
+      color: var(--primary);
+
+      .c-token__unknown_icon_container {
+        color: var(--selectFg2);
+        background: var(--primary);
+      }
+    }
+  }
+
+  .c-token--dark.c-token--medium {
+    .c-basic_unified_entity__description::-moz-selection,
+    .c-base_entity__text-contents::-moz-selection,
+    .c-basic_unified_entity__label::-moz-selection,
+    .c-token_content__label::-moz-selection,
+    .c-base_entity__text-contents::selection,
+    .c-basic_unified_entity__label::selection,
+    .c-token_content__label::selection {
+      background: none;
+    }
+  }
+
+  .c-token--medium {
+    .c-basic_unified_entity__description::-moz-selection,
+    .c-base_entity__text-contents::-moz-selection,
+    .c-basic_unified_entity__label::-moz-selection,
+    .c-token_content__label::-moz-selection,
+    .c-base_entity__text-contents::selection,
+    .c-basic_unified_entity__label::selection,
+    .c-token_content__label::selection {
+      background: none;
+    }
+  }
+
+  .c-token--selected {
+    &:not(.c-token--loading):not(.c-token--invalid, .c-token--disabled, .c-token--error, .c-token--unknown, .c-token--restricted) {
+      background: var(--accentT);
+      color: var(--selectFg2);
+
+      &:hover {
+        background: var(--accent);
+      }
+    }
+
+    .c-app_badge {
+      color: var(--selectFg2);
+    }
+  }
+
+  .c-token--dark.c-token--invalid,
+  .c-token--invalid {
+    box-shadow: inset 0 0 0 1px var(--red);
+  }
+
+  .c-token--dark.c-token--invalid {
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--red);
+    }
+  }
+
+  .c-token--invalid {
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--red);
+    }
+  }
+
+  .c-token--dark.c-token--error,
+  .c-token--error {
+    background: var(--button);
+    border-color: var(--red);
+  }
+
+  .c-token--dark.c-token--error {
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+
+    &.c-token--selected {
+      color: var(--selectFg2);
+      background: var(--red);
+
+      .c-token__error_icon_container {
+        color: var(--selectFg2);
+        background: var(--button);
+      }
+    }
+  }
+
+  .c-token--error {
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+
+    &.c-token--selected {
+      color: var(--selectFg2);
+      background: var(--red);
+
+      .c-token__error_icon_container {
+        color: var(--selectFg2);
+        background: var(--button);
+      }
+    }
+  }
+
+  .c-token__error_icon_container {
+    color: var(--red);
+    background: var(--hl);
+  }
+
+  .c-token--restricted,
+  .c-token--dark.c-token--disabled,
+  .c-token--disabled {
+    background: var(--button);
+    color: var(--disabled);
+  }
+
+  .c-token--restricted,
+  .c-token--disabled {
+    &:hover {
+      background: var(--button);
+      color: var(--fg);
+    }
+  }
+
+  .c-token--dark.c-token--disabled {
+    &:hover {
+      background: var(--button);
+      color: var(--fg);
+    }
+  }
+
+  .c-token--dark.c-token--loading,
+  .c-token--loading {
+    background: var(--button);
+    color: var(--disabled);
+  }
+
+  .c-token--dark.c-token--loading {
+    .c-token__loading_icon_container {
+      background: var(--button);
+    }
+
+    &:hover {
+      background: var(--button);
+      color: var(--fg);
+    }
+
+    &.c-token--selected {
+      background: var(--accentT);
+      color: var(--selectFg2);
+
+      .c-token__loading_icon_container {
+        background: var(--button);
+      }
+    }
+  }
+
+  .c-token--loading {
+    .c-token__loading_icon_container {
+      background: var(--button);
+    }
+
+    &:hover {
+      background: var(--button);
+      color: var(--fg);
+    }
+
+    &.c-token--selected {
+      background: var(--accentT);
+      color: var(--selectFg2);
+
+      .c-token__loading_icon_container {
+        background: var(--button);
+      }
+    }
+  }
+
+  .c-token--dark.c-token--unknown,
+  .c-token--unknown {
+    background: var(--button);
+    border: 1px dashed var(--accent2);
+    box-shadow: none;
+  }
+
+  .c-token--dark.c-token--unknown {
+    &:hover {
+      background: var(--hl);
+    }
+
+    &.c-token--selected {
+      color: var(--selectFg2);
+      background: var(--accent);
+
+      .c-token__unknown_icon_container {
+        background: var(--button);
+      }
+    }
+  }
+
+  .c-token--unknown {
+    &:hover {
+      background: var(--hl);
+    }
+
+    &.c-token--selected {
+      color: var(--selectFg2);
+      background: var(--accent);
+
+      .c-token__unknown_icon_container {
+        background: var(--button);
+      }
+    }
+  }
+
+  .c-token__unknown_icon_container {
+    color: var(--primary);
+    background: var(--button);
+  }
+
+  .p-border {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .c-base_list_entity--highlight-dark .c-small_mpim_entity__mpim_counter {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .c-token--small .c-base_entity__text-contents::selection,
+  .c-token--small .c-token_content__label::selection {
+    background-color: var(--selectBg);
+  }
+}

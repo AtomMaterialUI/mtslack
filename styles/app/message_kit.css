@@ -1,0 +1,149 @@
+#mtslack {
+  .c-message_kit__file__remove {
+    color: var(--fg);
+  }
+
+  .c-message_kit__file__meta {
+    color: var(--text);
+  }
+
+  .c-message_kit__hidden__message__unhidden__text {
+    color: var(--fg);
+  }
+
+  .c-message_kit__tombstone__text {
+    color: var(--disabled);
+
+    .c-message_kit__hidden__message__contents--unhidden {
+      color: var(--fg);
+    }
+  }
+
+  .c-message_kit__file__meta__attribution__link {
+    color: var(--fg);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .c-message_kit__file__meta__separator {
+    color: var(--border);
+  }
+
+  .c-message_kit__tombstone__icon {
+    background: var(--tree);
+    color: var(--disabled);
+  }
+
+  .c-message_kit__tombstone__text {
+    color: var(--fg);
+  }
+
+  .c-message_kit__inline_channel_context {
+    color: var(--text);
+  }
+
+  .c-message_kit__footer {
+    color: var(--fg);
+  }
+
+  .c-message_kit__footer_spacer:before {
+    color: var(--hl);
+  }
+
+  .c-message_kit__resend--with_buttons {
+    color: var(--text);
+  }
+
+  .c-message_kit__resend__footer__border {
+    background: var(--border);
+  }
+
+  .c-message_kit__resend__separator {
+    color: var(--border);
+  }
+
+  .p-message_file__email_draft {
+    border: 1px solid var(--active);
+    background: var(--bg);
+
+    &:hover {
+      border-color: var(--active);
+    }
+  }
+
+  .p-message_file__email_draft_prefix {
+    color: var(--primary);
+    background: var(--accent);
+  }
+
+  .c-message_kit__resend--has_pending_files,
+  .c-message_kit__resend--with_buttons {
+    color: var(--text);
+  }
+
+  .p-multi_thread_background {
+    background: var(--bg);
+  }
+
+  .p-multi_thread_background__drag_overlay {
+    background: var(--bg);
+    border-left: 1px solid var(--active);
+    border-right: 1px solid var(--active);
+  }
+
+  .p-multi_thread_background__drag_overlay--first {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-multi_thread_background__drag_overlay--last {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-mpdm_select_history_form {
+    background-color: var(--secondBg);
+  }
+
+  .p-mpdm_history_modal_header__subheader {
+    color: var(--text);
+  }
+
+  .p-mpdm_add_people_modal__footer__warning {
+    color: var(--text);
+  }
+
+  .p-mpdm_add_people_modal__footer__warning__icon {
+    color: var(--accent);
+  }
+
+  .p-mpdm_add_people_modal_content__select__subtext {
+    color: var(--text);
+  }
+
+  .p-end_dm_dialog_learn_more:hover {
+    color: var(--text);
+  }
+}
+
+@keyframes c-message_kit--to-grey {
+  0% {
+    color: inherit;
+  }
+
+  to {
+    color: var(--text);
+  }
+}
+
+@keyframes c-message_kit--highlight {
+  20% {
+    background: var(--hl);
+  }
+
+  60% {
+    background: var(--hl);
+  }
+}

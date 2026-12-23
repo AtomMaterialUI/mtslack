@@ -1,0 +1,50 @@
+#mtslack {
+  .p-discount_seat_promo_one_week_left_banner {
+    background-color: var(--notif);
+    color: var(--fg);
+  }
+
+  .c-banner {
+    &.p-discount_seat_promo_one_week_left_banner .c-icon_button {
+      color: var(--fg);
+    }
+
+    &.c-banner--neutral.p-discount_seat_promo_one_week_left_banner {
+      .c-banner__close.c-button--focus-visible:focus,
+      .c-link--focus-visible:focus {
+        box-shadow: 0 0 0 1px var(--notif),
+        0 0 0 5px var(--notif);
+        color: var(--fg);
+      }
+    }
+  }
+
+  .p-discount_seat_promo_reminder_coachmark__hero_container {
+    background-color: var(--notif);
+  }
+
+  .p-sidebar_simplification_coachmark__hero_container {
+    background-color: var(--accent);
+  }
+
+  .sk-client-theme--dark .p-sidebar_simplification_coachmark__hero_container {
+    background-color: var(--accent);
+  }
+
+  .p-sidebar_simplification_coachmark__hero {
+    background-color: var(--notif);
+  }
+
+  .sk-client-theme--dark .p-sidebar_simplification_coachmark__hero {
+    background-color: var(--notif);
+  }
+
+  .p-sidebar_simplification_coachmark .c-coachmark__close {
+    color: var(--selectFg2);
+
+    &:hover {
+      background: var(--tree);
+      color: var(--selectFg2);
+    }
+  }
+}

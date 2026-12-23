@@ -1,0 +1,538 @@
+#mtslack {
+  .p-setup_page__content_button {
+    background-color: var(--accentT);
+
+    &:hover {
+      background-color: var(--accent);
+    }
+  }
+
+  .p-setup_page__content_link {
+    color: var(--accent2);
+    border-bottom: 1px solid var(--active);
+
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-setup_suggest_message__btn--primary {
+    &:after {
+      border-top-color: var(--active);
+    }
+
+    &:before {
+      border-top-color: var(--active);
+    }
+  }
+
+  .p-setup_page__content_button--aubergine {
+    background-color: var(--accentT);
+    color: var(--selectFg2);
+
+    &:hover {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-setup_suggest_message__btn--soft {
+    color: var(--text);
+  }
+
+  .p-setup_suggest_message__btn {
+    &:active:after,
+    &:hover:after {
+      border-top-color: var(--active);
+    }
+
+    &:active:before,
+    &:hover:before {
+      border-top-color: var(--active);
+    }
+  }
+
+  .p-setup_suggest_message__hint_text {
+    color: var(--accent2);
+  }
+
+  .p-setup_channel_banner__hidden_button--hover {
+    background-color: var(--hl);
+    border-color: var(--tree);
+  }
+
+  .p-setup_channel_banner--welcome {
+    background: var(--contrast);
+  }
+
+  .p-setup_channel_banner--announcements {
+    background: var(--contrast);
+  }
+
+  .p-setup_channel_banner--ideas {
+    background: var(--contrast);
+  }
+
+  .p-setup_channel_banner--generic,
+  .p-setup_channel_banner--project {
+    background: var(--contrast);
+  }
+
+  .p-setup_channel_banner--team {
+    background: var(--contrast);
+  }
+
+  .p-setup_channel_banner--dm,
+  .p-setup_channel_banner--page {
+    background: var(--contrast);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-setup_channel_banner__text--button {
+    &:hover {
+      background-color: var(--button);
+      border-color: var(--button);
+    }
+  }
+
+  .p-setup_channel_banner__text_edit {
+    color: var(--text);
+  }
+
+  .p-setup_channel_banner__heading--dm-invited {
+    color: var(--disabled);
+  }
+
+  .p-setup_channel_banner__heading_edit_text {
+    color: var(--text);
+  }
+
+  .p-setup_channel_banner__heading--with-button:hover {
+    .p-setup_channel_banner__heading_button {
+      background-color: var(--button);
+      border-color: var(--button);
+    }
+  }
+
+  .p-setup_channel_banner__cta_text {
+    color: var(--disabled);
+  }
+
+  .p-setup_channel_banner__btn {
+    &:hover {
+      background: var(--active);
+      border: 1px solid var(--active);
+    }
+  }
+
+  .p-setup_channel_banner__btn--completed {
+    border: 1px solid transparent;
+    background: var(--accent);
+  }
+
+  .p-setup_channel_banner__close_icon {
+    color: var(--fg);
+  }
+
+  .p-setup_channel_banner__tooltip {
+    background: var(--notif);
+    border: 0.5px solid var(--border);
+    color: var(--fg);
+  }
+
+  .p-setup_channel_banner__app_icon {
+    border: 1px solid var(--active);
+  }
+
+  .p-setup_page__header_highlighted {
+    color: var(--primary);
+  }
+
+  .p-setup_page__header_highlighted--bordered {
+    border-bottom: 1px dashed var(--active);
+  }
+
+  .sk-client-theme--dark {
+    .p-setup_page__header_highlighted {
+      color: var(--primary);
+    }
+
+    .p-setup_page__header_highlighted--bordered {
+      border-bottom: 1px dashed var(--active);
+    }
+  }
+
+  .p-setup_suggest_message__mention_text {
+    color: var(--accent2);
+  }
+
+  .p-setup_send_message_input {
+    .c-texty_input.focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+    }
+  }
+
+  .p-setup_send_message_input__input--error {
+    .p-message_input_field {
+      border-color: var(--red);
+    }
+
+    .c-texty_input.focus {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+  }
+
+  .p-setup_step_start_first_convo__title {
+    background: var(--notif);
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .p-setup_step_start_first_convo__email {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-setup_step_start_first_convo__email_input {
+    .c-token {
+      background-color: var(--accent);
+    }
+
+    .c-token--disabled {
+      color: var(--disabled);
+    }
+  }
+
+  .p-setup_page__step_tada_skip {
+    color: var(--fg);
+  }
+
+  .p-setup_page__content_secondary_link {
+    color: var(--accent2);
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+      color: var(--selectFg2);
+      border-bottom: 1px solid var(--active);
+    }
+  }
+
+  .p-setup_page__step_calendar_contact_import_loading_body {
+    color: var(--text);
+  }
+
+  .p-setup_page__content__select_teammates_step_email {
+    color: var(--text);
+  }
+
+  .p-setup_prog_disc_invite_modal_explainer_tip {
+    background-color: var(--notif);
+  }
+
+  .p-setup_page__footer--fixed {
+    background: var(--bg);
+    border-top: 1px solid var(--active);
+  }
+
+  .p-setup_page__content__select_teammates_step_list {
+    border: 1px solid var(--active);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--bg);
+      --saf-0: $disabled;
+    }
+  }
+
+  .p-setup_page__content__select_teammates_step_list_item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-setup_page__content__select_teammates_step_list_item_invite {
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+
+    &:focus,
+    &:hover {
+      background: var(--hl);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-setup_page__step_summary {
+    .p-setup_page__step_summary_card {
+      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--border);
+
+      &:hover {
+        box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    .p-setup_page__step_summary_card_avatar_stack_wrapper {
+      .p-setup_page__step_summary_card_avatar_stack {
+        .p-setup_page__step_summary_card_avatar {
+          border: 1px solid var(--button);
+        }
+      }
+
+      .p-setup_page__step_summary_card_avatar_count {
+        color: var(--text);
+      }
+    }
+
+    .p-setup_page__summary_card_main {
+      background: var(--excluded);
+    }
+
+    .p-setup_page__summary_card_main--external {
+      background: var(--excluded);
+      border-left: 2px solid var(--accent);
+    }
+
+    .p-setup_page__summary_card_main--internal {
+      border-left: 2px solid var(--accentT);
+    }
+
+    .p-setup_page__summary_no_contacts_copy {
+      color: var(--disabled);
+    }
+  }
+
+  .p-setup_page___google_icon_container {
+    background-color: var(--bg);
+  }
+
+  .p-setup_channel_banner--channel_joiner_banner,
+  .p-setup_channel_banner--people_joiner_banner {
+    background: var(--tree);
+  }
+
+  .p-setup_channel_banner__text--joiner_banner {
+    color: var(--disabled);
+  }
+
+  .p-setup_banner--dm,
+  .p-setup_banner--page {
+    background: var(--secondBg);
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-setup_banner__heading,
+  .p-setup_banner__heading--joiner_banner {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-setup_banner__cta_text {
+    color: var(--disabled);
+  }
+
+  .p-setup_banner__btn:hover {
+    background: var(--bg);
+    border: 1px solid var(--active);
+  }
+
+  .p-setup_banner__btn--completed {
+    background: var(--hl);
+    border: 1px solid var(--active);
+  }
+
+  .p-setup_banner__close_icon {
+    color: var(--text);
+  }
+
+  .p-setup_banner__app_icon {
+    border: 1px solid var(--active);
+  }
+
+  .p-setup_banner--channel_joiner_banner,
+  .p-setup_banner--people_joiner_banner {
+    background: var(--accentT);
+  }
+
+  .p-setup_banner__heading--joiner_banner {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-setup_banner__text--joiner_banner {
+    color: var(--text);
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-setup_banner--quip_banner,
+  .p-setup_banner__full_page--quip_banner {
+    background: var(--secondBg);
+  }
+
+  .p-setup_banner--quip_banner {
+    border-color: var(--border);
+  }
+
+  .p-setup_banner__btn--quip {
+    border-color: var(--active);
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .p-setup_banner__full_page__heading--quip_banner,
+  .p-setup_banner__heading--quip_banner {
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-setup_banner__full_page__text--quip_banner,
+  .p-setup_banner__text--quip_banner {
+    color: var(--fg);
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-setup_banner__heading--quip_canvas_icon {
+    color: var(--primary);
+  }
+
+  .p-setup_dismissal_menu__menu_item_dismiss_tips {
+    color: var(--red);
+  }
+
+  .p-setup_dismissal_menu__menu_item_dismiss_tips.c-menu_item__button--highlighted,
+  .p-setup_dismissal_menu__menu_item_dismiss_tips:hover {
+    color: var(--selectFg2);
+  }
+
+  .p-opt_out_button_icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .sk-client-theme--dark .p-opt_out_button_icon {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .p-opt_out_button_icon--ia4,
+  .sk-client-theme--dark .p-opt_out_button_icon--ia4 {
+    background-color: var(--button);
+  }
+
+  .sk-client-theme--dark .p-opt_out_button_icon--ia4 {
+    color: var(--fg);
+  }
+
+  .sk-client-theme--dark .p-opt_out_button--threads .p-opt_out_button_icon--ia4,
+  .sk-client-theme--dark .p-opt_out_button_icon--ia4.p-opt_out_button_icon--add-teammates {
+    background-color: var(--button);
+    color: var(--fg);
+  }
+
+  .p-setup_page__steps_counter.p-setup_page__steps_counter--ia4 {
+    color: var(--text);
+  }
+
+  .p-setup_page__header {
+    &.p-setup_page__header--ia4 {
+      color: var(--fg);
+    }
+
+    .highlight-aubergine {
+      color: var(--accent);
+    }
+  }
+
+  .p-setup_page__subheader--ia4 {
+    color: var(--text);
+  }
+
+  .p-setup_page__content_button--aubergine {
+    background-color: var(--accent);
+
+    &:hover {
+      background-color: var(--accentT);
+    }
+  }
+
+  .p-setup_page__content_button--ia4_aubergine {
+    &.c-button--disabled {
+      background: var(--excluded);
+      border-color: var(--excluded);
+      color: var(--disabled);
+
+      &:hover {
+        background: var(--hl);
+      }
+    }
+
+    &:not(.c-button--disabled) {
+      background-color: var(--button);
+      color: var(--fg);
+    }
+  }
+
+  .sk-client-theme--dark .p-setup_page__content_button--ia4_aubergine:not(.c-button--disabled) {
+    color: var(--fg);
+  }
+
+  .p-setup_page__content_button--google {
+    background-color: var(--accent);
+
+    &:hover {
+      background-color: var(--accentT);
+    }
+  }
+
+  .p-setup_page__content__contact_api_response_display_section {
+    background-color: var(--secondBg);
+    border: 1px solid var(--border);
+    color: var(--fg);
+
+    &:focus {
+      box-shadow: 0 0 0 1px var(--accent),
+      0 0 0 5px var(--accentT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &[disabled] {
+      background: var(--secondBg);
+      border: 1px solid var(--secondBg);
+    }
+  }
+
+  .p-setup_page__footer--ia4_fixed {
+    background-color: var(--bg);
+    border-top: 1px solid var(--active);
+  }
+
+  .p-setup_page__content__select_teammates_deselect_all_btn {
+    color: var(--disabled);
+  }
+
+  .p-setup_page__content__aubergine_text {
+    color: var(--accent);
+  }
+
+  .p-setup_page___google_icon_container {
+    background-color: var(--bg);
+  }
+
+  .sk-client-theme--dark .p-setup_page__content__aubergine_text {
+    color: var(--accent);
+  }
+
+  .p-setup_page__header_highlighted--ia4 {
+    color: var(--accent);
+  }
+}

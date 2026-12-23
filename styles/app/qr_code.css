@@ -1,0 +1,59 @@
+#mtslack {
+  .p-qr_code_signin_modal .p-qr_code_signin_modal__qr_code_wrapper {
+    background-color: var(--secondBg);
+  }
+
+  .sk-client-theme--dark .p-qr_code_signin_modal .p-qr_code_signin_modal__qr_code_wrapper {
+    background-color: var(--secondBg);
+  }
+
+  .p-qr_code_signin_modal {
+    .p-qr_code_signin_modal__qr_code_wrapper {
+      .p-qr_code_signin_modal__qr_code_image--wrapper {
+        background: var(--bg);
+      }
+
+      .p-qr_code_signin_modal__qr_code_workspace_name {
+        background-color: var(--notif);
+        color: var(--selectFg2);
+      }
+    }
+
+    .p-qr_code_signin_modal__content_section ol li {
+      &:before {
+        background-color: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .p-digital_hq_for_sales_sidebar {
+    background-color: var(--contrast);
+
+    .p-menu_item {
+      color: var(--selectFg2);
+
+      &.is_active {
+        background: var(--contrast);
+      }
+
+      &:not(.is_active):hover {
+        background-color: var(--contrast);
+        color: var(--selectFg2);
+      }
+    }
+
+    .p-menu_header {
+      color: var(--selectFg2);
+    }
+
+    .p-selected_indicator {
+      background: var(--accent);
+    }
+  }
+
+  .p-troops_trigger_modal_subtitle {
+    color: var(--fg);
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+}

@@ -1,0 +1,295 @@
+#mtslack {
+  .c-virtual_list__item--focus .p-download_item {
+    border-color: var(--active);
+  }
+
+  .p-download_item {
+    &.p-download_item--focus-within,
+    &:hover {
+      border-color: var(--active);
+    }
+  }
+
+  .p-download_item__action_icon {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--bg);
+    color: var(--selectFg2);
+
+    &.snippet {
+      background: var(--accent2);
+    }
+
+    &.post,
+    &.space {
+      background: var(--green);
+    }
+
+    &.doc,
+    &.docx {
+      background: var(--blue);
+    }
+
+    &.xls,
+    &.xlsm,
+    &.xlsx,
+    &.xltx {
+      background: var(--green);
+    }
+
+    &.ppt,
+    &.pptx {
+      background: var(--yellow);
+    }
+
+    &.ai,
+    &.sketch {
+      background: var(--red);
+    }
+
+    &.psd {
+      background: var(--cyan);
+    }
+
+    &.indd {
+      background: var(--purple);
+    }
+
+    &.fla,
+    &.swf {
+      background: var(--red);
+    }
+
+    &.ipa {
+      background: var(--gray);
+    }
+
+    &.apk {
+      background: var(--green);
+    }
+
+    &.dropbox {
+      background: var(--primary);
+    }
+
+    &.gpres {
+      background: var(--orange);
+    }
+
+    &.gsheet {
+      background: var(--green);
+    }
+
+    &.gdoc {
+      background: var(--cyan);
+    }
+
+    &.gdraw,
+    &.gform,
+    &.pdf {
+      background: var(--red);
+    }
+  }
+
+  .p-download_item__image {
+    border: 1px solid var(--active);
+  }
+
+  .p-download_item__container {
+    .p-download_item__name_row {
+      color: var(--fg);
+    }
+  }
+
+  .p-download_item__link--cancel,
+  .p-download_item__link--pause,
+  .p-download_item__link--resume {
+    color: var(--text);
+  }
+
+  .p-download_item__link--remove {
+    &:focus,
+    &:hover {
+      color: var(--red);
+    }
+  }
+
+  .p-download_item__size_row {
+    color: var(--text);
+  }
+
+  .p-download_item__actions {
+    background: var(--bg);
+  }
+
+  .p-download_item__link--open,
+  .p-download_item__link--retry,
+  .p-download_item__link--show {
+    color: var(--text);
+  }
+
+  .p-download_item__progress_row {
+    opacity: 1;
+    background-color: var(--secondBg);
+  }
+
+  .p-download_item__progress {
+    background-color: var(--accent);
+  }
+
+  .p-downloads__clear_all {
+    border-right: 1px solid var(--active);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  .p-downloads_modal__title__clear:after {
+    background: var(--active);
+  }
+
+  .p-download_toast__progress_outer {
+    background: var(--button);
+  }
+
+  .p-download_toast__item:focus {
+    box-shadow: 0 0 0 1px var(--accent),
+    0 0 0 5px var(--accentT);
+  }
+
+  .p-download_toast__progress_inner {
+    background: var(--accent);
+  }
+
+  .p-download_toast__progress_inner--complete {
+    background: var(--primary);
+  }
+
+  .p-download_toast_item--completed {
+    .c-pillow_file_meta_icon {
+      color: var(--selectFg2);
+      background-image: linear-gradient(var(--accent), var(--accentT));
+    }
+  }
+
+  .p-download_progress__outer {
+    background: var(--hl);
+  }
+
+  .p-download_progress__inner {
+    background: var(--accent);
+  }
+
+  .p-downloads_modal__content {
+    .c-pillow_file--active_download .c-pillow_file__slide,
+    .c-pillow_file_container--active_download {
+      background: var(--secondBg);
+    }
+  }
+
+  .p-download_modal__body--ia4,
+  .p-download_modal__body {
+    background-color: var(--notif);
+  }
+
+  .p-download_modal__content_text--fullscreen {
+    color: var(--fg);
+  }
+
+  .p-download_modal__content_text--ia4,
+  .p-download_modal__content_text {
+    .p-download_modal__title {
+      font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+    }
+
+    .p-download_modal__instructions_list_item {
+      &:before {
+        background-color: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+
+    .p-download_modal__connect_account_button {
+      background-color: var(--button);
+    }
+
+    .p-download_modal__connect_account_button--fullscreen {
+      background-color: var(--button);
+    }
+
+    .p-download_modal__try_download_again {
+      color: var(--text);
+
+      .c-link {
+        color: var(--accent2);
+      }
+    }
+
+    .p-download_modal__try_download_again--fullscreen {
+      color: var(--text);
+    }
+  }
+
+  .p-download_modal__close--ia4,
+  .p-download_modal__close {
+    color: var(--fg);
+    background-color: var(--button);
+
+    &:hover {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    &:active {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-download_modal__content_text--ia4 .p-download_modal__title--ia4 {
+    color: var(--bg);
+    font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+  }
+
+  .p-download_modal__subtitle,
+  .p-download_modal__content_text--ia4 .p-download_modal__instructions {
+    color: var(--text);
+  }
+
+  .p-download_modal__content_text--ia4 .p-download_modal__instructions_list_item {
+    &:before {
+      background-color: var(--accent);
+      color: var(--fg);
+      font-family: var(--fontFamily, Slack-Larsseit, Helvetica Neue, Helvetica, Segoe UI, Tahoma, Arial, sans-serif);
+    }
+  }
+
+  .p-download_modal__cta {
+    background-color: var(--button);
+    color: var(--fg);
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-download_modal__content_text .p-download_modal__not_now_skip {
+    color: var(--text);
+  }
+}
+
+@keyframes p-download_item--highlighter {
+  0% {
+    background: transparent;
+  }
+
+  10% {
+    background: var(--hl);
+  }
+
+  to {
+    background: transparent;
+  }
+}

@@ -1,0 +1,120 @@
+#mtslack {
+  .c-fullscreen_modal__breadcrumb_line {
+    background: var(--secondBg);
+  }
+
+  .c-fullscreen_modal__breadcrumb_circle_icon {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .c-fullscreen_modal__breadcrumb_text {
+    color: var(--text);
+  }
+
+  .c-fullscreen_modal__title--small {
+    color: var(--fg);
+  }
+
+  .c-fullscreen_modal__breadcrumb_animated_step {
+    background: var(--primary);
+  }
+
+  .c-fullscreen_modal__header {
+    background: var(--secondBg);
+    box-shadow: 0 1px 4px var(--active);
+    color: var(--fg);
+  }
+
+  .c-fullscreen_modal__content {
+    background-color: var(--bg);
+  }
+
+  body:not(.p-client_desktop--ia-top-nav) .c-fullscreen_modal__content--with_frameless_padding {
+    &:before {
+      background-color: var(--bg);
+      box-shadow: 0 1px 0 0 var(--secondBg);
+    }
+  }
+
+  .c-fullscreen_modal__back,
+  .c-fullscreen_modal__close {
+    color: var(--text);
+  }
+
+  .c-fullscreen_modal__back:hover,
+  .c-fullscreen_modal__close:hover {
+    background-color: var(--accentT);
+    color: var(--selectFg2);
+  }
+
+  .c-fullscreen_modal__back:active,
+  .c-fullscreen_modal__close:active {
+    background-color: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .c-fullscreen_modal__back--with_header:active,
+  .c-fullscreen_modal__close--with_header:active {
+    color: var(--selectFg2);
+  }
+
+  .c-fullscreen_modal__cancel:focus,
+  .c-fullscreen_modal__go:focus,
+  .c-fullscreen_modal__secondary:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .c-fullscreen_modal__header_image_wrapper {
+    &:after {
+      border: 1px solid var(--border);
+    }
+  }
+
+  .c-fullscreen_modal__body {
+    color: var(--fg);
+
+    &::-webkit-scrollbar-thumb {
+      color: var(--accent);
+    }
+
+    &::-webkit-scrollbar-track {
+      color: var(--bg);
+      background: var(--secondBg);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    &::-webkit-scrollbar-corner {
+      background: var(--bg);
+    }
+  }
+
+  .c-fullscreen_modal__content {
+    background: var(--bg);
+
+    .p-download-illo {
+      [fill='#4A154B'] {
+        fill: var(--accent) !important;
+      }
+    }
+  }
+
+  .c-fullscreen_modal__content--with_footer {
+    .c-fullscreen_modal__footer {
+      background-color: var(--secondBg);
+    }
+  }
+}
+
+@keyframes c-fullscreen_modal_breadcrumb_header--color_fade {
+  0% {
+    color: var(--text);
+  }
+
+  to {
+    color: var(--primary);
+  }
+}

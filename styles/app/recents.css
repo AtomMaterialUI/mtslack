@@ -1,0 +1,82 @@
+#mtslack {
+  .p-recent_page {
+    background: var(--bg);
+  }
+
+  .p-recent_page__empty {
+    background: var(--bg);
+  }
+
+  .p-recent_page__item {
+    background: var(--bg);
+
+    &:hover {
+      background: var(--hl);
+    }
+  }
+
+  .p-recent_page__item--active {
+    background: var(--active);
+
+    &:hover {
+      background: var(--tree);
+    }
+  }
+
+  .p-recent_page__empty__lightbulb {
+    color: var(--yellow);
+  }
+
+  .p-recent_page__timestamp {
+    color: var(--text);
+  }
+
+  .p-recent_page__conversation__sender {
+    color: var(--text);
+  }
+
+  .p-recent_page__date_divider {
+    background: var(--bg);
+  }
+
+  .p-recent_page__loading {
+    background: var(--bg);
+  }
+
+  .p-recent_page__new {
+    color: var(--text);
+
+    &:hover {
+      box-shadow: 0 1px 0 0 var(--primary), 0 4px 12px -2px var(--primaryT);
+    }
+  }
+
+  .p-recent_page__list {
+    background: var(--bg);
+  }
+
+  .p-recent_page__divider {
+    background: var(--secondBg);
+  }
+
+  .p-recent_page__new__prefix {
+    color: var(--text);
+  }
+
+  .p-recent_page__item--focus,
+  .p-recent_page__item:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-recent_page__message {
+    color: var(--text);
+  }
+
+  .p-recent_page__item--unread .p-recent_page__message {
+    color: var(--fg);
+  }
+
+  .p-recent_page__empty__text {
+    color: var(--text);
+  }
+}

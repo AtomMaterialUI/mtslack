@@ -1,0 +1,45 @@
+#mtslack {
+  .p-quick_switcher__input {
+    border-bottom: 1px solid var(--button);
+
+    &:focus {
+      border-bottom: 1px solid var(--primary);
+    }
+  }
+
+  .p-quick_switcher__searcher_result--selected {
+    background-color: var(--accent);
+  }
+
+  .p-quick_switcher__show_deactivated {
+    color: var(--disabled);
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .p-quick_switcher .c-dialog__footer {
+    background-color: var(--secondBg);
+  }
+
+  .p-quip_deleted_state {
+    color: var(--disabled);
+  }
+
+  .p-quip_deleted_state__icon {
+    color: var(--disabled);
+  }
+
+  .p-quip_edit_link_modal__input_section_title__container__image__icon--chevron-down {
+    border-left: 1px solid var(--active);
+
+    &:after {
+      border-left: 1px solid var(--active);
+    }
+  }
+
+  .p-quip_edit_link_modal__input_section_title__container__image__icon {
+    color: var(--text);
+  }
+}

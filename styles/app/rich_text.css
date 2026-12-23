@@ -1,0 +1,27 @@
+#mtslack {
+  .p-rich_text_block {
+    .c-mrkdwn__pre {
+      &[data-border='1'] {
+        &:before {
+          background-color: var(--secondBg);
+        }
+      }
+    }
+  }
+
+  .sk-client-theme--dark .p-rich_text_block .c-mrkdwn__pre[data-border='1']:before {
+    background-color: var(--active);
+  }
+
+  .p-rich_text_list {
+    &[data-border='1'] {
+      &:before {
+        background-color: var(--active);
+      }
+    }
+  }
+
+  .sk-client-theme--dark .p-rich_text_list[data-border='1']:before {
+    background-color: var(--active);
+  }
+}

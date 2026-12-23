@@ -1,0 +1,99 @@
+#mtslack {
+  .p-message_attachment_tableau_dashboard__icon_container {
+    background: var(--bg);
+  }
+
+  .p-open_in_new_window_button.p-open_in_new_window_button--pulse {
+    background-color: var(--accentT);
+    color: var(--selectFg2);
+
+    &:active,
+    &:hover {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    &:not(:focus):after {
+      box-shadow: 0 0 0 6px var(--accentT);
+    }
+  }
+
+  .p-message_attachment_list_record_container {
+    background-color: var(--bg);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 #00000014;
+
+    &:hover .p-message_attachment_list_record__add_comment {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px #00000014;
+    }
+  }
+
+  .p-message_attachment_list_record_header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .p-message_attachment_list_record__list_action,
+  .p-message_attachment_list_record__list_title {
+    color: var(--text);
+  }
+
+  .p-message_attachment_list_record__list_link {
+    &:focus,
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .p-message_attachment_list_record__field_label {
+    color: var(--text);
+  }
+
+  .p-message_attachment_list_record__field_value .c-timestamp__label {
+    color: var(--fg);
+  }
+
+  .p-message_attachment_list_record__fields_container:after {
+    background: linear-gradient(180deg, var(--bg), var(--bg));
+  }
+
+  .p-message_attachment_list_record_header .p-list_icon {
+    color: var(--text);
+  }
+
+  .p-message_attachment_list_view_container {
+    background-color: var(--bg);
+    box-shadow: 0 0 0 1px var(--primary),
+    0 1px 3px 0 var(--primaryT);
+  }
+
+  .p-message_attachment_list_view__list_action,
+  .p-message_attachment_list_view__list_title {
+    color: var(--text);
+  }
+
+  .p-message_attachment_list_view__list_link {
+    &:focus,
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  .p-message_attachment_huddle_link__container {
+    border: 1px solid var(--active);
+  }
+
+  .p-message_attachment_huddle_link__body {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-message_attachment_huddle_link__footer {
+    background-color: var(--contrast);
+  }
+
+  .p-message_attachment_huddle_link__body_channel_description,
+  .p-message_attachment_huddle_link__footer_text {
+    color: var(--text);
+  }
+}

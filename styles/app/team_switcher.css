@@ -1,0 +1,36 @@
+#mtslack {
+  .p-team_switcher_popover__container {
+    background: var(--bg);
+  }
+
+  .p-team_switcher_popover__reorder_row {
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .p-team_switcher_popover__more_actions {
+    color: var(--fg);
+  }
+
+  .p-team_switcher_popover__reorder_handle_container {
+    color: var(--text);
+  }
+
+  .p-team_switcher_popover__reorder_handle_container:focus {
+    box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
+  }
+
+  .p-team_switcher_popover__divider {
+    border-bottom: 1px solid var(--active);
+  }
+
+  .p-team_switcher_popover__link,
+  .p-team_switcher_popover__link:active,
+  .p-team_switcher_popover__link:focus,
+  .p-team_switcher_popover__link:hover {
+    color: var(--selectFg2);
+  }
+
+  .p-team_switcher_popover__divider {
+    background-color: var(--border);
+  }
+}

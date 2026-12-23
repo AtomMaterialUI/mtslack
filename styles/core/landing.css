@@ -1,0 +1,39 @@
+#mtslack {
+  .mtslack {
+    color: var(--fg);
+
+    nav.top.persistent,
+    nav.top.with_color {
+      background: var(--secondBg);
+    }
+
+    [lang] & {
+      font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif) !important;
+    }
+
+    .p-ssb_landing {
+      color: var(--fg);
+    }
+
+    #page_contents > *,
+    .p-ssb_landing__header {
+      font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+    }
+
+    .c-button--primary:link,
+    .c-button--primary:visited {
+      background: var(--accent);
+      color: var(--selectFg2);
+    }
+
+    .card {
+      background-color: var(--secondBg);
+      border-color: var(--hl);
+      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        box-shadow: 0 0 0 1px var(--primary), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+}

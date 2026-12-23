@@ -1,0 +1,47 @@
+#mtslack {
+  .p-client_desktop--ia-top-nav {
+    .c-keyboard_key,
+    .c-keyboard_key--dark {
+      background: var(--button);
+      color: var(--fg);
+      border: 1px solid var(--active);
+      box-shadow: 0 1px 0 var(--active);
+    }
+
+    .c-keyboard_key__tooltip_text {
+      color: var(--text);
+    }
+
+    .p-file_viewer__header {
+      border-bottom: 1px solid var(--hl);
+    }
+  }
+
+  .p-keyboard_shortcuts_list__subtitle {
+    color: var(--text);
+  }
+
+  .c-keyboard_key {
+    background: var(--button);
+    color: var(--fg);
+    --saf-0: $fg;
+  }
+
+  .c-keyboard_key--dark {
+    background: var(--button);
+    color: var(--fg);
+  }
+
+  .c-keyboard_key__tooltip {
+    background: var(--notif);
+    color: var(--fg);
+  }
+
+  .c-keyboard_keys--title {
+    color: var(--fg);
+  }
+
+  .c-keyboard_key__tooltip_text {
+    color: var(--text);
+  }
+}

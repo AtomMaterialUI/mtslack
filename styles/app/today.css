@@ -1,0 +1,141 @@
+#mtslack {
+  .p-today_huddles_happening_item_container {
+    background-color: var(--secondBg);
+    box-shadow: 0 0 0 1px var(--border);
+
+    &:hover {
+      background-color: var(--hl);
+    }
+
+    .p-today_huddles_happening_item__icon {
+      color: var(--fg);
+    }
+
+    .p-today_huddles_happening_item__name {
+      color: var(--fg);
+    }
+  }
+
+  .p-today_event_icon {
+    color: var(--text);
+
+    &.p-today_event_icon--live {
+      background-color: var(--accentT);
+      color: var(--selectFg2);
+    }
+
+    &.p-today_event_icon--huddle {
+      background-color: var(--tree);
+      color: var(--fg);
+    }
+  }
+
+  .p-today_members_copy {
+    color: var(--fg);
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .p-today_event_join_button {
+    background-color: var(--button);
+    border: 1px solid var(--button);
+
+    &.p-today_event_join_button--huddle {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-today_event_item {
+    box-shadow: 0 1px 0 0 var(--border);
+
+    &.p-today_event_item--live {
+      background-color: var(--accent);
+    }
+
+    &.p-today_event_item--huddle-live {
+      background-color: var(--accent);
+    }
+
+    &.p-today_event_item--focus,
+    &:hover {
+      background-color: var(--tree);
+    }
+
+    .p-today_event_item__facepile {
+      .p-today_event_item__facepile_avatar span {
+        border: 2px solid var(--fg);
+      }
+
+      .c-avatar:last-child .c-avatar__additional_overlay {
+        background-color: unset;
+        color: var(--text);
+      }
+    }
+  }
+
+  .p-today_event_item__title_container {
+    color: var(--fg);
+  }
+
+  .p-today_event_item__open_calendar_link {
+    color: var(--text);
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+  }
+
+  .p-today_event_item__open_calendar_icon {
+    color: var(--text);
+  }
+
+  .p-today_event_item__time_ago.p-today_event_item--huddle_time_ago {
+    color: var(--disabled);
+  }
+
+  .p-today_event_item__time {
+    color: var(--text);
+  }
+
+  .p-today_event_item__start_time_info {
+    font-family: var(--fontFamily, Slack-Lato, 'CircularPro', appleLogo, sans-serif);
+
+    &.p-today_event_item__start_time_info--huddle {
+      color: var(--fg);
+    }
+
+    &.p-today_event_item__start_time_info_meeting_provider--non-huddle {
+      color: var(--disabled);
+    }
+  }
+
+  .p-today_event_item__join_button {
+    background-color: var(--button);
+    border: 1px solid var(--button);
+
+    &.p-today_event_item__join_button--huddle {
+      background-color: var(--accent);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-today_event_item__add_huddle_link {
+    border: 1px solid var(--bg);
+    background-color: var(--bg);
+    color: var(--fg);
+
+    &:active,
+    &:focus,
+    &:hover {
+      background-color: var(--tree);
+      color: var(--selectFg2);
+    }
+  }
+
+  .p-today_event_list__title {
+    box-shadow: 0 1px 0 0 var(--border);
+  }
+
+  .p-today_page_container .p-today_page_agenda {
+    .p-today_page_agenda__event_list {
+      box-shadow: 0 0 0 1px var(--border);
+    }
+  }
+}

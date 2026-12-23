@@ -1,0 +1,35 @@
+#mtslack {
+  .p-tasks_page_controls {
+    color: var(--text);
+  }
+
+  .p-tasks_page_controls__content_action_container {
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  .p-tasks_page_controls__content--total {
+    color: var(--text);
+  }
+
+  .p-tasks_page__title_icon {
+    color: var(--accent);
+  }
+
+  .p-tasks_page__board_channel {
+    color: var(--text);
+  }
+
+  .p-tasks_flexpane__table {
+    border-top: 1px solid var(--active);
+  }
+
+  .p-tasks_page_controls__list_button_selected {
+    background-color: var(--button);
+
+    &:hover {
+      background-color: var(--hl);
+    }
+  }
+}

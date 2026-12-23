@@ -1,0 +1,27 @@
+#mtslack {
+  .p-huddle_readiness_checker__label--default_color {
+    color: var(--fg);
+  }
+
+  .p-huddle_readiness_checker__container {
+    &.pending {
+      color: var(--fg);
+    }
+
+    &.running {
+      color: var(--accent);
+    }
+
+    &.success {
+      color: var(--green);
+    }
+
+    &.failed {
+      color: var(--red2);
+    }
+  }
+
+  .p-huddle_readiness_checker__container--title {
+    color: var(--primary);
+  }
+}

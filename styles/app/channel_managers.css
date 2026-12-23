@@ -1,0 +1,66 @@
+#mtslack {
+  .p-channel_managers_modal__list_item {
+    background: var(--bg);
+
+    &:hover {
+      background: var(--tree);
+    }
+  }
+
+  .p-channel_managers_modal__list_item--focused {
+    background: var(--active);
+    position: relative;
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--accent);
+      border-radius: 6px;
+    }
+  }
+
+  .p-channel_managers_modal__add_member_list_item--disabled {
+    color: var(--disabled);
+  }
+
+  .p-channel_managers_modal__add_member_list_item__icon {
+    background: var(--excluded);
+    color: var(--primary);
+  }
+
+  .p-channel_managers_modal__add_member_list_item__icon--disabled {
+    background: var(--excluded);
+    color: var(--disabled);
+  }
+
+  .p-channel_manager_field__member {
+    color: var(--accentT);
+
+    &:focus,
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 var(--accentT);
+  }
+
+  40% {
+    box-shadow: 0 0 16px var(--accentT);
+  }
+
+  80% {
+    box-shadow: 0 0 36px transparent;
+  }
+
+  to {
+    box-shadow: 0 0 36px transparent;
+  }
+}

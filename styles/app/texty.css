@@ -1,0 +1,338 @@
+#mtslack {
+  .c-texty_input {
+    border: 1px solid var(--button);
+    background: var(--contrast);
+  }
+
+  .c-texty_input {
+    &.focus {
+      border-color: var(--primary);
+
+      .c-texty_input__button {
+        color: var(--fg);
+      }
+    }
+
+    &.c-texty_input--use_focus_ring.focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &.c-texty_input--double_decker.focus:after,
+    &.c-texty_input--expanded.focus:after {
+      background-color: var(--primary);
+    }
+
+    code {
+      color: var(--accent2);
+    }
+  }
+
+  .c-texty_autocomplete {
+    background: var(--contrast);
+  }
+
+  .c-texty_autocomplete--nightshade_elevation {
+    background: var(--hl);
+  }
+
+  .c-texty_autocomplete__result_context {
+    color: var(--text);
+  }
+
+  .c-texty_autocomplete__help {
+    background: var(--secondBg);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .c-texty_autocomplete__result {
+    .c-team_icon {
+      border: 1px solid var(--active);
+    }
+  }
+
+  .c-texty_autocomplete__result_highlight {
+    background: var(--hl);
+    color: var(--primary);
+  }
+
+  .c-texty_autocomplete__result_highlight--selected {
+    background: var(--accent);
+    color: var(--selectFg2);
+  }
+
+  .c-texty_autocomplete--emoji {
+    .c-texty_autocomplete__result--selected {
+      background: var(--selectBg);
+      color: var(--selectFg2);
+
+      .c-texty_autocomplete__result_highlight {
+        background: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+  }
+
+  .c-texty_autocomplete--commands .c-texty_autocomplete__result--selected,
+  .c-texty_autocomplete--emoji .c-texty_autocomplete__result--selected,
+  .c-texty_autocomplete__result--selected {
+    background: var(--selectBg);
+    color: var(--selectFg2);
+  }
+
+  .c-texty_autocomplete--commands {
+    .c-texty_autocomplete__result {
+      &:not(.c-texty_autocomplete__result--selected) .c-texty_autocomplete__result_description {
+        color: var(--text);
+      }
+    }
+
+    .c-texty_autocomplete__result_icon {
+      background: var(--excluded);
+    }
+
+    .c-texty_autocomplete__result--selected .c-texty_autocomplete__result_icon {
+      background: var(--accent);
+    }
+
+    .c-texty_autocomplete__group {
+      background: var(--bg);
+      color: var(--fg);
+    }
+  }
+
+  .c-icon_button {
+    &.c-texty_input__button {
+      background: var(--button);
+      color: var(--text);
+    }
+
+    &.c-texty_input__button--send {
+      background: var(--accentT);
+      color: var(--selectFg2);
+
+      &:hover {
+        color: var(--selectFg2);
+        background: var(--accent);
+      }
+
+      &.c-texty_input__button--disabled {
+        background: var(--button);
+        color: var(--disabled);
+      }
+    }
+  }
+
+  .sk-client-scheme--purple .c-icon_button.c-texty_input__button--send {
+    background: var(--accentT);
+
+    &:hover {
+      background: var(--accent);
+    }
+
+    &.c-texty_input__button--disabled {
+      background: var(--button);
+      color: var(--disabled);
+    }
+  }
+
+  .c-texty_workflow_token {
+    > button {
+      background: var(--accentT);
+      border: solid 1px var(--accentT);
+
+      &:hover {
+        background: var(--accent);
+      }
+    }
+
+    &.is-missing {
+      > button {
+        color: var(--red);
+        background: var(--button);
+        border: 1px solid var(--button);
+
+        &:hover {
+          background: var(--active);
+          border: 1px solid var(--active);
+        }
+      }
+    }
+
+    .c-texty_workflow_token__property {
+      border-left: solid 1px var(--accentT);
+      color: var(--fg);
+    }
+  }
+
+  .c-texty_input__container--use_focus_ring {
+    .c-texty_input.focus {
+      box-shadow: 0 0 0 1px var(--primary),
+      0 0 0 5px var(--primaryT);
+
+      &:-moz-placeholder,
+      &:-ms-input-placeholder,
+      &::-moz-placeholder,
+      &::-webkit-input-placeholder {
+        color: var(--disabled);
+      }
+    }
+
+    &.c-texty_input__container--invalid .c-texty_input.focus {
+      box-shadow: 0 0 0 1px var(--red),
+      0 0 0 5px var(--red);
+    }
+  }
+
+  .c-texty_input_unstyled {
+    .c-texty_workflow_token {
+      > button {
+        background: var(--button);
+        color: var(--fg);
+        border: 1px solid var(--button);
+
+        &:hover {
+          background: var(--hl);
+          color: var(--selectFg2);
+        }
+      }
+
+      &.is-missing {
+        > button {
+          color: var(--red2);
+          background: var(--button);
+          border: 1px solid var(--button);
+
+          &:hover {
+            cursor: text;
+            background: var(--hl);
+            border: 1px solid var(--hl);
+          }
+        }
+
+        .c-texty_workflow_token__content {
+          color: var(--red2);
+          background: var(--button);
+
+          &:hover {
+            background: var(--hl);
+          }
+        }
+      }
+
+      .c-texty_workflow_token__property {
+        border-left: 1px solid var(--accent);
+        color: var(--text);
+      }
+
+      .c-texty_workflow_token__content {
+        background: var(--accentT);
+        color: var(--fg);
+
+        &:hover {
+          background: var(--accent);
+          color: var(--selectFg2);
+        }
+      }
+
+      &.is-not-clickable {
+        .c-texty_workflow_token__content:hover {
+          color: var(--selectFg2);
+          background: var(--accent);
+        }
+      }
+    }
+  }
+
+  .sk-client-theme--dark .c-texty_input_unstyled__container .ql-editor blockquote:before {
+    background: var(--secondBg);
+  }
+
+  .c-texty_input_unstyled__container .ql-editor {
+    ol[class*='ql-border-']:before,
+    ul[class*='ql-border-']:before {
+      background-color: var(--active);
+    }
+  }
+
+  .sk-client-theme--dark .c-texty_input_unstyled__container .ql-editor {
+    ol[class*='ql-border-']:before,
+    ul[class*='ql-border-']:before {
+      background-color: var(--active);
+    }
+  }
+
+  .c-texty_input__container--sticky_composer {
+    .c-texty_input.focus .ql-bp-texty_sticky_formatting_baruttons,
+    .c-texty_input.focus ~ .c-texty_buttons,
+    .c-texty_input.focus ~ .p-texty_sticky_formatting_bar {
+      background: var(--contrast);
+    }
+  }
+
+  .p-texty_sticky_formatting_bar {
+    border-color: var(--secondBg);
+  }
+
+  .c-texty_input_unstyled__warning {
+    background: var(--red);
+    color: var(--selectFg2);
+  }
+
+  .p-emoji_picker__group_tab_dot,
+  .c-texty_input__button_badge {
+    background: var(--accent);
+    border-color: var(--bg);
+  }
+
+  .c-texty_input .c-texty_workflow_token {
+    .c-texty_workflow_token__content {
+      background: var(--accentT);
+      color: var(--fg);
+
+      &:hover {
+        background: var(--accent);
+        color: var(--selectFg2);
+      }
+    }
+
+    .c-texty_workflow_token__property {
+      border-left: solid 1px var(--accent);
+      color: var(--text);
+    }
+
+    &.is-missing .c-texty_workflow_token__content {
+      color: var(--red);
+      background: var(--excluded);
+
+      &:hover {
+        background: var(--excluded);
+      }
+    }
+
+    &.is-not-clickable {
+      .c-texty_workflow_token__content:hover {
+        color: var(--selectFg2);
+        background: var(--accent);
+      }
+    }
+  }
+
+  .c-icon_button.c-texty_input__button--schedule_send.c-texty_input__button--disabled {
+    color: var(--disabled);
+  }
+
+  .c-texty_buttons--overflow {
+    background: var(--button);
+    box-shadow: 0 0 0 1px var(--border),
+    0 1px 3px 0 var(--overlay);
+  }
+}

@@ -1,0 +1,162 @@
+#mtslack {
+  .bordered {
+    border: 1px solid var(--border) !important;
+  }
+
+  .border_top {
+    border-top: 1px solid var(--border) !important;
+  }
+
+  .border_right {
+    border-right: 1px solid var(--border) !important;
+  }
+
+  .border_bottom {
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  .border_left {
+    border-left: 1px solid var(--border) !important;
+  }
+
+  .top_border {
+    border-top: 1px solid var(--border) !important;
+  }
+
+  .right_border {
+    border-right: 1px solid var(--border) !important;
+  }
+
+  .bottom_border {
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  .left_border {
+    border-left: 1px solid var(--border) !important;
+  }
+
+  .bullet {
+    color: var(--primary);
+  }
+
+  .muted,
+  a.muted {
+    color: var(--disabled);
+  }
+
+  .muted {
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  a.muted {
+    &:focus,
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  .badge,
+  .label,
+  a.badge,
+  a.label {
+    background: var(--accent);
+    color: var(--fg);
+  }
+
+  .badge,
+  .label {
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  a.badge,
+  a.label {
+    &:focus,
+    &:hover {
+      color: var(--selectFg2);
+    }
+  }
+
+  .btn_link {
+    color: var(--accent);
+  }
+
+  .table,
+  .table-bordered {
+    background: var(--bg);
+
+    td,
+    th {
+      border-color: var(--border);
+    }
+  }
+
+  .table-striped tr:nth-child(odd) {
+    td,
+    th {
+      background: var(--contrast);
+    }
+  }
+
+  .table-hover tr:hover {
+    td,
+    th {
+      background: var(--active);
+    }
+  }
+
+  .uneditable-input,
+  .uneditable-textarea {
+    color: var(--disabled);
+    background: var(--button);
+    border: var(--button);
+
+    &:focus {
+      border-color: var(--active);
+      border-width: 2px;
+    }
+  }
+
+  .sk_highlight {
+    color: var(--selectFg2);
+  }
+
+  .sk_highlight_bg {
+    background: var(--hl);
+  }
+
+  .sk_highlight_hover {
+    color: var(--primary);
+  }
+
+  .sk_highlight_hover_bg {
+    background-color: var(--selectBg);
+  }
+
+  .sk_highlight_accent {
+    color: var(--accent);
+  }
+
+  .sk_highlight_accent_bg {
+    background-color: var(--selectBg);
+  }
+
+  .sk_secondary_highlight {
+    color: var(--selectFg2);
+  }
+
+  .sk_secondary_highlight_bg {
+    background-color: var(--hl);
+  }
+
+  .sk_foreground_high_solid,
+  .sk_light_gray,
+  .sk_light_grey {
+    color: var(--text);
+  }
+}
