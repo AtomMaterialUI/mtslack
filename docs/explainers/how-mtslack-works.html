@@ -251,6 +251,7 @@ and throws, with the file and line of code.</div>
 <ul>
   <li><b>Log it.</b> <code>console.log</code>, <code>console.warn</code> and uncaught errors from <code>includes/</code> appear in the <code>npm run dev</code> terminal. Slack's own messages are left out.</li>
   <li><b>Make it visible.</b> Temporarily add <code>document.body.style.outline = '4px solid red'</code> where you want to know the code ran.</li>
+  <li><b>Find unthemed areas.</b> Open a screen in Slack and press Enter in the <code>npm run dev</code> terminal: it lists the colors that don't come from the theme, with the classes using them (<a href="../../scripts/coverage.ts">coverage.ts</a>).</li>
   <li><b>Use <code>npm run verify</code>.</b> It prints page errors raised during its checks and saves screenshots in <code>.verify/</code>.</li>
   <li><b>Read the built script.</b> <code>dist/plugins.js</code> is not minified.</li>
   <li><b>Find selectors.</b> Open <code>app.slack.com/client</code> in a normal browser and use its DevTools. The page should be close to the desktop app's, but the two have not been compared.</li>

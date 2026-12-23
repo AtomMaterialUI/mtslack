@@ -1,6 +1,6 @@
 /**
  * Starts Slack with the tweaks, then reloads it with every change to the plugins, styles or themes.
- * Prints what mtslack's code logs and throws in Slack.
+ * Prints what mtslack's code logs and throws in Slack, and on Enter the off-theme colors on screen.
  *
  *   npm run dev
  *
@@ -15,6 +15,7 @@ import { buildSource } from '../lib/injector.ts';
 import { launch } from '../lib/launcher.ts';
 import { getRootName } from '../lib/utils.ts';
 import { formatEvent } from './console.ts';
+import { formatCoverage, measureCoverage } from './coverage.ts';
 
 const root = getRootName();
 const windows = new Map<Send, string>();
@@ -52,6 +53,27 @@ launch(
     if (line) console.log(line);
   }
 );
+
+const report = async () => {
+  for (const send of windows.keys()) {
+    try {
+      const { result, exceptionDetails } = await send('Runtime.evaluate', {
+        expression: `(${measureCoverage})()`,
+        returnByValue: true,
+      });
+      if (exceptionDetails) {
+        console.error(`No report: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
+      } else {
+        console.log(`\n${formatCoverage(result.value)}\n`);
+      }
+    } catch {
+      windows.delete(send); // The window was closed
+    }
+  }
+};
+
+process.stdin.on('data', report);
+console.log('Press Enter to list the off-theme colors of the screen open in Slack.');
 
 const builder = spawn(process.execPath, [path.join(root, 'scripts/build.ts'), '--watch'], { stdio: 'inherit' });
 process.on('exit', () => builder.kill());

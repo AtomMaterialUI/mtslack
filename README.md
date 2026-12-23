@@ -188,6 +188,7 @@ Run `npm install`, then `npm run dev`: it starts Slack with your tweaks and relo
 plugins, styles or themes. Close any other `mtslack` window first. Changes to the launcher need a restart.
 
 DevTools cannot be opened in this window, so `npm run dev` prints what `mtslack` code logs and throws in your terminal.
+Press Enter there to list the backgrounds, texts and borders of the screen open in Slack that do not use a theme color.
 
 To build without starting Slack, run `npm run build`, or `npm run watch` to rebuild on every change.
 
