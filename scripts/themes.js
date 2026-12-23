@@ -1,11 +1,8 @@
-import fs from 'fs';
+/**
+ * Turns themes.yml into the CSS variables of each theme, keyed by theme id
+ */
+import fs from 'node:fs';
 import yaml from 'js-yaml';
-import path from 'path';
-import { getDirName } from './utils.js';
-
-const themesYml = fs.readFileSync(path.resolve(getDirName(), './themes.yml'), { flag: 'r' });
-const allThemes = yaml.load(themesYml);
-const themes = [...allThemes.material, ...allThemes.other];
 
 const toTheme = (theme) => {
   return {
@@ -50,12 +47,7 @@ const toTheme = (theme) => {
   };
 };
 
-let currentTheme = toTheme(themes[0]);
-
 const generateCSS = (theme) => {
-  if (!theme) {
-    return;
-  }
   return `
 :root {
   /* Modify these to change your theme colors: */
@@ -99,33 +91,9 @@ const generateCSS = (theme) => {
 `;
 };
 
-const changeTheme = (themeName) => {
-  const rawTheme = themes.find((theme) => theme.className === themeName);
-  if (!rawTheme) {
-    currentTheme = null;
-  } else {
-    currentTheme = toTheme(rawTheme);
-  }
+export const buildThemes = (file) => {
+  const { material, other } = yaml.load(fs.readFileSync(file, 'utf-8'));
+  return Object.fromEntries(
+    [...material, ...other].filter(Boolean).map((theme) => [theme.className, generateCSS(toTheme(theme))])
+  );
 };
-
-export default {
-  currentTheme,
-  changeTheme,
-  getCurrentTheme() {
-    return currentTheme;
-  },
-  getThemeCSS() {
-    return generateCSS(currentTheme);
-  },
-  getThemesCSS() {
-    return themes.reduce((acc, item) => {
-      if (!item) {
-        return acc;
-      }
-      acc[item.className] = generateCSS(toTheme(item));
-      return acc;
-    }, {});
-  },
-};
-
-changeTheme();

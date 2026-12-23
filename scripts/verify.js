@@ -56,9 +56,10 @@ async function pageChecks() {
     });
   };
 
-  await check('stylesheet applied', () =>
-    document.adoptedStyleSheets.some((sheet) => sheet.cssRules.length > 1000)
-  );
+  await check('stylesheet applied', () => {
+    const count = (rules) => [...rules].reduce((total, rule) => total + 1 + count(rule.cssRules ?? []), 0);
+    return document.adoptedStyleSheets.some((sheet) => count(sheet.cssRules) > 1000);
+  });
   await check('default theme applied', () => bodyHas('mtslack--oceanic') && rootVar('--bg') === '#263238');
 
   const plugins = [
