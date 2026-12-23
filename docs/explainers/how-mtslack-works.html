@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How mtslack works</title>
+<style>
+  :root { --bg:#1e272c; --card:#263238; --line:#37474f; --fg:#cfd8dc; --dim:#90a4ae; --accent:#4db6ac;
+          --launch:#82aaff; --build:#ffcb6b; --page:#c3e88d; --warn:#f78c6c; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 -apple-system, BlinkMacSystemFont, sans-serif;
+         display:grid; grid-template-columns:220px minmax(0,1fr); }
+  nav { position:sticky; top:0; height:100vh; padding:24px 16px; border-right:1px solid var(--line); overflow:auto; }
+  nav a { display:block; color:var(--dim); text-decoration:none; padding:4px 8px; border-radius:6px; }
+  nav a:hover { color:var(--fg); background:var(--card); }
+  main { max-width:920px; padding:32px 40px 120px; }
+  h1 { margin:0 0 4px; font-size:30px; }
+  h2 { margin:56px 0 12px; font-size:22px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { margin:24px 0 8px; font-size:16px; color:var(--accent); }
+  a { color:var(--accent); }
+  code { font:13px ui-monospace, Menlo, monospace; background:#11181c; padding:1px 5px; border-radius:4px; }
+  pre { background:#11181c; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow:auto; }
+  pre code { background:none; padding:0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; }
+  .aha { border-left:4px solid var(--accent); background:var(--card); padding:12px 16px; border-radius:0 8px 8px 0; margin:16px 0; }
+  .warn { border-left-color:var(--warn); }
+  .flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:16px 0; }
+  .box { flex:1; min-width:170px; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--c, var(--accent));
+         border-radius:8px; padding:10px 12px; }
+  .box b { display:block; color:var(--c, var(--accent)); }
+  .box small { color:var(--dim); display:block; line-height:1.45; }
+  .arrow { align-self:center; color:var(--dim); font-size:20px; }
+  .tag { font-size:12px; padding:1px 8px; border-radius:10px; border:1px solid currentColor; white-space:nowrap; }
+  .l { color:var(--launch); } .b { color:var(--build); } .p { color:var(--page); }
+  .stepper { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .dots { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  button { font:inherit; color:var(--fg); background:#11181c; border:1px solid var(--line); border-radius:6px; padding:4px 12px; cursor:pointer; }
+  button.on { background:var(--accent); color:#11181c; border-color:var(--accent); }
+  #stepBody { min-height:200px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  @media (max-width:800px) { body { display:block; } nav { display:none; } main { padding:20px; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#idea">The idea</a>
+  <a href="#map">File map</a>
+  <a href="#boot">What happens on launch</a>
+  <a href="#plugins">Plugins</a>
+  <a href="#styles">Styles &amp; themes</a>
+  <a href="#example">Worked example</a>
+  <a href="#scripts">Scripts</a>
+  <a href="#debug">Debugging</a>
+  <a href="#howto">How to add things</a>
+  <a href="#bugs">Known problems</a>
+</nav>
+<main>
+
+<h1>How mtslack works</h1>
+<p>A map of the project as of the tooling upgrade (version 32.0.0).</p>
+
+<h2 id="idea">The idea in plain English</h2>
+<p>mtslack does not modify Slack. It <b>starts Slack itself</b>, keeps a private phone line open to it, and through that line
+hands Slack a script that adds your colors and buttons. When you quit, nothing is left behind in the app.</p>
+
+<div class="flow">
+  <div class="box" style="--c:var(--build)"><b>1. Build</b><small>Your sources (TypeScript, CSS, YAML) become a few files in <code>dist/</code>.</small></div>
+  <div class="arrow">→</div>
+  <div class="box" style="--c:var(--launch)"><b>2. Launcher (Node)</b><small>Glues those files into one script, starts Slack, sends the script.</small></div>
+  <div class="arrow">→</div>
+  <div class="box" style="--c:var(--page)"><b>3. In Slack</b><small>The script applies CSS and a theme, and adds the toolbar and Tweaks modal.</small></div>
+</div>
+
+<div class="aha"><b>The one thing to remember:</b> there are two worlds. <span class="tag l">launcher</span> code runs in Node, in your
+terminal. <span class="tag p">in Slack</span> code runs inside the Slack web page: it has <code>document</code> but no files and no Node.
+They never call each other. The only thing that crosses over is one big string of JavaScript.</div>
+
+<p>The private phone line is the <b>Chrome DevTools Protocol</b> (CDP) over a <b>debugging pipe</b>. Slack is built on Chrome
+(Electron), so it understands commands such as "run this JavaScript". A pipe, unlike a network port, is only reachable by the process
+that started Slack. Slack refuses this on its normal profile, so mtslack uses its own
+(<code>~/Library/Application Support/mtslack</code>), which is why you signed in once more.
+See <a href="../adr/0001-launch-with-debugging-pipe.md">the decision record</a>.</p>
+
+<h3>Words used in the project</h3>
+<table>
+  <tr><td><b>Tweaks</b></td><td>Everything mtslack changes in Slack.</td></tr>
+  <tr><td><b>Plugin</b></td><td>One feature you can switch on or off.</td></tr>
+  <tr><td><b>Theme</b></td><td>A mtslack color set (not a built-in Slack theme).</td></tr>
+  <tr><td><b>Tweaks modal</b></td><td>The settings dialog, opened by the bolt button.</td></tr>
+  <tr><td><b>Toolbar</b></td><td>The row of plugin buttons in Slack's top bar.</td></tr>
+</table>
+
+<h2 id="map">File map</h2>
+<table>
+  <tr><th>Path</th><th>Runs</th><th>What it does</th></tr>
+  <tr><td><a href="../../main.ts">main.ts</a></td><td><span class="tag l">launcher</span></td><td>The <code>mtslack</code> command: <code>--version</code>, macOS check, build the script, launch.</td></tr>
+  <tr><td><a href="../../lib/launcher.ts">lib/launcher.ts</a></td><td><span class="tag l">launcher</span></td><td>Finds and spawns Slack, watches its windows, injects into each.</td></tr>
+  <tr><td><a href="../../lib/cdp.ts">lib/cdp.ts</a></td><td><span class="tag l">launcher</span></td><td>The protocol: sends and reads JSON messages on the pipe.</td></tr>
+  <tr><td><a href="../../lib/injector.ts">lib/injector.ts</a></td><td><span class="tag l">launcher</span></td><td>Builds the one string that gets injected.</td></tr>
+  <tr><td><a href="../../lib/utils.ts">lib/utils.ts</a></td><td><span class="tag l">launcher</span></td><td>Project paths and <code>package.json</code>.</td></tr>
+  <tr><td><a href="../../includes/index.ts">includes/index.ts</a></td><td><span class="tag p">in Slack</span></td><td>Entry point. Import order = button order.</td></tr>
+  <tr><td><a href="../../includes/runtime.ts">includes/runtime.ts</a></td><td><span class="tag p">in Slack</span></td><td>Applies the stylesheet, themes, colors and fonts.</td></tr>
+  <tr><td><a href="../../includes/plugins.ts">includes/plugins.ts</a></td><td><span class="tag p">in Slack</span></td><td>Plugin registry, settings storage, tooltips, Tweaks modal. The big one.</td></tr>
+  <tr><td><a href="../../includes/base.ts">includes/base.ts</a></td><td><span class="tag p">in Slack</span></td><td><code>PluginBase</code>: toolbar button and shortcut shared by all plugins.</td></tr>
+  <tr><td><code>includes/&lt;name&gt;.ts</code></td><td><span class="tag p">in Slack</span></td><td>One file per plugin. <code>hljs.ts</code> picks the highlight.js languages. <code>sounds.ts</code> is unused.</td></tr>
+  <tr><td><a href="../../styles/index.css">styles/index.css</a></td><td><span class="tag p">in Slack</span></td><td>Imports all the CSS folders (below).</td></tr>
+  <tr><td><a href="../../styles/themes.yml">styles/themes.yml</a></td><td><span class="tag b">build</span></td><td>The colors of each theme.</td></tr>
+  <tr><td><a href="../../scripts/build.ts">scripts/build.ts</a>, <a href="../../scripts/themes.ts">themes.ts</a></td><td><span class="tag b">build</span></td><td>Produce <code>dist/</code>.</td></tr>
+  <tr><td><a href="../../scripts/dev.ts">scripts/dev.ts</a></td><td><span class="tag l">launcher</span></td><td>Live reload while you work.</td></tr>
+  <tr><td><a href="../../scripts/verify.ts">scripts/verify.ts</a></td><td><span class="tag l">launcher</span></td><td>End-to-end check in the real Slack.</td></tr>
+  <tr><td><code>test/</code></td><td>Node</td><td>Fast tests with a fake Slack.</td></tr>
+  <tr><td><code>dist/</code></td><td>generated</td><td>Never edit, not in git. This is all that gets published.</td></tr>
+  <tr><td><code>.github/</code>, <code>biome.json</code>, <code>tsconfig.json</code></td><td>config</td><td>CI, lint and format rules, type check.</td></tr>
+</table>
+
+<h3>What the build produces</h3>
+<div class="flow">
+  <div class="box" style="--c:var(--build)"><b>main.ts + lib/</b><small>→ <code>dist/main.js</code><br>The command. Bundled because Node will not strip TypeScript types inside <code>node_modules</code>.</small></div>
+  <div class="box" style="--c:var(--build)"><b>includes/</b><small>→ <code>dist/plugins.js</code><br>One self-contained script, highlight.js included.</small></div>
+  <div class="box" style="--c:var(--build)"><b>styles/*.css</b><small>→ <code>dist/slack.min.css</code><br>One minified stylesheet, version number filled in.</small></div>
+  <div class="box" style="--c:var(--build)"><b>styles/themes.yml</b><small>→ <code>dist/themes.json</code><br>Theme id → block of CSS variables.</small></div>
+</div>
+
+<h2 id="boot">What happens on launch</h2>
+<div class="stepper">
+  <div class="dots" id="dots"></div>
+  <div id="stepBody"></div>
+  <button id="prev">← Back</button> <button id="next">Next →</button>
+</div>
+
+<h2 id="plugins">Plugins</h2>
+<p>Each plugin is a class extending <code>PluginBase</code> that registers itself at the bottom of its file:</p>
+<pre><code>slackPluginsAPI.plugins.hideAway = new DimPlugin();</code></pre>
+<p>Lifecycle: <code>loadSettings()</code> restores saved values → <code>init()</code> creates the button, shortcut and calls
+<code>apply()</code> → a click calls <code>onToolbarClick()</code> → <code>saveSettings()</code> is written to <code>localStorage</code>
+under <code>slack_plugins&lt;workspace name&gt;</code>.</p>
+
+<table>
+  <tr><th>Plugin (id)</th><th>Ctrl+Alt+</th><th>How it takes effect</th></tr>
+  <tr><td>Next theme (<code>nextTheme</code>)</td><td>T</td><td>sends <code>ThemeChanged</code></td></tr>
+  <tr><td>Accent color (<code>accent</code>)</td><td>A</td><td>sends <code>AccentChanged</code> / <code>AccentReset</code></td></tr>
+  <tr><td>Links color (<code>links</code>)</td><td>L</td><td>sends <code>LinksChanged</code> / <code>LinksReset</code></td></tr>
+  <tr><td>Fonts (<code>fonts</code>)</td><td>F</td><td>sends <code>MainFontChanged</code> / <code>MainFontReset</code></td></tr>
+  <tr><td>Monospace fonts (<code>monofonts</code>)</td><td>M</td><td>sends <code>MonoFontChanged</code> / <code>MonoFontReset</code></td></tr>
+  <tr><td>Click to edit (<code>clickToEdit</code>)</td><td>E</td><td>listens to double clicks and presses Slack's own menu</td></tr>
+  <tr><td>Dim absent people (<code>hideAway</code>)</td><td>D</td><td>class <code>mtslack--dim</code> on <code>body</code></td></tr>
+  <tr><td>Modal overlay (<code>overlay</code>)</td><td>O</td><td>class <code>mtslack--overlay</code></td></tr>
+  <tr><td>Animations (<code>animations</code>)</td><td>A</td><td>class <code>mtslack--animations</code></td></tr>
+  <tr><td>Highlight code (<code>highlight</code>)</td><td>H</td><td>runs highlight.js every second; downloads its color theme from cdnjs</td></tr>
+</table>
+
+<p>Most plugins use one of two techniques:</p>
+<div class="flow">
+  <div class="box" style="--c:var(--page)"><b>Toggle a class</b><small>Plugin adds <code>mtslack--x</code> to <code>body</code>; CSS in <code>styles/custom/</code> does the rest.</small></div>
+  <div class="box" style="--c:var(--page)"><b>Send an event</b><small>Plugin sends e.g. <code>AccentChanged</code>; <code>runtime.ts</code> adds or removes a small <code>&lt;style&gt;</code> tag that overrides CSS variables.</small></div>
+</div>
+
+<h2 id="styles">Styles and themes</h2>
+<div class="aha"><b>Structure and color are separate.</b> The big stylesheet says <i>where</i> each color goes
+(<code>background: var(--bg)</code>). A theme only says <i>what</i> the colors are (<code>--bg: #263238</code>). Switching theme
+swaps the small variable block and leaves the stylesheet alone.</div>
+
+<p>From one entry in <code>themes.yml</code> to the screen:</p>
+<pre><code>themes.yml      oceanic: background: '#263238'
+themes.ts       --bg: #263238;                       (build time)
+runtime.ts      &lt;style id="slackCustomStyle"&gt;        (in Slack)
+styles/*.css    background: var(--bg) !important;</code></pre>
+
+<p>Most rules are written under <code>#mtslack</code>, an id the script puts on the <code>&lt;html&gt;</code> element. Choosing the
+<code>default</code> theme removes the id, so those rules stop applying.</p>
+
+<table>
+  <tr><th>Folder in styles/</th><th>Content</th></tr>
+  <tr><td><code>core/</code></td><td>Fonts, Slack's generic color classes, global rules.</td></tr>
+  <tr><td><code>main/</code></td><td>Reusable controls: buttons, inputs, menus, popovers, icons.</td></tr>
+  <tr><td><code>app/</code></td><td>Slack screens and features, one file each. Unthemed area? Usually look here.</td></tr>
+  <tr><td><code>custom/</code></td><td>mtslack's own things: dim, overlay, animations, the bolt button.</td></tr>
+  <tr><td><code>settings/</code>, <code>workflow/</code>, <code>docs/</code></td><td>Preferences, workflow builder, documents.</td></tr>
+</table>
+
+<h2 id="example">Worked example: "Dim absent people"</h2>
+<p>Following one plugin from source to pixel.</p>
+<div class="flow">
+  <div class="box" style="--c:var(--page)"><b>Click or Ctrl+Alt+D</b><small><code>#mtslack-hideAway</code> button<br><a href="../../includes/base.ts">base.ts</a></small></div>
+  <div class="arrow">→</div>
+  <div class="box" style="--c:var(--page)"><b>toggleHide()</b><small>flips <code>tweakEnabled</code><br><a href="../../includes/dim.ts">dim.ts:27</a></small></div>
+  <div class="arrow">→</div>
+  <div class="box" style="--c:var(--page)"><b>applyDim()</b><small>adds <code>mtslack--dim</code> to <code>body</code>, saves<br><a href="../../includes/dim.ts">dim.ts:35</a></small></div>
+  <div class="arrow">→</div>
+  <div class="box" style="--c:var(--page)"><b>CSS matches</b><small>away rows get <code>opacity: 0.4</code><br><a href="../../styles/custom/dim.css">custom/dim.css</a></small></div>
+</div>
+<pre><code>.mtslack--dim {
+  .p-channel_sidebar__static_list__item:has(.p-channel_sidebar__name--away) {
+    opacity: 0.4;
+  }
+}</code></pre>
+<h3>Try it: make the dimming stronger</h3>
+<ol>
+  <li><code>npm run dev</code>, then turn Dim on.</li>
+  <li>Change <code>0.4</code> to <code>0.15</code> in <code>styles/custom/dim.css</code> and save.</li>
+  <li>The build reruns, the dev script swaps the injected script and reloads Slack. Dim is still on, because the setting was saved.</li>
+</ol>
+<p>Class names starting with <code>p-</code> and <code>c-</code> are mostly <b>Slack's</b>, not ours. When Slack renames one, that tweak
+silently stops working. This is the main way the project ages.</p>
+
+<h2 id="scripts">Scripts</h2>
+<p>Use Node 26 (<code>.nvmrc</code>, for example <code>fnm use</code>). Users need Node 24 or later. Run <code>npm install</code> once.</p>
+<table>
+  <tr><th>Command</th><th>Use it to</th></tr>
+  <tr><td><code>npm run dev</code></td><td><b>Everyday work.</b> Build, start Slack, reload on every change to plugins, styles or themes. Restart it after launcher changes.</td></tr>
+  <tr><td><code>npm start</code></td><td>Build and start Slack, without watching.</td></tr>
+  <tr><td><code>npm run build</code> / <code>watch</code></td><td>Only build <code>dist/</code> (once / continuously).</td></tr>
+  <tr><td><code>npm run lint</code> / <code>format</code></td><td>Check / fix with Biome. Does not cover <code>styles/</code> yet.</td></tr>
+  <tr><td><code>npm run typecheck</code></td><td>TypeScript errors. The build itself does not check types.</td></tr>
+  <tr><td><code>npm test</code></td><td>Build, then the fast tests. No Slack needed.</td></tr>
+  <tr><td><code>npm run verify</code></td><td>Drive the real Slack and compare with <code>scripts/verify-baseline.json</code>. Needs the signed-in mtslack profile and no other mtslack window. Settings are reset during the run and restored after.</td></tr>
+  <tr><td><code>npm run verify -- --update</code></td><td>Accept the current behaviour as the new baseline.</td></tr>
+  <tr><td><code>npm run minor</code> / <code>major</code></td><td><span class="tag" style="color:var(--warn)">publishes</span> Bump the version <b>and publish to npm</b>.</td></tr>
+</table>
+<p>CI (<a href="../../.github/workflows/ci.yml">ci.yml</a>) runs lint, type check and tests on Node 24 and 26, on pushes to
+<code>master</code> and on pull requests. A global <code>mtslack</code> linked to this repo runs <code>dist/main.js</code>, so it
+reflects your last build.</p>
+
+<h2 id="debug">Debugging</h2>
+<div class="aha warn"><b>Do not count on DevTools in this Slack window.</b> Asking Slack to open it over the protocol answers
+<code>Failed to create DevTools window</code>. Also, <code>console.log</code> from in-Slack code does not reach your terminal,
+and an error thrown while the script is injected is silently ignored
+(<a href="../../lib/launcher.ts">launcher.ts:47</a> discards the result). Plan around that.</div>
+
+<h3>First ask: which world is broken?</h3>
+<table>
+  <tr><th>Symptom</th><th>Look at</th></tr>
+  <tr><td>"Slack closed right away"</td><td>Another mtslack window is open. Quit it.</td></tr>
+  <tr><td>"Could not find Slack"</td><td><code>findSlack()</code> in launcher.ts: it checks <code>~/Applications</code> then <code>/Applications</code>.</td></tr>
+  <tr><td>"Could not tweak a Slack window"</td><td>A protocol command failed: launcher side.</td></tr>
+  <tr><td>Slack opens, nothing is themed</td><td>Run <code>npm test</code> (checks the script parses). Then suspect an exception in <code>includes/</code>.</td></tr>
+  <tr><td>Themed, but no toolbar</td><td>Slack probably renamed a container. The plugins wait for <code>.p-workspace-layout</code> or <code>.p-client_workspace</code> (plugins.ts, <code>_initSettings</code>), and buttons go into the headers listed in base.ts:88-101.</td></tr>
+  <tr><td>One area is unthemed</td><td>Slack renamed classes, or there is no rule yet: <code>styles/app/</code>.</td></tr>
+</table>
+
+<h3>Debug the launcher (Node)</h3>
+<p>Ordinary Node debugging. In WebStorm, run <code>npm run build</code>, then right-click <code>main.ts</code> → Debug. Or:</p>
+<pre><code>npm run build &amp;&amp; node --inspect-brk main.ts     # then open chrome://inspect</code></pre>
+
+<h3>Debug code inside Slack</h3>
+<ul>
+  <li><b>Make it visible.</b> Temporarily add <code>document.body.style.outline = '4px solid red'</code> where you want to know the code ran; <code>npm run dev</code> shows it right away.</li>
+  <li><b>Show an error on screen.</b> Wrap the suspect code and write the message into the page:
+<pre><code>try { suspect(); } catch (e) { alert(String(e)); }</code></pre></li>
+  <li><b>Use <code>npm run verify</code>.</b> It prints page errors raised during its checks and saves screenshots in <code>.verify/</code>.</li>
+  <li><b>Read the built script.</b> <code>dist/plugins.js</code> is not minified.</li>
+  <li><b>Find selectors.</b> Open <code>app.slack.com/client</code> in a normal browser and use its DevTools. The page should be close to the desktop app's, but the two have not been compared.</li>
+</ul>
+
+<h3>Debug tests</h3>
+<pre><code>npm run build &amp;&amp; node --test test/launcher.test.ts</code></pre>
+
+<h2 id="howto">How to add things</h2>
+<details>
+  <summary>A theme</summary>
+  <ol>
+    <li>Copy an entry in <code>styles/themes.yml</code> and give it a new <code>className</code>.</li>
+    <li>Add that same id to the <code>this.themes</code> list in <code>includes/themes.ts</code>. The list is maintained by hand; a theme missing from it is never shown.</li>
+  </ol>
+</details>
+<details>
+  <summary>A plugin</summary>
+  <ol>
+    <li>Copy <code>includes/dim.ts</code>; change the class, <code>name</code>, <code>desc</code>, <code>shortcut</code>, <code>icon</code>.</li>
+    <li>Register it at the bottom: <code>slackPluginsAPI.plugins.myName = new MyPlugin();</code></li>
+    <li>Import it in <code>includes/index.ts</code>.</li>
+    <li>If it toggles a class, add the CSS in <code>styles/custom/</code> and import it in <code>custom/index.css</code>.</li>
+  </ol>
+</details>
+<details>
+  <summary>A style fix</summary>
+  <p>Find the Slack class name, edit the matching file in <code>styles/app/</code> (or add one and import it in <code>app/index.css</code>),
+  and use theme variables such as <code>var(--bg)</code> instead of fixed colors.</p>
+</details>
+
+<h2 id="bugs">Known problems</h2>
+<p>These predate the tooling work, which deliberately changed no behaviour.</p>
+<table>
+  <tr><th>Problem</th><th>Cause</th></tr>
+  <tr><td>Click to edit cannot be turned off</td><td><code>removeEventListener</code> gets a new function, not the one that was added; each re-enable adds another listener (clickToEdit.ts).</td></tr>
+  <tr><td>Old theme classes pile up on <code>body</code></td><td>Only <code>mtslack</code> is removed on theme change, not <code>mtslack--&lt;theme&gt;</code> (runtime.ts:53).</td></tr>
+  <tr><td>Ctrl+Alt+A toggles two things</td><td>Accent and Animations both use <code>a</code> (from the code; not tried in Slack).</td></tr>
+  <tr><td>Tooltips show the wrong shortcut</td><td>They say <code>Ctrl-Shift-</code> (plugins.ts:382); the keys are Ctrl+Alt (base.ts:37).</td></tr>
+  <tr><td>Some CSS rules are ignored</td><td>Leftovers from Sass, such as <code>--saf-0: $accent2;</code>, and other invalid CSS. This is why Biome does not lint <code>styles/</code> yet.</td></tr>
+</table>
+
+</main>
+<script>
+const steps = [
+  ['You run mtslack', 'l', '<code>main.ts</code> checks you are on macOS and calls <code>buildSource()</code>.',
+   'main.ts:19-20'],
+  ['The script is assembled', 'l', '<code>injector.ts</code> reads the three files from <code>dist/</code> and wraps them in one string. CSS and themes become a variable, <code>mtslackData</code>, that the plugins can read.',
+   'lib/injector.ts:11-26', "(() => {\n  const run = () => {\n    const mtslackData = { css: \"…\", themes: {…} };\n    /* dist/plugins.js */\n  };\n  // only on app.slack.com, once the page is loaded\n})();"],
+  ['Slack is started', 'l', 'With the debugging pipe and the separate profile. Node gets two extra channels: one to write to Slack, one to read from it.',
+   'lib/launcher.ts:25-29', 'Slack --remote-debugging-pipe --user-data-dir=…/mtslack'],
+  ['Windows are watched', 'l', '"Tell me about every window." Only pages whose address starts with <code>https://app.slack.com/client</code> are handled, each once.',
+   'lib/launcher.ts:51-72', 'Target.setDiscoverTargets'],
+  ['The script is injected', 'l', 'Twice on purpose: once registered for every future reload, once for the page already open.',
+   'lib/launcher.ts:42-48', 'Target.attachToTarget\nPage.addScriptToEvaluateOnNewDocument   // future loads\nRuntime.evaluate                        // right now'],
+  ['CSS and default theme', 'p', 'The stylesheet is applied and the <code>oceanic</code> theme is set immediately, so you see colors before the toolbar appears.',
+   'includes/index.ts:16-22', 'applyStylesheet(); init(); markRoot(); listenForChanges(); // then ThemeChanged'],
+  ['Toolbar and modal', 'p', 'Every second the script looks for the Slack workspace. When it is there, it adds the bolt button, loads your saved settings (including your theme) and creates each plugin button.',
+   'includes/plugins.ts:519 (_initSettings)'],
+  ['You quit', 'l', 'Ctrl+C in the terminal closes that Slack window. Closing Slack ends the command.',
+   'lib/launcher.ts:91-101'],
+];
+let current = 0;
+const dots = document.getElementById('dots');
+const body = document.getElementById('stepBody');
+steps.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.textContent = i + 1;
+  dot.onclick = () => show(i);
+  dots.append(dot);
+});
+function show(i) {
+  current = (i + steps.length) % steps.length;
+  const [title, world, text, ref, code] = steps[current];
+  [...dots.children].forEach((d, n) => d.classList.toggle('on', n === current));
+  body.innerHTML = `<h3>${current + 1}. ${title} <span class="tag ${world}">${world === 'l' ? 'launcher' : 'in Slack'}</span></h3>
+    <p>${text}</p>${code ? '<pre><code></code></pre>' : ''}<p><small><code>${ref}</code></small></p>`;
+  if (code) body.querySelector('pre code').textContent = code;
+}
+document.getElementById('prev').onclick = () => show(current - 1);
+document.getElementById('next').onclick = () => show(current + 1);
+show(0);
+</script>
+</body>
+</html>
