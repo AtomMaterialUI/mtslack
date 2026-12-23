@@ -28,20 +28,24 @@ export function spawnSlack() {
   });
 }
 
+// Called once a window is tweaked. `send` targets that window; `scriptId` is the script run on its reloads
+export type OnWindow = (send: Send, scriptId: string) => void;
+
 export function watchWindows(
   toSlack: Writable,
   fromSlack: Readable,
-  source: string,
-  onWindow: (send: Send) => void = () => {}
+  getSource: () => string,
+  onWindow: OnWindow = () => {}
 ) {
   const windows = new Map<string, Promise<void>>();
 
   const inject = async (targetId: string) => {
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     await send('Page.enable', {}, sessionId);
-    await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId);
+    const source = getSource();
+    const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId);
     await send('Runtime.evaluate', { expression: source }, sessionId);
-    onWindow((method, params) => send(method, params, sessionId));
+    onWindow((method, params) => send(method, params, sessionId), identifier);
   };
 
   const send = connect(toSlack, fromSlack, ({ method, params }) => {
@@ -68,7 +72,7 @@ export function watchWindows(
   return send('Target.setDiscoverTargets', { discover: true });
 }
 
-export function launch(source: string) {
+export function launch(getSource: () => string, onWindow?: OnWindow) {
   const child = spawnSlack();
   const [, , , toSlack, fromSlack] = child.stdio as [null, null, Readable, Writable, Readable];
   const startedAt = Date.now();
@@ -96,7 +100,7 @@ export function launch(source: string) {
     process.on(signal, () => child.kill());
   }
 
-  watchWindows(toSlack, fromSlack, source).catch((error) => {
+  watchWindows(toSlack, fromSlack, getSource, onWindow).catch((error) => {
     console.error(`Lost the connection to Slack: ${error.message}`);
   });
 }

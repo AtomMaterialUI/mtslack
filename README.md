@@ -184,10 +184,21 @@ This project consists in three parts:
 
 The code is TypeScript. Node runs the launcher, scripts and tests from source; the published package is bundled JavaScript.
 
-Run `npm install`, then `npm run build` to bundle everything into `dist/`, and restart `mtslack` to see the result.
-`npm run watch` rebuilds on every change.
+Run `npm install`, then `npm run dev`: it starts Slack with your tweaks and reloads the window with every change to the
+plugins, styles or themes. Close any other `mtslack` window first. Changes to the launcher need a restart.
 
-Run the type check with `npm run typecheck` and the tests with `npm test`.
+To build without starting Slack, run `npm run build`, or `npm run watch` to rebuild on every change.
+
+## Checking
+
+- `npm run lint` checks and `npm run format` fixes the code with [Biome](https://biomejs.dev). The styles are not covered
+  yet.
+- `npm run typecheck` runs the type check.
+- `npm test` runs the tests.
+- `npm run verify` checks the tweaks in the real Slack app. It needs the `mtslack` profile to be signed in, so it only
+  runs locally.
+
+GitHub Actions runs the first three on every pull request.
 
 # License
 

@@ -19,7 +19,11 @@
     "preverify": "npm run build",
     "verify": "node scripts/verify.ts",
     "prestart": "npm run build",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "dev": "node scripts/dev.ts",
+    "predev": "npm run build"
   },
   "engines": {
     "node": ">=24"
@@ -46,18 +50,12 @@
     "access": "public"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "@types/js-yaml": "4.0.9",
     "@types/node": "24.19.5",
     "esbuild": "0.28.2",
-    "eslint": "8.48.0",
-    "eslint-config-oclif": "4.0.0",
-    "eslint-config-prettier": "9.0.0",
-    "eslint-plugin-import": "2.28.1",
-    "eslint-plugin-node": "11.1.0",
-    "eslint-plugin-prettier": "5.0.1",
     "highlight.js": "10.7.0",
     "js-yaml": "4.3.3",
-    "prettier": "3.0.3",
     "typescript": "7.1.2"
   }
 }

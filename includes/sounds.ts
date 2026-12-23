@@ -51,9 +51,9 @@ class SoundsPlugin extends PluginBase {
     const $targetNode = document.querySelector('.c-virtual_list__scroll_container');
     const config = { childList: true, subtree: true };
     const callback = async (mutationsList: MutationRecord[]) => {
-      for (let mutation of mutationsList) {
+      for (const mutation of mutationsList) {
         if (mutation.type === 'childList') {
-          for (let node of mutation.addedNodes) {
+          for (const node of mutation.addedNodes) {
             console.log('node', node);
             if ((node as Element).classList.contains('c-virtual_list__item')) {
               await this.playAudio();

@@ -90,7 +90,7 @@ class NextThemePlugin extends PluginBase {
           name: this.themes[this.currentTheme],
           css: themes[this.themes[this.currentTheme]],
         },
-      }),
+      })
     );
     slackPluginsAPI.saveSettings();
   }

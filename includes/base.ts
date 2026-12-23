@@ -1,4 +1,4 @@
-import { slackPluginsAPI, type Plugin, type Settings } from './plugins.ts';
+import { type Plugin, type Settings, slackPluginsAPI } from './plugins.ts';
 
 export abstract class PluginBase implements Plugin {
   // Mandatory parameters
@@ -52,7 +52,7 @@ export abstract class PluginBase implements Plugin {
   /**
    * Action to run when clicking on the toolbar button
    */
-  callback(enabled?: boolean) {
+  callback(_enabled?: boolean) {
     this.toggle();
   }
 

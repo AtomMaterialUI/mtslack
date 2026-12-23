@@ -17,7 +17,9 @@ function fakeSlack() {
     }
   });
   const emit = (message: object) => fromSlack.write(`${JSON.stringify(message)}\0`);
-  const reply = (result = {}) => sent.forEach(({ id }) => emit({ id, result }));
+  const reply = (result = {}) => {
+    for (const { id } of sent) emit({ id, result });
+  };
   const target = (targetId: string, url: string, type = 'page') =>
     emit({ method: 'Target.targetCreated', params: { targetInfo: { targetId, url, type } } });
   return { toSlack, fromSlack, sent, reply, target };
@@ -42,7 +44,7 @@ test('reassembles split and merged messages, and rejects protocol errors', async
 
 test('injects each Slack client window once and ignores other pages', async () => {
   const slack = fakeSlack();
-  watchWindows(slack.toSlack, slack.fromSlack, 'SOURCE');
+  watchWindows(slack.toSlack, slack.fromSlack, () => 'SOURCE');
 
   slack.target('a', 'https://slack.com/signin');
   slack.target('b', 'https://app.slack.com/client/T1', 'worker');

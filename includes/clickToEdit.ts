@@ -45,7 +45,7 @@ class ClickToEditPlugin extends PluginBase {
         editItem.click();
       } else {
         const copyItem = document.querySelector<HTMLElement>('[data-qa="copy_link"]');
-        copyItem && copyItem.click();
+        copyItem?.click();
       }
     }
   }

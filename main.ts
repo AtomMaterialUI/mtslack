@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import os from 'os';
+import os from 'node:os';
 
 import { buildSource } from './lib/injector.ts';
 import { launch } from './lib/launcher.ts';
@@ -16,7 +16,8 @@ if (process.argv.includes('--version') || process.argv.includes('-v')) {
   console.log(`mtslack ${version}: starting Slack with your tweaks.`);
   console.log('Keep this terminal open. Press Ctrl+C to close this Slack window.');
   try {
-    launch(buildSource());
+    const source = buildSource();
+    launch(() => source);
   } catch (error) {
     console.error((error as Error).message);
     process.exit(1);

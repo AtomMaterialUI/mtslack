@@ -253,7 +253,7 @@ export const slackPluginsAPI = {
    * @private
    */
   _addPlugins($container: Element) {
-    for (let [pluginName, plugin] of Object.entries(this.plugins)) {
+    for (const [pluginName, plugin] of Object.entries(this.plugins)) {
       if (!plugin) {
         continue;
       }
@@ -368,8 +368,8 @@ export const slackPluginsAPI = {
     $wrapper.style.position = 'absolute';
 
     const rect = plugin.$el.getBoundingClientRect();
-    $wrapper.style.top = rect.y + plugin.$el.offsetHeight + 'px';
-    $wrapper.style.left = rect.x - plugin.$el.offsetWidth * 2 + 'px';
+    $wrapper.style.top = `${rect.y + plugin.$el.offsetHeight}px`;
+    $wrapper.style.left = `${rect.x - plugin.$el.offsetWidth * 2}px`;
     $reactOverlay.appendChild($wrapper);
 
     // Header
@@ -468,7 +468,7 @@ export const slackPluginsAPI = {
           }
         });
       }
-    } catch (e) {
+    } catch {
       // do nothing
     }
   },
@@ -523,7 +523,7 @@ export const slackPluginsAPI = {
         return;
       }
 
-      let getWorkspace = () =>
+      const getWorkspace = () =>
         document.querySelector('.p-workspace-layout') || document.querySelector('.p-client_workspace');
 
       this.clientLoaded = !!getWorkspace();
@@ -543,7 +543,9 @@ export const slackPluginsAPI = {
    * Init plugins
    */
   initPlugins() {
-    Object.values(this.plugins).forEach((plugin) => plugin.init?.());
+    Object.values(this.plugins).forEach((plugin) => {
+      plugin.init?.();
+    });
 
     // When a plugin triggers a change, rebuild tooltip
     document.addEventListener('pluginOnChange', (e) => {

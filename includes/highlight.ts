@@ -50,8 +50,8 @@ class HighlightPlugin extends PluginBase {
     }
 
     const styles = [`https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.0/styles/${this.theme}.min.css`];
-    styles.map((src) => {
-      let style = fetch(src).then((response) => response.text());
+    styles.forEach((src) => {
+      const style = fetch(src).then((response) => response.text());
       style.then((css) => {
         const element = document.createElement('style');
         element.innerHTML = css;

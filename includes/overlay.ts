@@ -35,8 +35,7 @@ class OverlayPlugin extends PluginBase {
   applyOverlay() {
     if (this.tweakEnabled) {
       document.body.classList.add('mtslack--overlay');
-    }
-    else {
+    } else {
       document.body.classList.remove('mtslack--overlay');
     }
     slackPluginsAPI.saveSettings();
@@ -55,7 +54,7 @@ class OverlayPlugin extends PluginBase {
   saveSettings() {
     return {
       enabled: this.enabled,
-      tweakEnabled: this.tweakEnabled
+      tweakEnabled: this.tweakEnabled,
     };
   }
 

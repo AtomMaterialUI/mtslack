@@ -158,7 +158,8 @@ const answer = 42;</pre>`;
 
   await check('themes: number cycled before returning to the first', async () => {
     const current = () => $('#slackCustomStyle')?.textContent ?? 'default';
-    const themeClasses = () => [...document.body.classList].filter((name) => /^mtslack--(?!dim|overlay|animations|hljs)/.test(name));
+    const themeClasses = () =>
+      [...document.body.classList].filter((name) => /^mtslack--(?!dim|overlay|animations|hljs)/.test(name));
     const seen = new Set();
     let withoutBackground = 0;
     while (!seen.has(current()) && seen.size < 40) {
@@ -219,10 +220,12 @@ function readSettings(prefix: string) {
 }
 
 function writeSettings(prefix: string, settings: Settings) {
-  Object.keys(localStorage)
-    .filter((key) => key.startsWith(prefix))
-    .forEach((key) => localStorage.removeItem(key));
-  Object.entries(settings).forEach(([key, value]) => localStorage.setItem(key, value));
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith(prefix)) localStorage.removeItem(key);
+  }
+  for (const [key, value] of Object.entries(settings)) {
+    localStorage.setItem(key, value);
+  }
 }
 
 async function run(send: Send): Promise<Outcome> {
@@ -351,14 +354,20 @@ setTimeout(() => {
   finish(1);
 }, 300_000).unref();
 
+const source = buildSource();
 let started = false;
-watchWindows(toSlack, fromSlack, buildSource(), (send) => {
-  if (started) return;
-  started = true;
-  run(send)
-    .then((outcome) => finish(report(outcome)))
-    .catch((error) => {
-      console.error(error.message);
-      finish(1);
-    });
-});
+watchWindows(
+  toSlack,
+  fromSlack,
+  () => source,
+  (send) => {
+    if (started) return;
+    started = true;
+    run(send)
+      .then((outcome) => finish(report(outcome)))
+      .catch((error) => {
+        console.error(error.message);
+        finish(1);
+      });
+  }
+);

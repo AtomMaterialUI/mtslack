@@ -19,7 +19,6 @@ import kotlin from 'highlight.js/lib/languages/kotlin';
 import less from 'highlight.js/lib/languages/less';
 import lua from 'highlight.js/lib/languages/lua';
 import makefile from 'highlight.js/lib/languages/makefile';
-import xml from 'highlight.js/lib/languages/xml';
 import markdown from 'highlight.js/lib/languages/markdown';
 import nginx from 'highlight.js/lib/languages/nginx';
 import objectivec from 'highlight.js/lib/languages/objectivec';
@@ -39,6 +38,7 @@ import sql from 'highlight.js/lib/languages/sql';
 import swift from 'highlight.js/lib/languages/swift';
 import typescript from 'highlight.js/lib/languages/typescript';
 import vbnet from 'highlight.js/lib/languages/vbnet';
+import xml from 'highlight.js/lib/languages/xml';
 import yaml from 'highlight.js/lib/languages/yaml';
 
 // Registration order decides ties when the language is auto-detected
@@ -83,6 +83,8 @@ const languages = {
   vbnet,
   yaml,
 };
-Object.entries(languages).forEach(([name, language]) => hljs.registerLanguage(name, language));
+Object.entries(languages).forEach(([name, language]) => {
+  hljs.registerLanguage(name, language);
+});
 
 export default hljs;
