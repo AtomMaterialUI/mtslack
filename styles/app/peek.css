@@ -87,8 +87,8 @@
   }
 
   .p-peek_card--home {
-    --p-channel_sidebar__column-bg: $bg;
-    --p-channel_sidebar__item-hover-bg: $tree;
-    --p-channel_sidebar__section-heading-hover-bg: $tree;
+    --p-channel_sidebar__column-bg: var(--bg);
+    --p-channel_sidebar__item-hover-bg: var(--tree);
+    --p-channel_sidebar__section-heading-hover-bg: var(--tree);
   }
 }

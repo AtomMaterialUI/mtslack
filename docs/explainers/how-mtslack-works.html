@@ -214,7 +214,7 @@ silently stops working. This is the main way the project ages.</p>
   <tr><td><code>npm run dev</code></td><td><b>Everyday work.</b> Build, start Slack, reload on every change to plugins, styles or themes. Restart it after launcher changes.</td></tr>
   <tr><td><code>npm start</code></td><td>Build and start Slack, without watching.</td></tr>
   <tr><td><code>npm run build</code> / <code>watch</code></td><td>Only build <code>dist/</code> (once / continuously).</td></tr>
-  <tr><td><code>npm run lint</code> / <code>format</code></td><td>Check / fix with Biome. Does not cover <code>styles/</code> yet.</td></tr>
+  <tr><td><code>npm run lint</code> / <code>format</code></td><td>Check / fix with Biome. <code>styles/</code> is linted but not formatted.</td></tr>
   <tr><td><code>npm run typecheck</code></td><td>TypeScript errors. The build itself does not check types.</td></tr>
   <tr><td><code>npm test</code></td><td>Build, then the fast tests. No Slack needed.</td></tr>
   <tr><td><code>npm run verify</code></td><td>Drive the real Slack and compare with <code>scripts/verify-baseline.json</code>. Needs the signed-in mtslack profile and no other mtslack window. Settings are reset during the run and restored after.</td></tr>
@@ -290,7 +290,6 @@ and throws, with the file and line of code.</div>
   <tr><td>Old theme classes pile up on <code>body</code></td><td>Only <code>mtslack</code> is removed on theme change, not <code>mtslack--&lt;theme&gt;</code> (runtime.ts:53).</td></tr>
   <tr><td>Ctrl+Alt+A toggles two things</td><td>Accent and Animations both use <code>a</code> (from the code; not tried in Slack).</td></tr>
   <tr><td>Tooltips show the wrong shortcut</td><td>They say <code>Ctrl-Shift-</code> (plugins.ts:382); the keys are Ctrl+Alt (base.ts:37).</td></tr>
-  <tr><td>Some CSS rules are ignored</td><td>Leftovers from Sass, such as <code>--saf-0: $accent2;</code>, and other invalid CSS. This is why Biome does not lint <code>styles/</code> yet.</td></tr>
 </table>
 
 </main>

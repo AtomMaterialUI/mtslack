@@ -39,7 +39,7 @@
     }
 
     &:not(:focus):after {
-      --saf-0: $accentT;
+      --saf-0: var(--accentT);
     }
   }
 
@@ -54,7 +54,7 @@
     }
 
     &:not(:focus):after {
-      --saf-0: $accentT;
+      --saf-0: var(--accentT);
     }
   }
 }

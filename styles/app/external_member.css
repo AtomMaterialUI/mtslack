@@ -34,7 +34,7 @@
 
       &:focus {
         color: var(--primary);
-        --saf-0: $primary;
+        --saf-0: var(--primary);
         box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
       }
     }
@@ -42,7 +42,7 @@
     .p-external_member_awareness_banner__close_button {
       &:focus {
         color: var(--fg);
-        --saf-0: $primary;
+        --saf-0: var(--primary);
         box-shadow: 0 0 0 1px var(--primary), 0 0 0 5px var(--primaryT);
       }
     }

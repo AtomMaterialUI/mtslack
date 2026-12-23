@@ -6,8 +6,21 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["*.ts", "*.json", "includes/**", "lib/**", "scripts/**", "test/**"]
+    "includes": ["*.ts", "*.json", "includes/**", "lib/**", "scripts/**", "styles/**/*.css", "test/**"]
   },
+  "overrides": [
+    {
+      "includes": ["styles/**"],
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false },
+      "linter": {
+        "rules": {
+          "style": { "noDescendingSpecificity": "off" },
+          "complexity": { "noImportantStyles": "off" }
+        }
+      }
+    }
+  ],
   "linter": {
     "rules": {
       "style": {

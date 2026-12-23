@@ -41,7 +41,7 @@
     0 4px 12px 0 #00000014;
 
     &:focus {
-      --saf-0: $accent;
+      --saf-0: var(--accent);
       box-shadow: 0 0 0 1px var(--accent),
       0 0 0 5px var(--accentT);
     }

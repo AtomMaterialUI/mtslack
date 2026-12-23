@@ -193,8 +193,8 @@ To build without starting Slack, run `npm run build`, or `npm run watch` to rebu
 
 ## Checking
 
-- `npm run lint` checks and `npm run format` fixes the code with [Biome](https://biomejs.dev). The styles are not covered
-  yet.
+- `npm run lint` checks and `npm run format` fixes the code with [Biome](https://biomejs.dev). The styles are linted but
+  not formatted.
 - `npm run typecheck` runs the type check.
 - `npm test` runs the tests.
 - `npm run verify` checks the tweaks in the real Slack app. It needs the `mtslack` profile to be signed in, so it only

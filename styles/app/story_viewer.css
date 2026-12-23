@@ -281,7 +281,6 @@
   }
 
   .p-story_viewer_modal__header {
-    box-shadow: -2px 0 7px 0 rgba(0, 0, 0, 0.3);
     background: var(--bg);
     box-shadow: 0 1px 0 var(--border);
   }
@@ -343,7 +342,7 @@
 
   .p-stories_scroller__container--placeholder .c-avatar .c-base_icon,
   .p-stories_scroller__container--unreads .c-avatar .c-base_icon {
-    --saf-0: $bg;
+    --saf-0: var(--bg);
     border: 2px solid var(--active);
   }
 

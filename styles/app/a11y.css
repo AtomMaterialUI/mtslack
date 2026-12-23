@@ -6,13 +6,13 @@
   }
 
   .p-a11y_prefs_setup_coachmark {
-    --prefs_setup_coachmark_bg: $notif;
-    --prefs_setup_coachmark_fg: $fg;
+    --prefs_setup_coachmark_bg: var(--notif);
+    --prefs_setup_coachmark_fg: var(--fg);
   }
 
   .sk-client-theme--dark .p-a11y_prefs_setup_coachmark {
-    --prefs_setup_coachmark_bg: $notif;
-    --prefs_setup_coachmark_fg: $fg;
+    --prefs_setup_coachmark_bg: var(--notif);
+    --prefs_setup_coachmark_fg: var(--fg);
   }
 
   .p-a11y_prefs_setup_coachmark {

@@ -1,15 +1,15 @@
 #mtslack {
-  :root {
+  &:root {
     --dsg-selection-border-radius: 4px;
     --dsg-selection-border-width: 1px;
-    --dsg-selection-background-color: $contrast;
-    --dsg-selection-disabled-border-color: $disabled;
-    --dsg-selection-disabled-background-color: $excluded;
+    --dsg-selection-background-color: var(--contrast);
+    --dsg-selection-disabled-border-color: var(--disabled);
+    --dsg-selection-disabled-background-color: var(--excluded);
     --dsg-corner-indicator-width: 10px;
     --dsg-expand-rows-indicator-width: 7px;
     --dsg-scroll-shadow-width: 7px;
     --dsg-scroll-shadow-color: #0003;
-    --dsg-cell-hover-background-color: $hl;
+    --dsg-cell-hover-background-color: var(--hl);
   }
 
   .dsg-container {

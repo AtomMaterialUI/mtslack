@@ -48,8 +48,8 @@
     .c-message_list__unread_divider__separator--is-unread-enter-active
     .c-message_list__unread_divider--unread_threads
     .c-message_list__unread_divider__separator {
-      box-shadow: 0 0 5px 0 var(--red);
-      box-shadow: 0 0 5px 0 var(--red), 0 0 5px 0 rgba(var(--red), 0.7), 0 0 5px 0 rgba(var(--red), 0.3);
+      box-shadow: 0 0 5px 0 var(--red), 0 0 5px 0 color-mix(in srgb, var(--red) 70%, transparent),
+      0 0 5px 0 color-mix(in srgb, var(--red) 30%, transparent);
     }
 
     .c-message_list__unread_divider--unread_threads .c-message_list__unread_divider__label {

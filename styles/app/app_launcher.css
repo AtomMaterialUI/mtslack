@@ -147,7 +147,7 @@
     color: inherit;
 
     &:focus {
-      --saf-0: $accent2;
+      --saf-0: var(--accent2);
       box-shadow: 0 0 0 1px var(--excluded),
       0 0 0 5px var(--tree);
     }
