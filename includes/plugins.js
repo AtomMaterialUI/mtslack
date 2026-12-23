@@ -1,7 +1,7 @@
 const slackPluginsAPI = {
   LOCAL_STORAGE: 'slack_plugins',
   pluginsEnabled: true,
-  version: '%%GULP_INJECT_VERSION%%',
+  version: __VERSION__,
   // Loaded plugins
   plugins: {
     main: {
@@ -528,23 +528,3 @@ const slackPluginsAPI = {
 };
 
 window.slackPluginsAPI = slackPluginsAPI;
-
-/** DO NOT TOUCH THIS PART **/
-// Here are files included in the end bundle
-
-//= include base.js
-//= include highlight.min.js
-//= include highlight.js
-//= include themes.js
-//= include accent.js
-//= include links.js
-//= include fonts.js
-//= include monofonts.js
-//= include clickToEdit.js
-//= include dim.js
-//= include overlay.js
-//= include animations.js
-
-/** END DO NOT TOUCH THIS PART */
-
-window.slackPluginsAPI.init();
