@@ -1,0 +1,48 @@
+/*
+ * Slack paints most of its interface from color tokens: pointing them at the theme colors it up without chasing class
+ * names. Slack redefines them on body for its dark mode, so that is where they are overridden.
+ *
+ * Only tokens with a meaning are mapped. Palette, brand and constant colors (white text on a colored button) stay, as do
+ * the tokens for text and surfaces drawn over inverted backgrounds.
+ */
+#mtslack body {
+  /* Text and icons */
+  --dt_color-content-pry: var(--fg);
+  --dt_color-content-sec: var(--fg);
+  --dt_color-content-ter: color-mix(in srgb, var(--fg) 70%, transparent);
+  --dt_color-content-hgl-1: var(--accent2);
+  --dt_color-content-hgl-2: var(--green);
+  --dt_color-content-hgl-3: var(--yellow);
+  --dt_color-content-imp: var(--red);
+
+  /* Sidebar and top bar */
+  --dt_color-theme-content-pry: var(--fg);
+  --dt_color-theme-content-sec: color-mix(in srgb, var(--fg) 90%, transparent);
+  --dt_color-theme-content-inv-pry: var(--fg);
+  --dt_color-theme-content-inv-sec: color-mix(in srgb, var(--fg) 80%, transparent);
+  --dt_color-theme-content-inv-ter: color-mix(in srgb, var(--fg) 60%, transparent);
+
+  /* Backgrounds */
+  --dt_color-base-pry: var(--bg);
+  --dt_color-base-sec: var(--contrast);
+  --dt_color-base-ter: var(--button);
+  --dt_color-ctr-pry: var(--contrast);
+  --dt_color-ctr-sec: var(--contrast);
+
+  /* Hovered, pressed and selected */
+  --dt_color-surf-pry: color-mix(in srgb, var(--fg) 6%, transparent);
+  --dt_color-surf-sec: color-mix(in srgb, var(--fg) 25%, transparent);
+  --dt_color-base-pry-hover: color-mix(in srgb, var(--fg) 8%, transparent);
+  --dt_color-base-sec-hover: color-mix(in srgb, var(--fg) 8%, transparent);
+  --dt_color-base-pry-pressed: color-mix(in srgb, var(--fg) 16%, transparent);
+  --dt_color-base-sec-pressed: color-mix(in srgb, var(--fg) 16%, transparent);
+  --dt_color-base-ter-pressed: color-mix(in srgb, var(--fg) 16%, transparent);
+
+  /* Borders */
+  --dt_color-otl-pry: var(--disabled);
+  --dt_color-otl-sec: var(--border);
+  --dt_color-otl-ter: var(--border);
+  --dt_color-otl-hgl-1: var(--accent2);
+  --dt_color-otl-imp: var(--red);
+  --dt_color-theme-otl-inv-pry: var(--border);
+}

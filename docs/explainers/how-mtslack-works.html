@@ -173,6 +173,10 @@ styles/*.css    background: var(--bg) !important;</code></pre>
 <p>Most rules are written under <code>#mtslack</code>, an id the script puts on the <code>&lt;html&gt;</code> element. Choosing the
 <code>default</code> theme removes the id, so those rules stop applying.</p>
 
+<p><a href="../../styles/core/tokens.css">core/tokens.css</a> does the broad strokes: Slack paints most of its interface from
+color variables (<code>--dt_color-*</code>), and this file points them at the theme colors. The class-based rules handle
+what that misses.</p>
+
 <table>
   <tr><th>Folder in styles/</th><th>Content</th></tr>
   <tr><td><code>core/</code></td><td>Fonts, Slack's generic color classes, global rules.</td></tr>
@@ -240,7 +244,7 @@ and throws, with the file and line of code.</div>
   <tr><td>"Could not tweak a Slack window"</td><td>A protocol command failed: launcher side.</td></tr>
   <tr><td>Slack opens, nothing is themed</td><td>Run <code>npm test</code> (checks the script parses). Then suspect an exception in <code>includes/</code>.</td></tr>
   <tr><td>Themed, but no toolbar</td><td>Slack probably renamed a container. The plugins wait for <code>.p-workspace-layout</code> or <code>.p-client_workspace</code> (plugins.ts, <code>_initSettings</code>), and buttons go into the headers listed in base.ts:88-101.</td></tr>
-  <tr><td>One area is unthemed</td><td>Slack renamed classes, or there is no rule yet: <code>styles/app/</code>.</td></tr>
+  <tr><td>One area is unthemed</td><td>Press Enter in the <code>npm run dev</code> terminal to find its classes. Then add a rule in <code>styles/app/</code>, or a token in <code>styles/core/tokens.css</code> if the problem is everywhere.</td></tr>
 </table>
 
 <h3>Debug the launcher (Node)</h3>
