@@ -75,7 +75,7 @@ website. [[Become a sponsor](https://opencollective.com/atom-material-themes-and
 
 # Installation
 
-macOS only, with Node 18 or newer.
+macOS only, with Node 24 or newer.
 
 This version is not on npm yet (`npm install -g mtslack` installs the old, non-working release). Install it from a clone:
 

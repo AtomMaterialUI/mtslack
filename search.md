@@ -1,4 +1,0 @@
-Search for: 
-```
-and only
-```
