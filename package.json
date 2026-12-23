@@ -16,11 +16,11 @@
     "watchStyles": "gulp watchStyles",
     "scripts": "gulp scripts",
     "watchScripts": "gulp watchScripts",
-    "stylelint": "stylelint --fix sources/client.scss",
-    "test": "node --test"
+    "test": "node --test",
+    "verify": "node scripts/verify.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
   "repository": {
     "type": "git",
@@ -47,12 +47,9 @@
     "js-yaml": "^4.1.0"
   },
   "publishConfig": {
-    "access": "public",
-    "cache": "~/.npm"
+    "access": "public"
   },
   "devDependencies": {
-    "browserslist": "4.21.10",
-    "css-what": "6.1.0",
     "eslint": "8.48.0",
     "eslint-config-oclif": "4.0.0",
     "eslint-config-prettier": "9.0.0",
@@ -61,21 +58,11 @@
     "eslint-plugin-prettier": "5.0.1",
     "gulp": "4.0.2",
     "gulp-browser-js-include": "0.0.7",
-    "gulp-butternut": "1.0.0",
     "gulp-clean-css": "4.3.0",
-    "gulp-file-include": "2.3.0",
-    "gulp-file-include2": "2.0.1",
     "gulp-inject-version": "1.0.1",
     "gulp-rename": "2.0.0",
-    "gulp-replace": "1.1.4",
     "gulp-sass": "5.1.0",
-    "hosted-git-info": "7.0.0",
-    "lodash.template": "4.5.0",
-    "nth-check": "2.1.1",
-    "path-parse": "1.0.7",
     "prettier": "3.0.3",
-    "sass": "1.66.1",
-    "stylelint": "15.10.3",
-    "stylelint-prettier": "4.0.2"
+    "sass": "1.66.1"
   }
 }
