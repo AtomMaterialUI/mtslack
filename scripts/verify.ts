@@ -208,19 +208,40 @@ const answer = 42;</pre>`;
     });
     return unreachable.map((input) => input.id.replace('mtslack_setting_', '')).join(', ') || true;
   });
-  await check('tweaks modal: custom accent applies', async () => {
-    $<HTMLInputElement>('#accentColor').value = 'ff0000';
-    $('#customAccentButton').click();
+  await check('tweaks modal: picked accent applies at once', async () => {
     await click('accent');
+    const picker = $<HTMLInputElement>('#accentColor');
+    picker.value = '#ff0000';
+    picker.dispatchEvent(new Event('input'));
+    await wait();
     const applied = rootVar('--accent') === '#ff0000';
     await click('accent');
     return applied;
   });
-  await check('tweaks modal: closes', async () => {
-    $('.mtslack-settings')
-      .closest('.ReactModalPortal')!
-      .querySelector<HTMLElement>('.c-sk-modal__close_button')!
-      .click();
+  await check('tweaks modal: typed fonts apply', async () => {
+    await click('fonts');
+    const input = $<HTMLInputElement>('#fontFamily');
+    const previous = input.value;
+    const type = async (value: string) => {
+      input.value = value;
+      input.dispatchEvent(new Event('change'));
+      await wait();
+    };
+    await type('Georgia');
+    const applied = document.body.style.fontFamily.includes('Georgia');
+    await type(previous);
+    await click('fonts');
+    return applied;
+  });
+  await check('tweaks modal: close button closes it', async () => {
+    $('.mtslack-settings__close').click();
+    await wait(500);
+    return !$('.mtslack-settings');
+  });
+  await check('tweaks modal: click outside closes it', async () => {
+    $('#pluginsSection').click();
+    await wait(500);
+    $('.mtslack-settings').dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
     await wait(500);
     return !$('.mtslack-settings');
   });
@@ -320,6 +341,13 @@ async function run(send: Send): Promise<Outcome> {
     await evaluate(() => document.getElementById('pluginsSection')!.click());
     await sleep(1000);
     await screenshot('tweaks-modal');
+
+    // A real key press: events created by the page cannot close a dialog
+    for (const type of ['keyDown', 'keyUp']) {
+      await send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    }
+    await sleep(500);
+    results['tweaks modal: Escape closes it'] = await evaluate(() => !document.getElementById('mtslack-modal'));
 
     return { results, errors };
   } finally {

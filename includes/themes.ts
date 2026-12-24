@@ -79,7 +79,7 @@ class ThemePlugin extends PluginBase {
     const options = this.themes
       .map((name) => `<option value='${name}'${name === this.currentThemeName ? ' selected' : ''}>${name}</option>`)
       .join('');
-    return `<select id='mtslackTheme' class='c-input_text'>${options}</select>`;
+    return `<select id='mtslackTheme' aria-label='Theme'>${options}</select>`;
   }
 
   applyExtraContent() {

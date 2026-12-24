@@ -2,6 +2,27 @@ import { PluginBase } from './base.ts';
 import hljs from './hljs.ts';
 import { slackPluginsAPI } from './plugins.ts';
 
+// Some of the themes of highlight.js
+const HLJS_THEMES = [
+  'atom-one-dark',
+  'atom-one-light',
+  'github',
+  'github-gist',
+  'monokai',
+  'dracula',
+  'nord',
+  'solarized-dark',
+  'solarized-light',
+  'vs2015',
+  'vs',
+  'tomorrow-night',
+  'gruvbox-dark',
+  'gruvbox-light',
+  'ocean',
+  'night-owl',
+  'a11y-dark',
+];
+
 class HighlightPlugin extends PluginBase {
   interval: ReturnType<typeof setInterval> | undefined;
   DEFAULT: string;
@@ -75,25 +96,15 @@ class HighlightPlugin extends PluginBase {
   }
 
   extraContent() {
-    return `
-        <input class='c-input_text p-prefs_modal__custom_theme_input' 
-               style='width:70%;'
-               placeholder='Enter your highlight.js theme' 
-               id='hljsThemeValue'
-               name='hljsThemeValue' 
-               type='text' 
-               value='${this.theme}'>
-        <button id='hljsThemeButton' 
-                name='hljsThemeButton' 
-                class='c-button c-button--outline c-button--medium null--outline null--medium' 
-                type='button'>
-          Apply
-        </button>`;
+    // A theme saved before the list existed stays selectable
+    const names = HLJS_THEMES.includes(this.theme) ? HLJS_THEMES : [this.theme, ...HLJS_THEMES];
+    const options = names.map((name) => `<option${name === this.theme ? ' selected' : ''}>${name}</option>`).join('');
+    return `<select id='hljsThemeValue' aria-label='Highlight theme'>${options}</select>`;
   }
 
   applyExtraContent() {
     this.unloadLibrary();
-    this.theme = document.querySelector<HTMLInputElement>('#hljsThemeValue')!.value || this.DEFAULT;
+    this.theme = document.querySelector<HTMLSelectElement>('#hljsThemeValue')!.value;
     this.apply();
   }
 

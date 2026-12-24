@@ -19,36 +19,12 @@ class LinksPlugin extends PluginBase {
   }
 
   extraContent() {
-    return `
-      <div class='c-color_picker__container' role='presentation'>
-                <span class='c-color_picker__color_block_container'>
-                    <button id='customLinksColor'
-                            class='c-button-unstyled c-color_picker__color_block'
-                            type='button'
-                            style='background: ${this.linksColor};'></button>
-                </span>
-        <span class='c-color_picker__hex_hash'>#</span>
-        <input id='linksColor'
-               name='linksColor'
-               class='c-color_picker__input'
-               type='text'
-               value='${this.linksColor.slice(1)}'
-               style='min-width: auto;'>
-        <button id='customLinksButton'
-                name='customLinksButton'
-                class='c-button c-button--outline c-button--medium null--outline null--medium' type='button'>
-          Apply
-        </button>
-      </div>`;
+    return `<input type='color' id='linksColor' aria-label='Links color' value='${this.linksColor}'>`;
   }
 
   applyExtraContent() {
-    const value = document.querySelector<HTMLInputElement>('#linksColor')!.value;
-    if (value) {
-      this.linksColor = `#${value}`;
-      document.getElementById('customLinksColor')!.style.background = this.linksColor;
-      this.apply();
-    }
+    this.linksColor = document.querySelector<HTMLInputElement>('#linksColor')!.value;
+    this.apply();
   }
 
   apply() {

@@ -24,20 +24,8 @@ class FontsPlugin extends PluginBase {
   }
 
   extraContent() {
-    return `
-        <input class='c-input_text p-prefs_modal__custom_theme_input' 
-               style='width:70%;'
-               placeholder='Enter fonts, separated by commas' 
-               id='fontFamily' 
-               name='fontFamily' 
-               type='text'
-               value='${this.fontFamily}'>
-        <button id='customFontsButton' 
-                name='customFontsButton'
-                class='c-button c-button--outline c-button--medium null--outline null--medium' 
-                type='button'>
-          Apply
-        </button>`;
+    return `<input type='text' id='fontFamily' aria-label='Fonts' placeholder='Enter fonts, separated by commas'
+                   value="${this.fontFamily.replaceAll('"', '&quot;')}">`;
   }
 
   applyExtraContent() {
