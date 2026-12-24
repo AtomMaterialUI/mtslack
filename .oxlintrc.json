@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "jsPlugins": ["@stylistic/eslint-plugin", "./lint/style.js"],
+  "ignorePatterns": ["dist/**"],
+  "rules": {
+    "no-nested-ternary": "error",
+    "style/if-block": "error",
+    "style/property-per-line": "error",
+    "style/arrow-braces": "error",
+    "style/function-spacing": "error",
+    "style/jsdoc": "error",
+    "@stylistic/padding-line-between-statements": [
+      "error",
+      { "blankLine": "always", "prev": ["const", "let", "var"], "next": "*" },
+      { "blankLine": "any", "prev": ["const", "let", "var"], "next": ["const", "let", "var"] },
+      { "blankLine": "always", "prev": ["return", "if", "for", "while", "do", "try", "switch"], "next": "*" },
+      { "blankLine": "always", "prev": "*", "next": "function" },
+      { "blankLine": "always", "prev": "function", "next": "*" }
+    ],
+    "@stylistic/lines-between-class-members": [
+      "error",
+      {
+        "enforce": [
+          { "blankLine": "always", "prev": "*", "next": "method" },
+          { "blankLine": "always", "prev": "method", "next": "*" }
+        ]
+      }
+    ]
+  }
+}

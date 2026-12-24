@@ -20,8 +20,8 @@
     "verify": "node scripts/verify.ts",
     "prestart": "npm run build",
     "typecheck": "tsc",
-    "lint": "biome check",
-    "format": "biome check --write",
+    "lint": "oxlint && oxfmt --check *.ts *.json includes lib scripts test lint && biome lint",
+    "format": "oxlint --fix; oxfmt *.ts *.json includes lib scripts test lint",
     "dev": "node scripts/dev.ts",
     "predev": "npm run build"
   },
@@ -51,11 +51,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@stylistic/eslint-plugin": "6.1.1",
     "@types/js-yaml": "4.0.9",
     "@types/node": "24.19.5",
     "esbuild": "0.28.2",
     "highlight.js": "10.7.0",
     "js-yaml": "4.3.3",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "typescript": "7.1.2"
   }
 }

@@ -6,43 +6,22 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["*.ts", "*.json", "includes/**", "lib/**", "scripts/**", "styles/**/*.css", "test/**"]
+    "includes": ["styles/**/*.css"]
   },
-  "overrides": [
-    {
-      "includes": ["styles/**"],
-      "formatter": { "enabled": false },
-      "assist": { "enabled": false },
-      "linter": {
-        "rules": {
-          "style": { "noDescendingSpecificity": "off" },
-          "complexity": { "noImportantStyles": "off" }
-        }
-      }
-    }
-  ],
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
   "linter": {
     "rules": {
       "style": {
-        "noNonNullAssertion": "off"
+        "noDescendingSpecificity": "off"
       },
-      "performance": {
-        "useDomNodeTextContent": "off"
-      },
-      "suspicious": {
-        "noExplicitAny": "off"
+      "complexity": {
+        "noImportantStyles": "off"
       }
-    }
-  },
-  "formatter": {
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 120
-  },
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "single",
-      "trailingCommas": "es5"
     }
   }
 }
