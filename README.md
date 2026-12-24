@@ -6,8 +6,8 @@
 
 Beautify your Slack application from a list of popular themes!!!
 
-**mtslack is being revived.** The new launcher works with the Slack desktop app on macOS. Many tweaks and styles predate
-today's Slack interface and may look or behave wrong.
+**mtslack is back.** The new launcher works with the Slack desktop app on macOS. Some styles predate today's Slack
+interface and may still look wrong. See the [changelog](CHANGELOG.md) for what's new.
 
 -------------
 
@@ -35,7 +35,7 @@ today's Slack interface and may look or behave wrong.
 - Solarized Dark ![solardark.png](doc/v2/solardark.png)
 - Solarized Light ![solarlight.png](doc/v2/solarlight.png)
 - Night Owl ![nightowl.png](doc/v2/nightowl.png)
-- Light Owl ![lightowl.png](doc/v2/lighto``wl.png)
+- Light Owl ![lightowl.png](doc/v2/lightowl.png)
 - Moonlight ![moonlight.png](doc/v2/moonlight.png)
 - SynthWave '84
 
@@ -77,7 +77,11 @@ website. [[Become a sponsor](https://opencollective.com/atom-material-themes-and
 
 macOS only, with Node 24 or newer.
 
-This version is not on npm yet (`npm install -g mtslack` installs the old, non-working release). Install it from a clone:
+```sh
+npm install -g mtslack
+```
+
+Or install it from a clone:
 
 ```sh
 npm install
@@ -177,8 +181,8 @@ default.
   sent twice before it is suggested.
 - Otherwise, once you pause after a space, Apple's on-device model suggests what comes next. It reads your draft and the
   last two messages above it. Nothing leaves your Mac, and nothing is logged. Check that your company allows it.
-- The model needs an Apple Silicon Mac on macOS 26 or later with Apple Intelligence turned on, and Xcode's command
-  line tools when building. Without them, only learned phrases are suggested.
+- The model needs an Apple Silicon Mac on macOS 26 or later with Apple Intelligence turned on. Installing from a clone
+  also needs Xcode's command line tools. Without these, only learned phrases are suggested.
 - Word counts, not whole messages, are kept on your Mac in the `mtslack` profile. Numbers, links, mentions and code are
   left out. "Forget" in the Slack Tweaks erases them.
 - There are no suggestions in lists, quotes and code, or while Slack shows its own list of names or emojis.
