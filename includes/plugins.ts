@@ -4,37 +4,11 @@ declare const __VERSION__: string;
 
 export type Settings = Record<string, unknown>;
 
-export interface Plugin {
-  name: string;
-  desc: string;
-  enabled: boolean;
-  longDescription?: string;
-  $settingEl?: HTMLElement;
-  extraContentId?: string | null;
-  extraContent?(): string;
-  extraContentOnClick?(): void;
-  callback(enabled: boolean): void;
-  init?(): void;
-  switch?(enabled: boolean): void;
-  loadSettings?(settings: Settings): void;
-  saveSettings?(): Settings;
-}
-
-const main: Plugin = {
-  name: 'main',
-  desc: 'Enable custom plugins',
-  enabled: true,
-  callback() {
-    slackPluginsAPI.togglePlugins();
-  },
-};
-
 export const slackPluginsAPI = {
   LOCAL_STORAGE: 'slack_plugins',
-  pluginsEnabled: true,
   version: __VERSION__,
   // Loaded plugins
-  plugins: { main } as Record<string, Plugin>,
+  plugins: {} as Record<string, PluginBase>,
 
   pluginsUI: undefined as HTMLDivElement | undefined,
   interval: undefined as ReturnType<typeof setInterval> | undefined,
@@ -42,26 +16,6 @@ export const slackPluginsAPI = {
   $workspace: undefined as Element | undefined,
   $tooltipText: undefined as Element | null | undefined,
   $tooltipContainer: undefined as HTMLDivElement | undefined,
-
-  /**
-   * Toggle all plugins
-   */
-  togglePlugins() {
-    this.pluginsEnabled = !this.pluginsEnabled;
-    Object.values(this.plugins).forEach((plugin) => {
-      // Activate/Disable the plugin
-      plugin.switch?.(this.pluginsEnabled);
-
-      // Disable options
-      if (plugin.$settingEl) {
-        if (this.pluginsEnabled) {
-          plugin.$settingEl.classList.remove('c-plugins--disabled');
-        } else {
-          plugin.$settingEl.classList.add('c-plugins--disabled');
-        }
-      }
-    });
-  },
 
   _insertTooltip() {
     const $tooltipContainer = document.createElement('div');
@@ -253,11 +207,7 @@ export const slackPluginsAPI = {
    * @private
    */
   _addPlugins($container: Element) {
-    for (const [pluginName, plugin] of Object.entries(this.plugins)) {
-      if (!plugin) {
-        continue;
-      }
-
+    for (const plugin of Object.values(this.plugins)) {
       const $divWrapper = document.createElement('div');
       $divWrapper.className = 'mtslack-setting padding_bottom_75';
 
@@ -273,23 +223,23 @@ export const slackPluginsAPI = {
         $divWrapper.append($fullDescRow);
       }
 
-      if (plugin.extraContentId && plugin.extraContent) {
+      if (plugin.extraContentId) {
         const $extraContent = document.createElement('div');
         $extraContent.id = plugin.extraContentId;
         $extraContent.innerHTML = plugin.extraContent();
 
-        if (plugin.extraContentOnClick) {
-          for (const button of $extraContent.getElementsByTagName('button')) {
-            button.addEventListener('click', plugin.extraContentOnClick.bind(plugin));
-          }
+        const apply = () => {
+          plugin.applyExtraContent();
+          this.saveSettings();
+        };
+        for (const button of $extraContent.querySelectorAll('button')) {
+          button.addEventListener('click', apply);
+        }
+        for (const select of $extraContent.querySelectorAll('select')) {
+          select.addEventListener('change', apply);
         }
 
         $divWrapper.append($extraContent);
-      }
-
-      // Save the element to the plugin
-      if (pluginName !== 'main') {
-        plugin.$settingEl = $divWrapper;
       }
 
       $container.append($divWrapper);
@@ -299,18 +249,29 @@ export const slackPluginsAPI = {
   /**
    * Generate an option checkbox
    */
-  _createOptionCheckbox(plugin: Plugin) {
+  _createOptionCheckbox(plugin: PluginBase) {
     const $wrapper = document.createElement('div');
 
     // Label
     const $label = document.createElement('label');
     $label.className = 'mtslack_setting__label c-label c-label--inline c-label--pointer';
     $label.innerHTML = `<span class='c-label__text' data-qa-label-text='true'>${plugin.desc}</span>`;
-    $label.htmlFor = `mtslack_setting_${plugin.name}`;
     $label.title = plugin.desc;
     $wrapper.append($label);
 
+    if (plugin.shortcut) {
+      const $shortcut = document.createElement('span');
+      $shortcut.className = 'mtslack_setting__shortcut';
+      $shortcut.innerText = `Ctrl+Alt+${plugin.shortcut.toUpperCase()}`;
+      $label.querySelector('.c-label__text')!.append($shortcut);
+    }
+
+    if (!plugin.toggleable) {
+      return $wrapper;
+    }
+
     // Checkbox
+    $label.htmlFor = `mtslack_setting_${plugin.name}`;
     const $cb = document.createElement('input');
     $cb.className = 'mtslack_setting__checkbox c-input_checkbox';
     $cb.type = 'checkbox';
@@ -320,115 +281,9 @@ export const slackPluginsAPI = {
     $label.append($cb);
 
     // Listen to events
-    $cb.addEventListener('change', (event) => {
-      const enabled = !!(event.target as HTMLInputElement).checked;
-      // this.setPluginState(name, enabled);
-      plugin.enabled = enabled;
-
-      // Execute plugin
-      // this.executePlugin(name, enabled);
-      plugin.callback(enabled);
-
-      if (plugin.extraContentId) {
-        const $extraContent = document.getElementById(plugin.extraContentId)!;
-        for (const child of $extraContent.children) {
-          if (plugin.enabled) {
-            child.removeAttribute('disabled');
-          } else {
-            child.setAttribute('disabled', 'true');
-          }
-        }
-      }
-    });
+    $cb.addEventListener('change', () => plugin.set($cb.checked));
 
     return $wrapper;
-  },
-
-  /**
-   * Create a tooltip for a plugin in the toolbar
-   * @param plugin
-   * @returns {HTMLDivElement}
-   * @private
-   */
-  _createTooltip(plugin: PluginBase) {
-    // Modal
-    const $reactModal = document.createElement('div');
-    $reactModal.className = 'ReactModalPortal';
-
-    // Overlay
-    const $reactOverlay = document.createElement('div');
-    $reactOverlay.className =
-      'ReactModal__Overlay ReactModal__Overlay--after-open c-popover c-popover--no-pointer c-popover--z_menu c-popover--fade';
-    $reactModal.appendChild($reactOverlay);
-
-    // Contents
-    const $wrapper = document.createElement('div');
-    $wrapper.className =
-      'mtslack_tooltip ReactModal__Content ReactModal__Content--after-open popover c-popover__content';
-    $wrapper.style.position = 'absolute';
-
-    const rect = plugin.$el.getBoundingClientRect();
-    $wrapper.style.top = `${rect.y + plugin.$el.offsetHeight}px`;
-    $wrapper.style.left = `${rect.x - plugin.$el.offsetWidth * 2}px`;
-    $reactOverlay.appendChild($wrapper);
-
-    // Header
-    const $popover = document.createElement('div');
-    $popover.innerHTML = `
-            <div role='presentation'>
-                <div id='slack-kit-tooltip' role='tooltip'
-                     class='mtslack_tooltip__desc c-tooltip__tip c-tooltip__tip--bottom-right' data-qa='tooltip-tip'>
-                    ${plugin.tooltipDesc}
-                    <div class='mtslack_tooltip__shortcut c-tooltip__tip_shortcut'>Ctrl-Shift-${plugin.shortcut}</div>
-                    <div class='mtslack_tooltip__arrow c-tooltip__tip__arrow' style='right: 18px;'></div>
-                </div>
-            </div>`;
-
-    $wrapper.append($popover);
-
-    // animatsia!
-    requestAnimationFrame(() => ($wrapper.className += ' ReactModal__Content--after-open'));
-
-    return $reactModal;
-  },
-
-  /**
-   * Show the plugin tooltip
-   * @param plugin
-   * @private
-   */
-  _showPluginTooltip(plugin: PluginBase) {
-    if (plugin.$tooltip) {
-      return;
-    }
-    plugin.$tooltip = this._createTooltip(plugin);
-    document.body.append(plugin.$tooltip);
-  },
-
-  /**
-   * Hides the plugin tooltip
-   * @param plugin
-   * @private
-   */
-  _removePluginTooltip(plugin: PluginBase) {
-    plugin.$tooltip?.remove();
-    plugin.$tooltip = null;
-  },
-
-  /**
-   * Create the plugin tooltip
-   * @param plugin
-   */
-  addTooltip(plugin: PluginBase) {
-    plugin.$el.addEventListener('mouseover', () => {
-      this._showPluginTooltip(plugin);
-
-      setTimeout(() => {
-        this._removePluginTooltip(plugin);
-      }, 50000);
-    });
-
-    plugin.$el.addEventListener('mouseout', () => this._removePluginTooltip(plugin));
   },
 
   /**
@@ -463,7 +318,7 @@ export const slackPluginsAPI = {
         const parsed = JSON.parse(savedSettings);
 
         Object.entries(this.plugins).forEach(([key, plugin]) => {
-          if (plugin.loadSettings && parsed[key]) {
+          if (parsed[key]) {
             plugin.loadSettings(parsed[key]);
           }
         });
@@ -480,14 +335,8 @@ export const slackPluginsAPI = {
     const workspaceName = this.getWorkspaceName();
 
     const settings: Record<string, Settings> = {};
-    settings.main = {
-      pluginsEnabled: this.pluginsEnabled,
-    };
-
     Object.entries(this.plugins).forEach(([key, plugin]) => {
-      if (plugin.saveSettings) {
-        settings[key] = plugin.saveSettings();
-      }
+      settings[key] = plugin.saveSettings();
     });
 
     if (!localStorage.getItem(this.LOCAL_STORAGE)) {
@@ -501,19 +350,10 @@ export const slackPluginsAPI = {
    */
   init() {
     this._initSettings();
-    // this.loadSettings();
-    // this.initPlugins();
-
-    // Add a keybinding to reinit
-    document.addEventListener('keydown', ({ keyCode, altKey, metaKey }) => {
-      if (keyCode === 68 && (metaKey || altKey)) {
-        this._initSettings();
-      }
-    });
   },
 
   /**
-   * Launch the interval to add the tweaks button and toolbar
+   * Launch the interval to add the tweaks button
    * @private
    */
   _initSettings() {
@@ -544,14 +384,7 @@ export const slackPluginsAPI = {
    */
   initPlugins() {
     Object.values(this.plugins).forEach((plugin) => {
-      plugin.init?.();
-    });
-
-    // When a plugin triggers a change, rebuild tooltip
-    document.addEventListener('pluginOnChange', (e) => {
-      const { plugin } = (e as CustomEvent<{ plugin: PluginBase }>).detail;
-      this._removePluginTooltip(plugin);
-      this._showPluginTooltip(plugin);
+      plugin.init();
     });
   },
 };

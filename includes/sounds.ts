@@ -4,7 +4,7 @@ import { slackPluginsAPI } from './plugins.ts';
 
 class SoundsPlugin extends PluginBase {
   sounds: string;
-  soundsEnabled: boolean;
+  observer: MutationObserver | undefined;
 
   constructor() {
     super();
@@ -12,42 +12,26 @@ class SoundsPlugin extends PluginBase {
     this.name = 'sounds';
     this.desc = 'Custom Sounds';
     this.longDescription = 'Sounds';
-    this.enabled = true;
     this.shortcut = 's';
-    this.icon = 'bell';
 
     this.sounds = '12px Monaco,Menlo,Consolas,Courier New,monospace';
-    this.soundsEnabled = false;
   }
 
-  get tooltipDesc() {
-    return `${this.desc} (current: ${this.sounds})`;
-  }
-
-  extraContentOnClick() {
+  applyExtraContent() {
     const ff = document.querySelector<HTMLInputElement>('#sounds')!.value;
     if (ff) {
       this.sounds = ff;
-      this.applySounds();
+      this.apply();
     }
   }
 
-  onToolbarClick() {
-    this.toggleSounds();
-  }
+  apply() {
+    this.observer?.disconnect();
+    this.observer = undefined;
+    if (!this.enabled) {
+      return;
+    }
 
-  /**
-   * Toggle the setting
-   */
-  toggleSounds() {
-    this.soundsEnabled = !this.soundsEnabled;
-    this.applySounds();
-  }
-
-  /**
-   * Apply fonts
-   */
-  applySounds() {
     const $targetNode = document.querySelector('.c-virtual_list__scroll_container');
     const config = { childList: true, subtree: true };
     const callback = async (mutationsList: MutationRecord[]) => {
@@ -62,16 +46,8 @@ class SoundsPlugin extends PluginBase {
         }
       }
     };
-    const observer = new MutationObserver(callback);
-    observer.observe($targetNode!, config);
-    slackPluginsAPI.saveSettings();
-  }
-
-  /**
-   * Apply
-   */
-  apply() {
-    this.applySounds();
+    this.observer = new MutationObserver(callback);
+    this.observer.observe($targetNode!, config);
   }
 
   async playAudio() {
@@ -80,20 +56,8 @@ class SoundsPlugin extends PluginBase {
     return audio.play();
   }
 
-  /**
-   * Save Settings
-   * @returns {{fontFamily: string, fontsEnabled: boolean, enabled: boolean}}
-   */
   saveSettings() {
-    return {
-      enabled: this.enabled,
-      sounds: this.sounds,
-      soundsEnabled: this.soundsEnabled,
-    };
-  }
-
-  isApplied() {
-    return this.soundsEnabled;
+    return { enabled: this.enabled, sounds: this.sounds };
   }
 }
 

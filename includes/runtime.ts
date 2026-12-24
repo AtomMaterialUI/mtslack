@@ -50,7 +50,8 @@ function replaceStyle(id: string, css: string) {
 export function listenForChanges() {
   document.addEventListener('ThemeChanged', ({ detail: { css, name } }) => {
     removeStyle('slackCustomStyle');
-    document.body.classList.remove('mtslack');
+    const previous = [...document.body.classList].filter((item) => themes[item.replace('mtslack--', '')]);
+    document.body.classList.remove('mtslack', ...previous);
     document.body.parentElement!.id = '';
 
     if (!name || name === 'default') {

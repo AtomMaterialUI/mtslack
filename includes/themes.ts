@@ -2,7 +2,7 @@ import { PluginBase } from './base.ts';
 import { slackPluginsAPI } from './plugins.ts';
 import { themes } from './runtime.ts';
 
-class NextThemePlugin extends PluginBase {
+class ThemePlugin extends PluginBase {
   themes: string[];
   currentTheme: number;
 
@@ -10,13 +10,13 @@ class NextThemePlugin extends PluginBase {
     super();
     // Mandatory
     this.name = 'nextTheme';
-    // this.desc = 'Loop over installed themes';
-    this.longDescription = 'Add a button in the toolbar to loop over installed themes';
-    this.enabled = true;
+    this.desc = 'Theme';
+    this.longDescription = 'Choose the color theme';
     this.shortcut = 't';
-    this.icon = 'magic';
+    this.toggleable = false;
 
     // Specific
+    this.extraContentId = 'customTheme';
     // Theme list
     this.themes = [
       'oceanic',
@@ -48,56 +48,48 @@ class NextThemePlugin extends PluginBase {
     this.currentTheme = 0;
   }
 
-  get desc() {
-    return `Loop over installed themes (current: ${this.themes[this.currentTheme]})`;
-  }
-
-  set desc(_: string) {}
-
   get currentThemeName() {
-    return this.themes[this.currentTheme || 0];
+    return this.themes[this.currentTheme] ?? this.themes[0];
   }
 
   apply() {
-    this.applyTheme();
-  }
-
-  onToolbarClick() {
-    this.nextTheme();
-    super.onToolbarClick();
-  }
-
-  saveSettings() {
-    return {
-      enabled: this.enabled,
-      currentTheme: this.currentTheme,
-    };
+    const name = this.currentThemeName;
+    document.dispatchEvent(new CustomEvent('ThemeChanged', { detail: { name, css: themes[name] } }));
   }
 
   /**
    * Loop over themes
    */
-  nextTheme() {
-    this.currentTheme = (this.currentTheme + 1) % this.themes.length;
-
-    this.applyTheme();
+  toggle() {
+    this.selectTheme((this.currentTheme + 1) % this.themes.length);
   }
 
-  applyTheme() {
-    document.dispatchEvent(
-      new CustomEvent('ThemeChanged', {
-        detail: {
-          name: this.themes[this.currentTheme],
-          css: themes[this.themes[this.currentTheme]],
-        },
-      })
-    );
+  selectTheme(index: number) {
+    this.currentTheme = index;
+    this.apply();
     slackPluginsAPI.saveSettings();
+
+    const $select = document.querySelector<HTMLSelectElement>('#mtslackTheme');
+    if ($select) {
+      $select.value = this.currentThemeName;
+    }
   }
 
-  isApplied() {
-    return false;
+  extraContent() {
+    const options = this.themes
+      .map((name) => `<option value='${name}'${name === this.currentThemeName ? ' selected' : ''}>${name}</option>`)
+      .join('');
+    return `<select id='mtslackTheme' class='c-input_text'>${options}</select>`;
+  }
+
+  applyExtraContent() {
+    const name = document.querySelector<HTMLSelectElement>('#mtslackTheme')!.value;
+    this.selectTheme(this.themes.indexOf(name));
+  }
+
+  saveSettings() {
+    return { currentTheme: this.currentTheme };
   }
 }
 
-slackPluginsAPI.plugins.nextTheme = new NextThemePlugin();
+slackPluginsAPI.plugins.nextTheme = new ThemePlugin();

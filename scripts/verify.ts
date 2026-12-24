@@ -40,8 +40,14 @@ async function pageChecks() {
   const rootVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const bodyHas = (name: string) => document.body.classList.contains(name);
   const visible = (element: HTMLElement | null) => !!element && element.offsetWidth > 0;
+  const checkbox = (name: string) => $<HTMLInputElement>(`#mtslack_setting_${name}`);
   const click = async (name: string) => {
-    $(`#mtslack-${name}`).click();
+    checkbox(name).click();
+    await wait();
+  };
+  const press = async (key: string) => {
+    const keyCode = key.toUpperCase().charCodeAt(0);
+    document.dispatchEvent(new KeyboardEvent('keydown', { keyCode, ctrlKey: true, altKey: true }));
     await wait();
   };
   const check = async (name: string, run: () => unknown) => {
@@ -51,7 +57,7 @@ async function pageChecks() {
       results[name] = `error: ${(error as Error).message}`;
     }
   };
-  // Clicks a toolbar button twice and records whether its effect appears and disappears
+  // Clicks a checkbox of the modal twice and records whether the effect appears and disappears
   const toggle = async (name: string, isOn: () => boolean) => {
     await check(`${name}: turns on`, async () => {
       await click(name);
@@ -69,22 +75,20 @@ async function pageChecks() {
     return document.adoptedStyleSheets.some((sheet) => count(sheet.cssRules) > 1000);
   });
   await check('default theme applied', () => bodyHas('mtslack--oceanic') && rootVar('--bg') === '#263238');
+  await check('no toolbar buttons', () => !$('button[id^="mtslack-"]'));
 
-  const plugins = [
-    'nextTheme',
-    'accent',
-    'links',
-    'fonts',
-    'monofonts',
-    'clickToEdit',
-    'hideAway',
-    'overlay',
-    'animations',
-    'highlight',
-  ];
-  for (const name of plugins) {
-    await check(`${name}: toolbar button visible`, () => visible($(`#mtslack-${name}`)));
-  }
+  await check('tweaks modal: opens', async () => {
+    $('#pluginsSection').click();
+    await wait(500);
+    return visible($('.mtslack-settings'));
+  });
+  await check('tweaks modal: listed plugins', () => document.querySelectorAll('.mtslack-setting').length);
+  await check('tweaks modal: features on by default', () =>
+    [...document.querySelectorAll<HTMLInputElement>('.mtslack_setting__checkbox')]
+      .filter((input) => input.checked)
+      .map((input) => input.id.replace('mtslack_setting_', ''))
+      .join(', ')
+  );
 
   await toggle('accent', () => rootVar('--accent') === '#80cbc4');
   const themeLinks = rootVar('--accent2');
@@ -147,17 +151,25 @@ const answer = 42;</pre>`;
     await click('highlight');
     return !bodyHas('mtslack--hljs');
   });
+  await check('highlight: stays off when turned off while loading', async () => {
+    checkbox('highlight').click();
+    checkbox('highlight').click();
+    await wait(3000);
+    return !$('#hljs-style');
+  });
   fake.remove();
 
-  await check('shortcut Ctrl+Alt+D toggles dim', async () => {
-    const press = () =>
-      document.dispatchEvent(new KeyboardEvent('keydown', { keyCode: 68, ctrlKey: true, altKey: true }));
-    press();
-    await wait();
-    const on = bodyHas('mtslack--dim');
-    press();
-    await wait();
-    return on && !bodyHas('mtslack--dim');
+  await check('shortcut Ctrl+Alt+D toggles dim and its checkbox', async () => {
+    await press('d');
+    const on = bodyHas('mtslack--dim') && checkbox('hideAway').checked;
+    await press('d');
+    return on && !bodyHas('mtslack--dim') && !checkbox('hideAway').checked;
+  });
+  await check('shortcut Ctrl+Alt+C toggles accent only', async () => {
+    await press('c');
+    const on = rootVar('--accent') === '#80cbc4' && bodyHas('mtslack--animations');
+    await press('c');
+    return on && !checkbox('accent').checked;
   });
 
   await check('themes: number cycled before returning to the first', async () => {
@@ -169,27 +181,32 @@ const answer = 42;</pre>`;
     while (!seen.has(current()) && seen.size < 40) {
       seen.add(current());
       if (current() !== 'default' && !rootVar('--bg')) withoutBackground++;
-      await click('nextTheme');
+      await press('t');
     }
     results['themes: all define a background'] = withoutBackground === 0;
     results['themes: only the current one marks the body'] = themeClasses().length <= 1;
     return seen.size;
   });
-
-  await check('tweaks modal: opens', async () => {
-    $('#pluginsSection').click();
-    await wait(500);
-    return visible($('.mtslack-settings'));
+  await check('themes: dropdown applies the chosen theme', async () => {
+    const select = $<HTMLSelectElement>('#mtslackTheme');
+    const choose = async (name: string) => {
+      select.value = name;
+      select.dispatchEvent(new Event('change'));
+      await wait();
+    };
+    await choose('dracula');
+    const applied = bodyHas('mtslack--dracula') && !bodyHas('mtslack--oceanic');
+    await choose('oceanic');
+    return applied && bodyHas('mtslack--oceanic');
   });
-  await check('tweaks modal: listed plugins', () => document.querySelectorAll('.mtslack-setting').length);
-  await check('tweaks modal: checkbox hides and restores its button', async () => {
-    const checkbox = $('#mtslack_setting_hideAway');
-    checkbox.click();
-    await wait();
-    const hidden = !visible($('#mtslack-hideAway'));
-    checkbox.click();
-    await wait();
-    return hidden && visible($('#mtslack-hideAway'));
+
+  await check('tweaks modal: every checkbox can be reached', () => {
+    const unreachable = [...document.querySelectorAll('.mtslack_setting__checkbox')].filter((input) => {
+      input.scrollIntoView({ block: 'center' });
+      const { x, y, width, height } = input.getBoundingClientRect();
+      return document.elementFromPoint(x + width / 2, y + height / 2) !== input;
+    });
+    return unreachable.map((input) => input.id.replace('mtslack_setting_', '')).join(', ') || true;
   });
   await check('tweaks modal: custom accent applies', async () => {
     $<HTMLInputElement>('#accentColor').value = 'ff0000';
@@ -251,7 +268,7 @@ async function run(send: Send): Promise<Outcome> {
       await sleep(1000);
       const ready = await evaluate(
         () =>
-          !!document.getElementById('mtslack-highlight') &&
+          !!document.getElementById('pluginsSection') &&
           !!document.querySelector('.p-channel_sidebar .c-virtual_list__item')
       );
       if (ready) {
@@ -288,8 +305,10 @@ async function run(send: Send): Promise<Outcome> {
     const { results, errors } = await evaluate(pageChecks);
 
     await evaluate(() => {
-      document.getElementById('mtslack-accent')!.click();
-      document.getElementById('mtslack-hideAway')!.click();
+      for (const key of ['C', 'D']) {
+        const keyCode = key.charCodeAt(0);
+        document.dispatchEvent(new KeyboardEvent('keydown', { keyCode, ctrlKey: true, altKey: true }));
+      }
     });
     await reload();
     results['settings survive a reload'] = await evaluate(

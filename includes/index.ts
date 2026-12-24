@@ -1,4 +1,4 @@
-// Entry point of the plugins bundle. The import order is the order of the plugins in the toolbar and the modal.
+// Entry point of the plugins bundle. The import order is the order of the plugins in the modal.
 import { slackPluginsAPI } from './plugins.ts';
 import './base.ts';
 import './highlight.ts';

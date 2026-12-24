@@ -56,7 +56,6 @@
   <a href="#scripts">Scripts</a>
   <a href="#debug">Debugging</a>
   <a href="#howto">How to add things</a>
-  <a href="#bugs">Known problems</a>
 </nav>
 <main>
 
@@ -72,7 +71,7 @@ hands Slack a script that adds your colors and buttons. When you quit, nothing i
   <div class="arrow">→</div>
   <div class="box" style="--c:var(--launch)"><b>2. Launcher (Node)</b><small>Glues those files into one script, starts Slack, sends the script.</small></div>
   <div class="arrow">→</div>
-  <div class="box" style="--c:var(--page)"><b>3. In Slack</b><small>The script applies CSS and a theme, and adds the toolbar and Tweaks modal.</small></div>
+  <div class="box" style="--c:var(--page)"><b>3. In Slack</b><small>The script applies CSS and a theme, and adds the Tweaks modal.</small></div>
 </div>
 
 <div class="aha"><b>The one thing to remember:</b> there are two worlds. <span class="tag l">launcher</span> code runs in Node, in your
@@ -91,7 +90,6 @@ See <a href="../adr/0001-launch-with-debugging-pipe.md">the decision record</a>.
   <tr><td><b>Plugin</b></td><td>One feature you can switch on or off.</td></tr>
   <tr><td><b>Theme</b></td><td>A mtslack color set (not a built-in Slack theme).</td></tr>
   <tr><td><b>Tweaks modal</b></td><td>The settings dialog, opened by the bolt button.</td></tr>
-  <tr><td><b>Toolbar</b></td><td>The row of plugin buttons in Slack's top bar.</td></tr>
 </table>
 
 <h2 id="map">File map</h2>
@@ -102,10 +100,10 @@ See <a href="../adr/0001-launch-with-debugging-pipe.md">the decision record</a>.
   <tr><td><a href="../../lib/cdp.ts">lib/cdp.ts</a></td><td><span class="tag l">launcher</span></td><td>The protocol: sends and reads JSON messages on the pipe.</td></tr>
   <tr><td><a href="../../lib/injector.ts">lib/injector.ts</a></td><td><span class="tag l">launcher</span></td><td>Builds the one string that gets injected.</td></tr>
   <tr><td><a href="../../lib/utils.ts">lib/utils.ts</a></td><td><span class="tag l">launcher</span></td><td>Project paths and <code>package.json</code>.</td></tr>
-  <tr><td><a href="../../includes/index.ts">includes/index.ts</a></td><td><span class="tag p">in Slack</span></td><td>Entry point. Import order = button order.</td></tr>
+  <tr><td><a href="../../includes/index.ts">includes/index.ts</a></td><td><span class="tag p">in Slack</span></td><td>Entry point. Import order = order in the modal.</td></tr>
   <tr><td><a href="../../includes/runtime.ts">includes/runtime.ts</a></td><td><span class="tag p">in Slack</span></td><td>Applies the stylesheet, themes, colors and fonts.</td></tr>
-  <tr><td><a href="../../includes/plugins.ts">includes/plugins.ts</a></td><td><span class="tag p">in Slack</span></td><td>Plugin registry, settings storage, tooltips, Tweaks modal. The big one.</td></tr>
-  <tr><td><a href="../../includes/base.ts">includes/base.ts</a></td><td><span class="tag p">in Slack</span></td><td><code>PluginBase</code>: toolbar button and shortcut shared by all plugins.</td></tr>
+  <tr><td><a href="../../includes/plugins.ts">includes/plugins.ts</a></td><td><span class="tag p">in Slack</span></td><td>Plugin registry, settings storage, Tweaks modal. The big one.</td></tr>
+  <tr><td><a href="../../includes/base.ts">includes/base.ts</a></td><td><span class="tag p">in Slack</span></td><td><code>PluginBase</code>: on/off state and shortcut shared by all plugins.</td></tr>
   <tr><td><code>includes/&lt;name&gt;.ts</code></td><td><span class="tag p">in Slack</span></td><td>One file per plugin. <code>hljs.ts</code> picks the highlight.js languages. <code>sounds.ts</code> is unused.</td></tr>
   <tr><td><a href="../../styles/index.css">styles/index.css</a></td><td><span class="tag p">in Slack</span></td><td>Imports all the CSS folders (below).</td></tr>
   <tr><td><a href="../../styles/themes.yml">styles/themes.yml</a></td><td><span class="tag b">build</span></td><td>The colors of each theme.</td></tr>
@@ -135,14 +133,15 @@ See <a href="../adr/0001-launch-with-debugging-pipe.md">the decision record</a>.
 <h2 id="plugins">Plugins</h2>
 <p>Each plugin is a class extending <code>PluginBase</code> that registers itself at the bottom of its file:</p>
 <pre><code>slackPluginsAPI.plugins.hideAway = new DimPlugin();</code></pre>
-<p>Lifecycle: <code>loadSettings()</code> restores saved values → <code>init()</code> creates the button, shortcut and calls
-<code>apply()</code> → a click calls <code>onToolbarClick()</code> → <code>saveSettings()</code> is written to <code>localStorage</code>
-under <code>slack_plugins&lt;workspace name&gt;</code>.</p>
+<p>Lifecycle: <code>loadSettings()</code> restores saved values → <code>init()</code> calls <code>apply()</code> and registers
+the shortcut → a checkbox or shortcut calls <code>set()</code>, which updates <code>enabled</code>, calls <code>apply()</code> and saves
+to <code>localStorage</code> under <code>slack_plugins&lt;workspace name&gt;</code>. <code>apply()</code> makes the page match the
+current state, so it must be safe to call repeatedly.</p>
 
 <table>
   <tr><th>Plugin (id)</th><th>Ctrl+Alt+</th><th>How it takes effect</th></tr>
-  <tr><td>Next theme (<code>nextTheme</code>)</td><td>T</td><td>sends <code>ThemeChanged</code></td></tr>
-  <tr><td>Accent color (<code>accent</code>)</td><td>A</td><td>sends <code>AccentChanged</code> / <code>AccentReset</code></td></tr>
+  <tr><td>Theme (<code>nextTheme</code>), a list rather than a checkbox</td><td>T (next)</td><td>sends <code>ThemeChanged</code></td></tr>
+  <tr><td>Accent color (<code>accent</code>)</td><td>C</td><td>sends <code>AccentChanged</code> / <code>AccentReset</code></td></tr>
   <tr><td>Links color (<code>links</code>)</td><td>L</td><td>sends <code>LinksChanged</code> / <code>LinksReset</code></td></tr>
   <tr><td>Fonts (<code>fonts</code>)</td><td>F</td><td>sends <code>MainFontChanged</code> / <code>MainFontReset</code></td></tr>
   <tr><td>Monospace fonts (<code>monofonts</code>)</td><td>M</td><td>sends <code>MonoFontChanged</code> / <code>MonoFontReset</code></td></tr>
@@ -189,11 +188,11 @@ what that misses.</p>
 <h2 id="example">Worked example: "Dim absent people"</h2>
 <p>Following one plugin from source to pixel.</p>
 <div class="flow">
-  <div class="box" style="--c:var(--page)"><b>Click or Ctrl+Alt+D</b><small><code>#mtslack-hideAway</code> button<br><a href="../../includes/base.ts">base.ts</a></small></div>
+  <div class="box" style="--c:var(--page)"><b>Checkbox or Ctrl+Alt+D</b><small><code>#mtslack_setting_hideAway</code><br><a href="../../includes/plugins.ts">plugins.ts</a></small></div>
   <div class="arrow">→</div>
-  <div class="box" style="--c:var(--page)"><b>toggleHide()</b><small>flips <code>tweakEnabled</code><br><a href="../../includes/dim.ts">dim.ts:27</a></small></div>
+  <div class="box" style="--c:var(--page)"><b>set()</b><small>updates <code>enabled</code>, saves<br><a href="../../includes/base.ts">base.ts</a></small></div>
   <div class="arrow">→</div>
-  <div class="box" style="--c:var(--page)"><b>applyDim()</b><small>adds <code>mtslack--dim</code> to <code>body</code>, saves<br><a href="../../includes/dim.ts">dim.ts:35</a></small></div>
+  <div class="box" style="--c:var(--page)"><b>apply()</b><small>adds <code>mtslack--dim</code> to <code>body</code><br><a href="../../includes/dim.ts">dim.ts:15</a></small></div>
   <div class="arrow">→</div>
   <div class="box" style="--c:var(--page)"><b>CSS matches</b><small>away rows get <code>opacity: 0.4</code><br><a href="../../styles/custom/dim.css">custom/dim.css</a></small></div>
 </div>
@@ -243,7 +242,7 @@ and throws, with the file and line of code.</div>
   <tr><td>"Could not find Slack"</td><td><code>findSlack()</code> in launcher.ts: it checks <code>~/Applications</code> then <code>/Applications</code>.</td></tr>
   <tr><td>"Could not tweak a Slack window"</td><td>A protocol command failed: launcher side.</td></tr>
   <tr><td>Slack opens, nothing is themed</td><td>Run <code>npm test</code> (checks the script parses). Then suspect an exception in <code>includes/</code>.</td></tr>
-  <tr><td>Themed, but no toolbar</td><td>Slack probably renamed a container. The plugins wait for <code>.p-workspace-layout</code> or <code>.p-client_workspace</code> (plugins.ts, <code>_initSettings</code>), and buttons go into the headers listed in base.ts:88-101.</td></tr>
+  <tr><td>Themed, but no bolt button</td><td>Slack probably renamed a container. The plugins wait for <code>.p-workspace-layout</code> or <code>.p-client_workspace</code> (plugins.ts, <code>_initSettings</code>).</td></tr>
   <tr><td>One area is unthemed</td><td>Press Enter in the <code>npm run dev</code> terminal to find its classes. Then add a rule in <code>styles/app/</code>, or a token in <code>styles/core/tokens.css</code> if the problem is everywhere.</td></tr>
 </table>
 
@@ -275,7 +274,7 @@ and throws, with the file and line of code.</div>
 <details>
   <summary>A plugin</summary>
   <ol>
-    <li>Copy <code>includes/dim.ts</code>; change the class, <code>name</code>, <code>desc</code>, <code>shortcut</code>, <code>icon</code>.</li>
+    <li>Copy <code>includes/dim.ts</code>; change the class, <code>name</code>, <code>desc</code>, <code>shortcut</code>.</li>
     <li>Register it at the bottom: <code>slackPluginsAPI.plugins.myName = new MyPlugin();</code></li>
     <li>Import it in <code>includes/index.ts</code>.</li>
     <li>If it toggles a class, add the CSS in <code>styles/custom/</code> and import it in <code>custom/index.css</code>.</li>
@@ -286,16 +285,6 @@ and throws, with the file and line of code.</div>
   <p>Find the Slack class name, edit the matching file in <code>styles/app/</code> (or add one and import it in <code>app/index.css</code>),
   and use theme variables such as <code>var(--bg)</code> instead of fixed colors.</p>
 </details>
-
-<h2 id="bugs">Known problems</h2>
-<p>These predate the tooling work, which deliberately changed no behaviour.</p>
-<table>
-  <tr><th>Problem</th><th>Cause</th></tr>
-  <tr><td>Click to edit cannot be turned off</td><td><code>removeEventListener</code> gets a new function, not the one that was added; each re-enable adds another listener (clickToEdit.ts).</td></tr>
-  <tr><td>Old theme classes pile up on <code>body</code></td><td>Only <code>mtslack</code> is removed on theme change, not <code>mtslack--&lt;theme&gt;</code> (runtime.ts:53).</td></tr>
-  <tr><td>Ctrl+Alt+A toggles two things</td><td>Accent and Animations both use <code>a</code> (from the code; not tried in Slack).</td></tr>
-  <tr><td>Tooltips show the wrong shortcut</td><td>They say <code>Ctrl-Shift-</code> (plugins.ts:382); the keys are Ctrl+Alt (base.ts:37).</td></tr>
-</table>
 
 </main>
 <script>
@@ -310,10 +299,10 @@ const steps = [
    'lib/launcher.ts:55-78', 'Target.setDiscoverTargets'],
   ['The script is injected', 'l', 'Twice on purpose: once registered for every future reload, once for the page already open.',
    'lib/launcher.ts:43-53', 'Target.attachToTarget\nPage.addScriptToEvaluateOnNewDocument   // future loads\nRuntime.evaluate                        // right now'],
-  ['CSS and default theme', 'p', 'The stylesheet is applied and the <code>oceanic</code> theme is set immediately, so you see colors before the toolbar appears.',
+  ['CSS and default theme', 'p', 'The stylesheet is applied and the <code>oceanic</code> theme is set immediately, so you see colors before the bolt button appears.',
    'includes/index.ts:16-22', 'applyStylesheet(); init(); markRoot(); listenForChanges(); // then ThemeChanged'],
-  ['Toolbar and modal', 'p', 'Every second the script looks for the Slack workspace. When it is there, it adds the bolt button, loads your saved settings (including your theme) and creates each plugin button.',
-   'includes/plugins.ts:519 (_initSettings)'],
+  ['Bolt button and plugins', 'p', 'Every second the script looks for the Slack workspace. When it is there, it adds the bolt button, loads your saved settings (including your theme) and applies each plugin.',
+   'includes/plugins.ts:359 (_initSettings)'],
   ['You quit', 'l', 'Ctrl+C in the terminal closes that Slack window. Closing Slack ends the command.',
    'lib/launcher.ts:97-107'],
 ];

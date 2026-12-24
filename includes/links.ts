@@ -3,7 +3,6 @@ import { slackPluginsAPI } from './plugins.ts';
 
 class LinksPlugin extends PluginBase {
   linksColor: string;
-  linksColorEnabled: boolean;
 
   constructor() {
     super();
@@ -11,19 +10,12 @@ class LinksPlugin extends PluginBase {
     this.name = 'links';
     this.desc = 'Custom links color';
     this.longDescription = 'Change the links color';
-    this.enabled = true;
     this.shortcut = 'l';
-    this.icon = 'link';
 
     // Specific
     this.linksColor = '#c679dd';
-    this.linksColorEnabled = false;
 
     this.extraContentId = 'customLinks';
-  }
-
-  get tooltipDesc() {
-    return `${this.desc} (current: ${this.linksColor})`;
   }
 
   extraContent() {
@@ -50,55 +42,25 @@ class LinksPlugin extends PluginBase {
       </div>`;
   }
 
-  extraContentOnClick() {
-    const ff = document.querySelector<HTMLInputElement>('#linksColor')!.value;
-    const bg = document.getElementById('customLinksColor')!;
-    if (ff) {
-      this.linksColor = `#${ff}`;
-      bg.style.background = this.linksColor;
-
-      this.applyLinksColor();
+  applyExtraContent() {
+    const value = document.querySelector<HTMLInputElement>('#linksColor')!.value;
+    if (value) {
+      this.linksColor = `#${value}`;
+      document.getElementById('customLinksColor')!.style.background = this.linksColor;
+      this.apply();
     }
   }
 
   apply() {
-    this.applyLinksColor();
-  }
-
-  onToolbarClick() {
-    this.toggleLinksColor();
-  }
-
-  saveSettings() {
-    return {
-      enabled: this.enabled,
-      linksColor: this.linksColor,
-      linksColorEnabled: this.linksColorEnabled,
-    };
-  }
-
-  toggleLinksColor() {
-    this.linksColorEnabled = !this.linksColorEnabled;
-    this.applyLinksColor();
-    slackPluginsAPI.saveSettings();
-  }
-
-  applyLinksColor() {
-    if (this.linksColorEnabled) {
-      document.dispatchEvent(
-        new CustomEvent('LinksChanged', {
-          detail: this.linksColor,
-        })
-      );
+    if (this.enabled) {
+      document.dispatchEvent(new CustomEvent('LinksChanged', { detail: this.linksColor }));
     } else {
       document.dispatchEvent(new CustomEvent('LinksReset', {}));
     }
-
-    slackPluginsAPI.saveSettings();
   }
 
-  isApplied() {
-    return this.linksColorEnabled;
+  saveSettings() {
+    return { enabled: this.enabled, linksColor: this.linksColor };
   }
 }
 

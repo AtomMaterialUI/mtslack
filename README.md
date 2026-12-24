@@ -100,23 +100,15 @@ Then run `mtslack`. Slack opens with your tweaks, using its own profile
 
 ### Slack Tweaks
 
-Since version 2.0 you can also profit from a bunch of **Slack Tweaks** to make the application more enjoyable. You can
-find a button to open the Slack Tweaks on the channels sidebar.
+Since version 2.0 you can also profit from a bunch of **Slack Tweaks** to make the application more enjoyable. The bolt
+button in the bottom right corner opens them.
 
-#### Slack Tweak Control Panel
+Each tweak has a checkbox to turn it on or off, and most have a `Ctrl+Alt` shortcut. These settings are saved in the
+application's Local Storage.
 
-![Slack Tweaks](doc/v2/tweaksSettings.png)
+#### Theme (Ctrl+Alt+T)
 
-This panel controls which tweak toggles are available. **This doesn't actually toggle the tweaks themselves!**.
-
-Once you've enabled a tweak, a new toggle button will appear on the Channel Header. Pressing on these buttons will
-activate the tweak.
-
-You can also activate the toggle using a shortcut.
-
-![Tweaks](doc/v2/tweaksToolbar.png)
-
-These settings are saved in the application's Local Storage.
+Pick a theme from the list. The shortcut loops over the themes.
 
 #### Highlight Code [NEW!] (Ctrl+Alt+H)
 
@@ -133,39 +125,33 @@ function foo() {
 
 #### Modal Overlays (Ctrl+Alt+O)
 
-This button will toggle an overlay to display whenever settings are open.
+Display an overlay whenever settings are open.
 
 #### Dim Absent People (Ctrl+Alt+D)
 
-This button will dim absent people from the sidebar, making the present ones more prominent.
+Dim absent people in the sidebar, making the present ones more prominent.
 
-#### Loop Over selected themes (Ctrl+Alt+T)
+#### Custom Fonts (Ctrl+Alt+F)
 
-This button will loop over the available themes, allowing you to choose a theme in realtime.
+Switch the fonts used in the app with the font you've defined in the Slack Tweaks.
 
-#### Toggle Custom Font (Ctrl+Alt+F)
+#### Custom Monospace Fonts (Ctrl+Alt+M)
 
-Switch the fonts used in the app with the font you've defined in the Slack Tweak Settings.
+Switch the monospace font size and family used in the app with the font you've defined in the Slack Tweaks.
 
-#### Toggle Custom Monospace Font (Ctrl+Alt+M)
+#### Accent Color (Ctrl+Alt+C)
 
-Switch the monospace font size and family used in the app with the font you've defined in the Slack Tweak Settings.
-
-#### Accent Color (Ctrl+Alt+A)
-
-Switch the current theme's accent color with the one of your choice. You can set the desired color in the Slack Tweak
-Settings.
+Switch the current theme's accent color with the one of your choice. You can set the desired color in the Slack Tweaks.
 
 #### Links Color (Ctrl+Alt+L)
 
-Switch the current theme's links color with the one of your choice. You can set the desired color in the Slack Tweak
-Settings.
+Switch the current theme's links color with the one of your choice. You can set the desired color in the Slack Tweaks.
 
-#### Click to Edit
+#### Click to Edit (Ctrl+Alt+E)
 
 Double click on your messages to edit it. If you double click on other people's messages, it will copy it to clipboard.
 
-#### Animations
+#### Animations (Ctrl+Alt+A)
 
 Add animations to your Slack window.
 

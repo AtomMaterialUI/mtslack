@@ -5,7 +5,6 @@ class FontsPlugin extends PluginBase {
   DEFAULT_CUSTOM: string;
   DEFAULT: string;
   fontFamily: string;
-  fontsEnabled: boolean;
 
   constructor() {
     super();
@@ -13,22 +12,15 @@ class FontsPlugin extends PluginBase {
     this.name = 'fonts';
     this.desc = 'Custom Fonts';
     this.longDescription = 'Enter the custom fonts, separated by commas';
-    this.enabled = true;
     this.shortcut = 'f';
-    this.icon = 'text';
 
     // Specific
     this.DEFAULT_CUSTOM = 'Roboto, Slack-Lato, CircularPro, appleLogo, sans-serif';
     this.DEFAULT = 'Slack-Lato, CircularPro, appleLogo, sans-serif';
 
     this.fontFamily = 'Roboto, Slack-Lato, CircularPro, appleLogo, sans-serif';
-    this.fontsEnabled = false;
 
     this.extraContentId = 'customFonts';
-  }
-
-  get tooltipDesc() {
-    return `${this.desc} (current: ${this.fontFamily})`;
   }
 
   extraContent() {
@@ -48,31 +40,16 @@ class FontsPlugin extends PluginBase {
         </button>`;
   }
 
-  extraContentOnClick() {
+  applyExtraContent() {
     const ff = document.querySelector<HTMLInputElement>('#fontFamily')!.value;
     if (ff) {
       this.fontFamily = ff;
-      this.applyFonts();
+      this.apply();
     }
   }
 
-  onToolbarClick() {
-    this.toggleFonts();
-  }
-
-  /**
-   * Toggle the setting
-   */
-  toggleFonts() {
-    this.fontsEnabled = !this.fontsEnabled;
-    this.applyFonts();
-  }
-
-  /**
-   * Apply fonts
-   */
-  applyFonts() {
-    if (this.fontsEnabled) {
+  apply() {
+    if (this.enabled) {
       document.body.style.fontFamily = this.fontFamily;
       document.dispatchEvent(
         new CustomEvent('MainFontChanged', {
@@ -83,30 +60,10 @@ class FontsPlugin extends PluginBase {
       document.body.style.fontFamily = this.DEFAULT;
       document.dispatchEvent(new CustomEvent('MainFontReset', {}));
     }
-    slackPluginsAPI.saveSettings();
   }
 
-  /**
-   * Apply
-   */
-  apply() {
-    this.applyFonts();
-  }
-
-  /**
-   * Save Settings
-   * @returns {{fontFamily: string, fontsEnabled: boolean, enabled: boolean}}
-   */
   saveSettings() {
-    return {
-      enabled: this.enabled,
-      fontFamily: this.fontFamily,
-      fontsEnabled: this.fontsEnabled,
-    };
-  }
-
-  isApplied() {
-    return this.fontsEnabled;
+    return { enabled: this.enabled, fontFamily: this.fontFamily };
   }
 }
 

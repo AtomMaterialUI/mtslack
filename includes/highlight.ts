@@ -6,7 +6,6 @@ class HighlightPlugin extends PluginBase {
   interval: ReturnType<typeof setInterval> | undefined;
   DEFAULT: string;
   theme: string;
-  highlightEnabled: boolean;
   styleTagId: string;
 
   constructor() {
@@ -15,37 +14,26 @@ class HighlightPlugin extends PluginBase {
     this.name = 'highlight';
     this.desc = 'Highlight Code';
     this.longDescription = 'Highlight code using highlight.js';
-    this.enabled = true;
     this.shortcut = 'h';
-    this.icon = 'codeblock';
 
     // Specific
     this.interval = undefined;
     this.DEFAULT = 'atom-one-dark';
     this.theme = 'atom-one-dark';
-    this.highlightEnabled = false;
 
     this.extraContentId = 'hljsTheme';
     this.styleTagId = `hljs-style`;
   }
 
-  init() {
-    super.init();
-    this.applyHighlight();
-  }
-
   unloadLibrary() {
-    if (this.interval) {
-      clearInterval(this.interval);
-    }
-    if (document.getElementById(this.styleTagId)) {
-      document.getElementById(this.styleTagId)!.remove();
-    }
+    clearInterval(this.interval);
+    this.interval = undefined;
+    document.getElementById(this.styleTagId)?.remove();
   }
 
   loadLibrary() {
-    // Do not attempt to load more than once
-    if (document.getElementById(this.styleTagId)) {
+    // Do not attempt to load more than once. The style only appears once fetched, so check the timer
+    if (this.interval) {
       return;
     }
 
@@ -53,6 +41,10 @@ class HighlightPlugin extends PluginBase {
     styles.forEach((src) => {
       const style = fetch(src).then((response) => response.text());
       style.then((css) => {
+        // Turned off or reloaded while fetching
+        if (!this.enabled || document.getElementById(this.styleTagId)) {
+          return;
+        }
         const element = document.createElement('style');
         element.innerHTML = css;
         element.id = `hljs-style`;
@@ -82,10 +74,6 @@ class HighlightPlugin extends PluginBase {
     });
   }
 
-  get tooltipDesc() {
-    return `${this.desc} (theme: ${this.theme})`;
-  }
-
   extraContent() {
     return `
         <input class='c-input_text p-prefs_modal__custom_theme_input' 
@@ -103,30 +91,14 @@ class HighlightPlugin extends PluginBase {
         </button>`;
   }
 
-  extraContentOnClick() {
+  applyExtraContent() {
     this.unloadLibrary();
-
-    const theme = document.querySelector<HTMLInputElement>('#hljsThemeValue')!.value;
-    if (theme) {
-      this.theme = theme;
-      this.applyHighlight();
-    } else {
-      this.theme = this.DEFAULT;
-      this.applyHighlight();
-    }
+    this.theme = document.querySelector<HTMLInputElement>('#hljsThemeValue')!.value || this.DEFAULT;
+    this.apply();
   }
 
-  onToolbarClick() {
-    this.toggleHighlight();
-  }
-
-  toggleHighlight() {
-    this.highlightEnabled = !this.highlightEnabled;
-    this.applyHighlight();
-  }
-
-  applyHighlight() {
-    if (this.highlightEnabled) {
+  apply() {
+    if (this.enabled) {
       this.loadLibrary();
       document.dispatchEvent(new CustomEvent('HighlightChanged', { detail: this.theme }));
       document.body.classList.add('mtslack--hljs');
@@ -135,23 +107,10 @@ class HighlightPlugin extends PluginBase {
       document.dispatchEvent(new CustomEvent('HighlightReset', {}));
       document.body.classList.remove('mtslack--hljs');
     }
-    slackPluginsAPI.saveSettings();
-  }
-
-  apply() {
-    this.applyHighlight();
   }
 
   saveSettings() {
-    return {
-      enabled: this.enabled,
-      highlightEnabled: this.highlightEnabled,
-      theme: this.theme,
-    };
-  }
-
-  isApplied() {
-    return this.highlightEnabled;
+    return { enabled: this.enabled, theme: this.theme };
   }
 }
 

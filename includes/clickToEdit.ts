@@ -2,8 +2,6 @@ import { PluginBase } from './base.ts';
 import { slackPluginsAPI } from './plugins.ts';
 
 class ClickToEditPlugin extends PluginBase {
-  tweakEnabled: boolean;
-
   constructor() {
     super();
     // Mandatory
@@ -12,24 +10,10 @@ class ClickToEditPlugin extends PluginBase {
     this.longDescription = 'Double click on a message to edit or copy message';
     this.enabled = true;
     this.shortcut = 'e';
-    this.icon = 'pencil';
-
-    this.tweakEnabled = true;
   }
 
-  onToolbarClick() {
-    this.toggleHide();
-  }
-
-  /**
-   * Toggle the setting
-   */
-  toggleHide() {
-    this.tweakEnabled = !this.tweakEnabled;
-    this.applyClickToEdit();
-  }
-
-  doEdit(e: MouseEvent) {
+  // One stored reference, so that it can be removed and is never added twice
+  onDoubleClick = (e: MouseEvent) => {
     const target = e.target as Element;
     if (target.classList.contains('p-rich_text_section')) {
       const container = target.closest('.c-message_kit__actions');
@@ -48,39 +32,14 @@ class ClickToEditPlugin extends PluginBase {
         copyItem?.click();
       }
     }
-  }
+  };
 
-  /**
-   * Apply Dim
-   */
-  applyClickToEdit() {
-    if (this.tweakEnabled) {
-      document.addEventListener('dblclick', (e) => this.doEdit(e));
-    } else {
-      document.removeEventListener('dblclick', (e) => this.doEdit(e));
-    }
-    slackPluginsAPI.saveSettings();
-  }
-
-  /**
-   * Apply
-   */
   apply() {
-    this.applyClickToEdit();
-  }
-
-  /**
-   * Save Settings
-   */
-  saveSettings() {
-    return {
-      enabled: this.enabled,
-      tweakEnabled: this.tweakEnabled,
-    };
-  }
-
-  isApplied() {
-    return this.tweakEnabled;
+    if (this.enabled) {
+      document.addEventListener('dblclick', this.onDoubleClick);
+    } else {
+      document.removeEventListener('dblclick', this.onDoubleClick);
+    }
   }
 }
 

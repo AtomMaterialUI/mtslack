@@ -18,8 +18,5 @@ A mtslack color set.
 A color set built into Slack, unrelated to mtslack.
 
 **Tweaks modal**:
-The settings dialog mtslack adds to Slack for switching plugins on and off.
+The settings dialog mtslack adds to Slack for switching plugins on and off and configuring them.
 _Avoid_: Themes modal, Slack themes modal
-
-**Toolbar**:
-The row of plugin buttons mtslack adds to Slack's top bar.
