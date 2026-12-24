@@ -111,4 +111,11 @@ export abstract class PluginBase {
   applyExtraContent() {
     // to be implemented
   }
+
+  /**
+   * Action to run on the extra content, each time it is created
+   */
+  onControlsReady(_$controls: HTMLElement) {
+    // to be implemented
+  }
 }

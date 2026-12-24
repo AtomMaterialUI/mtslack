@@ -153,6 +153,37 @@
       }
     }
 
+    .mtslack-setting__sound {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+
+      /* Only the button: the input forgets its file, so the saved name is shown below */
+      input {
+        flex: 1;
+        width: 110px;
+        color: transparent;
+        font-size: 13px;
+      }
+
+      input::file-selector-button {
+        color: var(--fg, #1d1c1d);
+      }
+
+      button,
+      input::file-selector-button {
+        padding: 4px 12px;
+        border: 1px solid var(--border, #ddd);
+        border-radius: 6px;
+        background: var(--contrast, #fff);
+        cursor: pointer;
+      }
+
+      button {
+        color: inherit;
+      }
+    }
+
     .mtslack-setting__font {
       display: flex;
       gap: 8px;

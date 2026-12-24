@@ -24,7 +24,8 @@ type Settings = Record<string, string>;
 const OUTPUT = path.join(getRootName(), '.verify');
 const BACKUP = path.join(OUTPUT, 'settings-backup.json');
 const BASELINE = path.join(getRootName(), 'scripts/verify-baseline.json');
-const SETTINGS_PREFIX = 'slack_plugins';
+// The settings of each workspace, and the chosen notification sound
+const SETTINGS_PREFIXES = ['slack_plugins', 'mtslack_sound'];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -254,6 +255,59 @@ const answer = 42;</pre>`;
     const count = (id: string) => $<HTMLSelectElement>(`#${id}`).options.length;
     return count('monoFontFamily') > 1 && count('monoFontFamily') < count('fontFamily');
   });
+  await check('notification sound: plays ours, only when on', async () => {
+    // A short silent WAV file, chosen as a user would
+    const wav = new Uint8Array(1644);
+    const view = new DataView(wav.buffer);
+    const text = (offset: number, value: string) => wav.set(new TextEncoder().encode(value), offset);
+    text(0, 'RIFF');
+    view.setUint32(4, 1636, true);
+    text(8, 'WAVEfmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, 8000, true);
+    view.setUint32(28, 16000, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    text(36, 'data');
+    view.setUint32(40, 1600, true);
+
+    const files = new DataTransfer();
+    files.items.add(new File([wav], 'verify.wav', { type: 'audio/wav' }));
+    const input = $<HTMLInputElement>('#soundFile');
+    input.files = files.files;
+    input.dispatchEvent(new Event('change'));
+
+    let played = 0;
+    const { start } = AudioBufferSourceNode.prototype;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      played++;
+      start.apply(this, args);
+    };
+    // Shows a "mtslack test" notification, as the only way to reach the hook
+    const notify = async () => {
+      const { desktop, desktopDelegate, desktopDelegates } = window as any;
+      const id = `mtslack-test-${Date.now()}`;
+      await desktop.notice.notify({
+        ...{ id, msg: id, title: 'mtslack test', content: 'test', body: 'test', channel: 'D000' },
+        ...{ teamId: Object.keys(desktopDelegates)[0], userId: await desktopDelegate.getCurrentUserId() },
+        silent: true, // As Slack's page sends a message
+      });
+      await wait(1000);
+    };
+
+    try {
+      await click('sound');
+      await notify();
+      const whenOn = played;
+      await click('sound');
+      await notify();
+      return whenOn === 1 && played === 1 ? true : `played ${whenOn} times on, ${played - whenOn} off`;
+    } finally {
+      AudioBufferSourceNode.prototype.start = start;
+    }
+  });
   await check('tweaks modal: close button closes it', async () => {
     $('.mtslack-settings__close').click();
     await wait(500);
@@ -304,13 +358,15 @@ const answer = 42;</pre>`;
   return { results, errors };
 }
 
-function readSettings(prefix: string) {
-  return Object.fromEntries(Object.entries(localStorage).filter(([key]) => key.startsWith(prefix)));
+function readSettings(prefixes: string[]) {
+  return Object.fromEntries(
+    Object.entries(localStorage).filter(([key]) => prefixes.some((prefix) => key.startsWith(prefix)))
+  );
 }
 
-function writeSettings(prefix: string, settings: Settings) {
+function writeSettings(prefixes: string[], settings: Settings) {
   for (const key of Object.keys(localStorage)) {
-    if (key.startsWith(prefix)) localStorage.removeItem(key);
+    if (prefixes.some((prefix) => key.startsWith(prefix))) localStorage.removeItem(key);
   }
   for (const [key, value] of Object.entries(settings)) {
     localStorage.setItem(key, value);
@@ -367,11 +423,11 @@ async function run(send: Send): Promise<Outcome> {
 
   // A backup left behind means a previous run was interrupted: it holds the real settings
   if (!fs.existsSync(BACKUP)) {
-    fs.writeFileSync(BACKUP, JSON.stringify(await evaluate(readSettings, SETTINGS_PREFIX)));
+    fs.writeFileSync(BACKUP, JSON.stringify(await evaluate(readSettings, SETTINGS_PREFIXES)));
   }
 
   try {
-    await evaluate(writeSettings, SETTINGS_PREFIX, {});
+    await evaluate(writeSettings, SETTINGS_PREFIXES, {});
     await reload();
     await screenshot('workspace');
 
@@ -403,7 +459,7 @@ async function run(send: Send): Promise<Outcome> {
 
     return { results, errors };
   } finally {
-    await evaluate(writeSettings, SETTINGS_PREFIX, JSON.parse(fs.readFileSync(BACKUP, 'utf-8')));
+    await evaluate(writeSettings, SETTINGS_PREFIXES, JSON.parse(fs.readFileSync(BACKUP, 'utf-8')));
     await send('Page.reload');
     await sleep(8000);
     fs.rmSync(BACKUP);

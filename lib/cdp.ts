@@ -4,6 +4,7 @@ export interface CdpEvent {
   method: string;
   // Depends on the method: the protocol is not typed here
   params: any;
+  sessionId?: string;
 }
 
 export type Send = (method: string, params?: object, sessionId?: string) => Promise<any>;

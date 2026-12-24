@@ -5,6 +5,7 @@ import path from 'node:path';
 import type { Readable, Writable } from 'node:stream';
 
 import { type CdpEvent, connect, type Send } from './cdp.ts';
+import { watchNotifications } from './notifications.ts';
 
 const CLIENT_URL = 'https://app.slack.com/client';
 
@@ -50,11 +51,13 @@ export function watchWindows(
       console.error(`The tweaks failed: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
     }
     onWindow((method, params) => send(method, params, sessionId), identifier);
+    await notifications.enable(sessionId);
   };
 
   const send = connect(toSlack, fromSlack, (event) => {
     const { method, params } = event;
     onEvent(event);
+    notifications.handle(event);
     if (method === 'Target.targetDestroyed') {
       windows.delete(params.targetId);
       return;
@@ -74,6 +77,8 @@ export function watchWindows(
       })
     );
   });
+
+  const notifications = watchNotifications(send);
 
   return send('Target.setDiscoverTargets', { discover: true });
 }

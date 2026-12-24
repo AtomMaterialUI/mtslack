@@ -84,6 +84,7 @@ export function createSetting(plugin: PluginBase, onChange: () => void) {
         onChange();
       });
     }
+    plugin.onControlsReady($controls);
     $setting.append($controls);
   }
 

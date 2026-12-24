@@ -158,6 +158,17 @@ Double click on your messages to edit it. If you double click on other people's 
 
 Add animations to your Slack window.
 
+#### Notification Sound
+
+Play your own sound for message notifications. Turn it on and choose an audio file of up to 1 MB in the Slack Tweaks.
+
+- Muted channels, Slack's "Do Not Disturb" and reminders stay silent.
+- The app checks macOS Focus and your sound preference too late for this tweak to see them: your sound still plays
+  during a Focus, or with Slack's sound set to "None". Turn the tweak off to silence it.
+- Only message notifications change, not huddles or calls.
+- This hooks into Slack's internal code, so an update can break it. Slack's own sound then plays, and the terminal
+  says why.
+
 
 ----
 

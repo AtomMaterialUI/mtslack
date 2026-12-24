@@ -126,9 +126,8 @@ export const slackPluginsAPI = {
       settings[key] = plugin.saveSettings();
     });
 
-    if (!localStorage.getItem(this.LOCAL_STORAGE)) {
-      localStorage.setItem(this.LOCAL_STORAGE, JSON.stringify(settings));
-    }
+    // The fallback must stay current: the workspace name is not always on screen when settings are loaded
+    localStorage.setItem(this.LOCAL_STORAGE, JSON.stringify(settings));
     localStorage.setItem(`${this.LOCAL_STORAGE}${workspaceName}`, JSON.stringify(settings));
   },
 
