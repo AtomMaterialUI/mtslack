@@ -10,6 +10,13 @@ interface ThemeSource {
   [color: string]: string;
 }
 
+// For Slack variables that take the channels rather than a color
+const toRgb = (hex: string) =>
+  hex
+    .match(/[\da-f]{2}/gi)!
+    .map((channel) => parseInt(channel, 16))
+    .join(', ');
+
 const toTheme = (theme: ThemeSource) => {
   return {
     name: theme.name,
@@ -22,11 +29,14 @@ const toTheme = (theme: ThemeSource) => {
     accent2T: `${theme.keywords}70`,
     bg: theme.background,
     fg: theme.foreground,
+    // For Slack's older variables, which take the channels rather than a color
+    fgRgb: toRgb(theme.foreground),
     text: theme.text,
     selectBg: theme.selectBg,
     selectFg: theme.selectFg,
     selectFg2: theme.selectFg2,
     button: theme.button,
+    buttonRgb: toRgb(theme.button),
     secondBg: theme.second,
     disabled: theme.disabled,
     contrast: theme.contrast,
@@ -65,11 +75,13 @@ const generateCSS = (theme: ReturnType<typeof toTheme>) => {
   --accent2T: ${theme.accent2T};
   --bg: ${theme.bg};
   --fg: ${theme.fg};
+  --fgRgb: ${theme.fgRgb};
   --text: ${theme.text};
   --selectBg: ${theme.selectBg};
   --selectFg: ${theme.selectFg};
   --selectFg2: ${theme.selectFg2};
   --button: ${theme.button};
+  --buttonRgb: ${theme.buttonRgb};
   --secondBg: ${theme.secondBg};
   --disabled: ${theme.disabled};
   --contrast: ${theme.contrast};

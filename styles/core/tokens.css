@@ -1,11 +1,13 @@
 /*
  * Slack paints most of its interface from color tokens: pointing them at the theme colors it up without chasing class
- * names. Slack redefines them on body for its dark mode, so that is where they are overridden.
+ * names. Slack redefines them on body for its dark mode, and again on wrappers such as the sidebar's, so they are
+ * overridden in all those places.
  *
  * Only tokens with a meaning are mapped. Palette, brand and constant colors (white text on a colored button) stay, as do
  * the tokens for text and surfaces drawn over inverted backgrounds.
  */
-#mtslack body {
+#mtslack body,
+#mtslack [class*='sk-client-theme--'] {
   /* Text and icons */
   --dt_color-content-pry: var(--fg);
   --dt_color-content-sec: var(--fg);
@@ -14,6 +16,7 @@
   --dt_color-content-hgl-2: var(--green);
   --dt_color-content-hgl-3: var(--yellow);
   --dt_color-content-imp: var(--red);
+  --dt_color-content-education: var(--accent2);
 
   /* Sidebar and top bar */
   --dt_color-theme-content-pry: var(--fg);
@@ -28,6 +31,9 @@
   --dt_color-base-ter: var(--button);
   --dt_color-ctr-pry: var(--contrast);
   --dt_color-ctr-sec: var(--contrast);
+  --dt_color-base-education: color-mix(in srgb, var(--accent2) 15%, transparent);
+  --dt_color-theme-surf-inv-pry: color-mix(in srgb, var(--fg) 13%, transparent);
+  --dt_color-theme-surf-inv-ter: color-mix(in srgb, var(--fg) 8%, transparent);
 
   /* Hovered, pressed and selected */
   --dt_color-surf-pry: color-mix(in srgb, var(--fg) 6%, transparent);
@@ -45,4 +51,16 @@
   --dt_color-otl-hgl-1: var(--accent2);
   --dt_color-otl-imp: var(--red);
   --dt_color-theme-otl-inv-pry: var(--border);
+
+  /* Older variables, still used in places: they take "r, g, b" */
+  --sk_foreground_min: var(--fgRgb);
+  --sk_foreground_low: var(--fgRgb);
+  --sk_foreground_high: var(--fgRgb);
+  --sk_foreground_max: var(--fgRgb);
+}
+
+/* Promo cards of these views are pale palette colors, on which the theme's text cannot be read */
+#mtslack .p-workspace__primary_view_body {
+  --dt_color-plt-indigo-0: var(--buttonRgb);
+  --dt_color-plt-indigo-5: var(--buttonRgb);
 }
