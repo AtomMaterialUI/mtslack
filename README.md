@@ -173,6 +173,11 @@ default.
   left out. "Forget" in the Slack Tweaks erases them.
 - There are no suggestions in lists, quotes and code, or while Slack shows its own list of names or emojis.
 
+#### Privacy Blur (Ctrl+Alt+P)
+
+Blurs messages, names and channels, for when you share your screen. Point at one to read it. It is off by default, and
+stays on until you turn it off. It does not cover macOS notifications.
+
 #### Notification Sound
 
 Play your own sound for message notifications. Turn it on and choose an audio file of up to 1 MB in the Slack Tweaks.

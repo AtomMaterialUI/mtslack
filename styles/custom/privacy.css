@@ -1,0 +1,8 @@
+/* Messages, the sidebar and most lists are rows of Slack's virtual lists. The emoji picker is one too */
+
+.mtslack--privacy {
+  .c-virtual_list__item:not(:hover, .p-emoji_picker *),
+  .p-view_header:not(:hover) {
+    filter: blur(6px);
+  }
+}

@@ -195,6 +195,13 @@ const answer = 42;</pre>`;
   });
   fake.remove();
 
+  const row = document.createElement('div');
+
+  row.className = 'c-virtual_list__item';
+  document.body.append(row);
+  await toggle('privacy', () => getComputedStyle(row).filter.startsWith('blur'));
+  row.remove();
+
   await check('shortcut Ctrl+Alt+D toggles dim and its checkbox', async () => {
     await press('d');
     const on = bodyHas('mtslack--dim') && checkbox('hideAway').checked;
