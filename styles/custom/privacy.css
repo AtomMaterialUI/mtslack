@@ -2,7 +2,15 @@
 
 .mtslack--privacy {
   .c-virtual_list__item:not(:hover, .p-emoji_picker *),
-  .p-view_header:not(:hover) {
-    filter: blur(6px);
+  .p-view_header:not(:hover),
+  .p-flexpane_header:not(:hover),
+  [data-qa='workspace_actions_button']:not(:hover),
+  [data-qa='top_nav_search']:not(:hover),
+  [data-qa='channel_tab_bar']:not(:hover),
+  /* Its placeholder names the channel, and it may hold a draft. Slack keeps it focused, hence the second rule */
+  [data-qa='message_input']:not(:hover, :focus-within),
+  [data-qa='message_input'] .ql-placeholder {
+    /* Over the themes, which reset the filter of some elements */
+    filter: blur(6px) !important;
   }
 }

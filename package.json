@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node ./main.ts",
+    "app": "node scripts/app.ts",
+    "preapp": "npm run build",
     "minor": "npm version minor && npm publish",
     "major": "npm version major && npm publish",
     "build": "node scripts/build.ts",

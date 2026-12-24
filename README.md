@@ -91,6 +91,16 @@ Then run `mtslack`. Slack opens with your tweaks, using its own profile
 - Start Slack through `mtslack`: opening it normally gives you the untouched app.
 - `mtslack` never modifies Slack.app.
 
+### Open it like an app
+
+From a clone, run `npm run app` to create `~/Applications/mtslack.app`. Open it from Spotlight or Finder, or keep it in
+the Dock. No terminal is needed, and quitting Slack stops it.
+
+- It runs the code of your clone. Run `npm run app` again after pulling changes, moving the folder or changing your
+  Node version.
+- What it prints goes to `~/Library/Logs/mtslack.log`.
+- Slack keeps its own Dock icon while it runs.
+
 ### Troubleshooting
 
 - **The sign-in link opens your normal Slack:** quit the normal Slack, then sign in again from the `mtslack` window.

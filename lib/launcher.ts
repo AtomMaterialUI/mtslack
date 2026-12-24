@@ -13,7 +13,7 @@ const CLIENT_URL = 'https://app.slack.com/client';
 // Slack refuses remote debugging on its default profile, so we need our own.
 const PROFILE = path.join(os.homedir(), 'Library/Application Support/mtslack');
 
-function findSlack() {
+export function findSlack() {
   const candidates = [`${os.homedir()}/Applications`, '/Applications'].map(
     (dir) => `${dir}/Slack.app/Contents/MacOS/Slack`
   );
