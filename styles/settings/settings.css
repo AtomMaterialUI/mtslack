@@ -86,6 +86,7 @@
     margin-top: 8px;
 
     input[type='text'],
+    input[type='number'],
     select {
       width: 100%;
       margin: 0;
@@ -95,6 +96,54 @@
       background: var(--contrast, #fff);
       color: inherit;
       font-size: 14px;
+    }
+
+    /* A customizable select, as the native menu of macOS cannot show each option in its own font */
+    .mtslack-setting__font select {
+      &,
+      &::picker(select) {
+        appearance: base-select;
+      }
+
+      min-width: 0;
+
+      &::picker(select) {
+        max-height: 320px;
+        overflow-y: auto;
+        border: 1px solid var(--border, #ddd);
+        border-radius: 6px;
+        background: var(--contrast, #fff);
+        color: var(--fg, #1d1c1d);
+      }
+
+      option {
+        padding: 6px 10px;
+        background: transparent;
+        color: inherit;
+        font-size: 15px;
+        /* There are many fonts: only render those in view */
+        content-visibility: auto;
+        contain-intrinsic-height: auto 34px;
+
+        &:hover,
+        &:focus {
+          background: var(--active, #eee);
+        }
+      }
+    }
+
+    .mtslack-setting__font {
+      display: flex;
+      gap: 8px;
+
+      select {
+        flex: 1;
+      }
+
+      input[type='number'] {
+        flex: none;
+        width: 80px;
+      }
     }
 
     input[type='color'] {

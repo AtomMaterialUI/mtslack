@@ -28,9 +28,17 @@ export function showModal(title: string, plugins: PluginBase[], onChange: () => 
     if (target === $dialog) $dialog.close();
   });
   $dialog.addEventListener('close', () => $dialog.remove());
-  // Slack cancels the default action of Escape, so the dialog does not close by itself
-  $dialog.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') $dialog.close();
+  // Slack cancels the default action of Escape, so neither the dialog nor its lists close by themselves
+  $dialog.addEventListener('keydown', ({ key, target }) => {
+    if (key !== 'Escape') return;
+    const $list = (target as Element).closest('select');
+    if ($list?.matches(':open')) {
+      // Nothing closes the list of a select, apart from taking the select off the page
+      $list.replaceWith($list);
+      $list.focus();
+    } else {
+      $dialog.close();
+    }
   });
 
   document.body.append($dialog);

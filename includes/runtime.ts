@@ -14,9 +14,9 @@ declare global {
     AccentReset: CustomEvent;
     LinksChanged: CustomEvent<string>;
     LinksReset: CustomEvent;
-    MainFontChanged: CustomEvent<string>;
+    MainFontChanged: CustomEvent<{ family: string; size: string }>;
     MainFontReset: CustomEvent;
-    MonoFontChanged: CustomEvent<{ family: string; size?: string }>;
+    MonoFontChanged: CustomEvent<{ family: string; size: string }>;
     MonoFontReset: CustomEvent;
   }
 }
@@ -37,6 +37,16 @@ export function markRoot() {
 }
 
 const removeStyle = (id: string) => document.getElementById(id)?.remove();
+
+// Messages, the composer and the channel list
+const TEXT_SELECTORS = [
+  '.c-message__body',
+  '.c-message_kit__blocks',
+  '.p-rich_text_section',
+  '.p-rich_text_list',
+  '.ql-editor',
+  '.p-channel_sidebar__name',
+].join(', ');
 
 function replaceStyle(id: string, css: string) {
   removeStyle(id);
@@ -72,8 +82,14 @@ export function listenForChanges() {
   );
   document.addEventListener('LinksReset', () => removeStyle('slackCustomLinks'));
 
-  document.addEventListener('MainFontChanged', ({ detail }) =>
-    replaceStyle('slackCustomMainFont', `:root { --fontFamily: ${detail}; }`)
+  // Slack sets its text sizes on each element, so the size has to target them
+  document.addEventListener('MainFontChanged', ({ detail: { family, size } }) =>
+    replaceStyle(
+      'slackCustomMainFont',
+      `:root { --fontFamily: ${family}; }
+      body { font-family: ${family} !important; }
+      ${size ? `${TEXT_SELECTORS} { font-size: ${size} !important; }` : ''}`
+    )
   );
   document.addEventListener('MainFontReset', () => removeStyle('slackCustomMainFont'));
 

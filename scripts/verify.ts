@@ -93,12 +93,12 @@ async function pageChecks() {
   await toggle('accent', () => rootVar('--accent') === '#80cbc4');
   const themeLinks = rootVar('--accent2');
   await toggle('links', () => rootVar('--accent2') === '#c679dd' && themeLinks !== '#c679dd');
-  await toggle('fonts', () => document.body.style.fontFamily.includes('Roboto'));
+  const style = (selector: string, property: 'fontFamily' | 'fontSize') => getComputedStyle($(selector))[property];
+  await toggle('fonts', () => style('body', 'fontFamily').includes('Roboto'));
   const code = document.createElement('code');
   code.className = 'c-mrkdwn__code';
   document.body.append(code);
-  await toggle('monofonts', () => getComputedStyle(code).fontFamily.startsWith('Monaco'));
-  code.remove();
+  await toggle('monofonts', () => getComputedStyle(code).fontSize === '12px');
   await toggle('hideAway', () => bodyHas('mtslack--dim'));
   await toggle('overlay', () => bodyHas('mtslack--overlay'));
 
@@ -218,20 +218,41 @@ const answer = 42;</pre>`;
     await click('accent');
     return applied;
   });
-  await check('tweaks modal: typed fonts apply', async () => {
-    await click('fonts');
-    const input = $<HTMLInputElement>('#fontFamily');
-    const previous = input.value;
-    const type = async (value: string) => {
-      input.value = value;
-      input.dispatchEvent(new Event('change'));
+  await check('tweaks modal: chosen fonts and sizes apply', async () => {
+    const set = async (id: string, value: string) => {
+      const control = $<HTMLInputElement>(`#${id}`);
+      control.value = value;
+      control.dispatchEvent(new Event('change'));
       await wait();
     };
-    await type('Georgia');
-    const applied = document.body.style.fontFamily.includes('Georgia');
-    await type(previous);
     await click('fonts');
-    return applied;
+    await click('monofonts');
+    await set('fontFamily', 'Georgia');
+    await set('fontSize', '18');
+    await set('monoFontFamily', 'Courier New');
+    await set('monoFontSize', '20');
+    const applied = {
+      font: style('body', 'fontFamily').includes('Georgia'),
+      channelSize: style('.p-channel_sidebar__name', 'fontSize') === '18px',
+      code: getComputedStyle(code).fontFamily.includes('Courier New') && getComputedStyle(code).fontSize === '20px',
+    };
+    await set('fontFamily', 'Roboto');
+    await set('fontSize', '');
+    await set('monoFontFamily', 'Monaco');
+    await set('monoFontSize', '12');
+    await click('fonts');
+    await click('monofonts');
+    code.remove();
+    return (
+      Object.entries(applied)
+        .filter(([, ok]) => !ok)
+        .map(([name]) => `not applied: ${name}`)
+        .join(', ') || true
+    );
+  });
+  await check('tweaks modal: only monospace fonts offered for code', () => {
+    const count = (id: string) => $<HTMLSelectElement>(`#${id}`).options.length;
+    return count('monoFontFamily') > 1 && count('monoFontFamily') < count('fontFamily');
   });
   await check('tweaks modal: close button closes it', async () => {
     $('.mtslack-settings__close').click();

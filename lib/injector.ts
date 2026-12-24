@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { listFonts } from './fonts.ts';
 import { getRootName } from './utils.ts';
 
 // Names the injected script in stack traces
@@ -16,7 +17,11 @@ export function buildSource() {
     const run = () => {
       if (window.mtslackInjected) return;
       window.mtslackInjected = true;
-      const mtslackData = { css: ${JSON.stringify(readDist('slack.min.css'))}, themes: ${readDist('themes.json')} };
+      const mtslackData = {
+        css: ${JSON.stringify(readDist('slack.min.css'))},
+        themes: ${readDist('themes.json')},
+        fonts: ${JSON.stringify(listFonts())},
+      };
       ${readDist('plugins.js')}
     };
 

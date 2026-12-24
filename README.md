@@ -133,11 +133,13 @@ Dim absent people in the sidebar, making the present ones more prominent.
 
 #### Custom Fonts (Ctrl+Alt+F)
 
-Switch the fonts used in the app with the font you've defined in the Slack Tweaks.
+Pick one of your installed fonts, previewed in the list, in the Slack Tweaks, and optionally a size in pixels for
+messages and channel names.
 
 #### Custom Monospace Fonts (Ctrl+Alt+M)
 
-Switch the monospace font size and family used in the app with the font you've defined in the Slack Tweaks.
+Pick one of your installed monospace fonts and the size of code in the Slack Tweaks. Restart mtslack to list newly
+installed fonts.
 
 #### Accent Color (Ctrl+Alt+C)
 
