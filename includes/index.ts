@@ -12,6 +12,7 @@ import './dim.ts';
 import './overlay.ts';
 import './animations.ts';
 import './sound.ts';
+import './autocomplete.ts';
 import { applyStylesheet, listenForChanges, markRoot, themes } from './runtime.ts';
 
 applyStylesheet();

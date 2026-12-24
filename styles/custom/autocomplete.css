@@ -1,0 +1,15 @@
+.mtslack-ghost {
+  position: fixed;
+  z-index: 1000;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.mtslack-setting__words {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

@@ -158,6 +158,21 @@ Double click on your messages to edit it. If you double click on other people's 
 
 Add animations to your Slack window.
 
+#### Autocomplete (Ctrl+Alt+S)
+
+Shows how your sentence may go on, in grey after the cursor. Tab accepts it and Escape dismisses it. It is off by
+default.
+
+- Phrases you often send come first. It learns them from the messages you send while it is on, and a phrase has to be
+  sent twice before it is suggested.
+- Otherwise, once you pause after a space, Apple's on-device model suggests what comes next. It reads your draft and the
+  last two messages above it. Nothing leaves your Mac, and nothing is logged. Check that your company allows it.
+- The model needs an Apple Silicon Mac on macOS 26 or later with Apple Intelligence turned on, and Xcode's command
+  line tools when building. Without them, only learned phrases are suggested.
+- Word counts, not whole messages, are kept on your Mac in the `mtslack` profile. Numbers, links, mentions and code are
+  left out. "Forget" in the Slack Tweaks erases them.
+- There are no suggestions in lists, quotes and code, or while Slack shows its own list of names or emojis.
+
 #### Notification Sound
 
 Play your own sound for message notifications. Turn it on and choose an audio file of up to 1 MB in the Slack Tweaks.
