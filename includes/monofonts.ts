@@ -23,7 +23,14 @@ class MonoFontsPlugin extends FontPlugin {
   }
 
   change(family: string, size: string) {
-    document.dispatchEvent(new CustomEvent('MonoFontChanged', { detail: { family, size } }));
+    document.dispatchEvent(
+      new CustomEvent('MonoFontChanged', {
+        detail: {
+          family,
+          size,
+        },
+      })
+    );
   }
 
   reset() {

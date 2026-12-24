@@ -17,9 +17,11 @@ function findSlack() {
     (dir) => `${dir}/Slack.app/Contents/MacOS/Slack`
   );
   const binary = candidates.find((candidate) => fs.existsSync(candidate));
+
   if (!binary) {
     throw new Error(`Could not find Slack. Looked in:\n  ${candidates.join('\n  ')}`);
   }
+
   return binary;
 }
 
@@ -42,33 +44,44 @@ export function watchWindows(
   const windows = new Map<string, Promise<void>>();
 
   const inject = async (targetId: string) => {
-    const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+    const { sessionId } = await send('Target.attachToTarget', {
+      targetId,
+      flatten: true,
+    });
+
     await send('Page.enable', {}, sessionId);
     const source = getSource();
     const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId);
     const { exceptionDetails } = await send('Runtime.evaluate', { expression: source }, sessionId);
+
     if (exceptionDetails) {
       console.error(`The tweaks failed: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
     }
+
     onWindow((method, params) => send(method, params, sessionId), identifier);
     await notifications.enable(sessionId);
   };
 
   const send = connect(toSlack, fromSlack, (event) => {
     const { method, params } = event;
+
     onEvent(event);
     notifications.handle(event);
     if (method === 'Target.targetDestroyed') {
       windows.delete(params.targetId);
       return;
     }
+
     if (method !== 'Target.targetCreated' && method !== 'Target.targetInfoChanged') {
       return;
     }
+
     const { targetId, type, url } = params.targetInfo;
+
     if (type !== 'page' || !url.startsWith(CLIENT_URL) || windows.has(targetId)) {
       return;
     }
+
     windows.set(
       targetId,
       inject(targetId).catch((error) => {
@@ -90,6 +103,7 @@ export function launch(getSource: () => string, onWindow?: OnWindow, onEvent?: (
 
   child.stderr!.on('data', (data) => {
     const refusal = String(data).match(/Refusing to launch.*/);
+
     if (refusal) {
       console.error(refusal[0]);
     }
@@ -104,6 +118,7 @@ export function launch(getSource: () => string, onWindow?: OnWindow, onEvent?: (
       console.error('Slack closed right away. Is another mtslack Slack window already open?');
       process.exit(1);
     }
+
     process.exit(code ?? 0);
   });
 

@@ -14,37 +14,65 @@ const NOTIFY = /notify:([\w$]+)=>(?=\(0,[\w$.]+\)\([\w$.]+NOTIFY,)/;
  */
 export function findNotify(source: string) {
   const match = source.match(NOTIFY);
+
   if (!match) return;
+
   const before = source.slice(0, match.index! + match[0].length).split('\n');
-  return { argument: match[1], lineNumber: before.length - 1, columnNumber: before.at(-1)!.length };
+
+  return {
+    argument: match[1],
+    lineNumber: before.length - 1,
+    columnNumber: before.at(-1)!.length,
+  };
 }
 
-// Only mutes once the page says it has a sound to play, so that a notification never goes silent.
-// Slack's page sends messages as `silent`: the desktop app adds the sound afterwards, unless it is 'none'.
-export const muteCondition = (argument: string) => `(() => {
+/**
+ * Only mutes once the page says it has a sound to play, so that a notification never goes silent.
+ * Slack's page sends messages as `silent`: the desktop app adds the sound afterwards, unless it is 'none'.
+ */
+export const muteCondition = (argument: string) => {
+  /// language=JavaScript
+  return `(() => {
   if (document.documentElement.dataset.mtslackSound && ${argument}.sound !== 'none') {
     ${argument}.sound = 'none';
     ${argument}.silent = true;
     window.dispatchEvent(new CustomEvent('mtslack:notify'));
   }
 })(), false`;
+};
 
 const warn = (reason: string) => console.error(`Slack keeps its own notification sound: ${reason}`);
 
 export function watchNotifications(send: Send) {
   const preloaded = new Set<string>();
 
-  // Each load of the window parses the preload script anew
+  /**
+   * Each load of the window parses the preload script anew
+   */
   const hook = async (sessionId: string, scriptId: string) => {
     const { scriptSource } = await send('Debugger.getScriptSource', { scriptId }, sessionId);
     const found = findNotify(scriptSource);
+
     if (!found) {
       warn('its notify function was not found.');
       return;
     }
+
     const { argument, lineNumber, columnNumber } = found;
-    const location = { scriptId, lineNumber, columnNumber };
-    await send('Debugger.setBreakpoint', { location, condition: muteCondition(argument) }, sessionId);
+    const location = {
+      scriptId,
+      lineNumber,
+      columnNumber,
+    };
+
+    await send(
+      'Debugger.setBreakpoint',
+      {
+        location,
+        condition: muteCondition(argument),
+      },
+      sessionId
+    );
   };
 
   return {

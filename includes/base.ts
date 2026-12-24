@@ -63,6 +63,7 @@ export abstract class PluginBase {
 
     // The modal may be open while a shortcut is used
     const $checkbox = document.querySelector<HTMLInputElement>(`#mtslack_setting_${this.name}`);
+
     if ($checkbox) {
       $checkbox.checked = enabled;
     }
@@ -77,12 +78,14 @@ export abstract class PluginBase {
    */
   loadSettings(settings: Settings = {}) {
     const loaded = { ...settings };
+
     for (const key of LEGACY_STATE_KEYS) {
       if (key in loaded) {
         loaded.enabled = loaded[key];
         delete loaded[key];
       }
     }
+
     Object.assign(this, loaded);
   }
 

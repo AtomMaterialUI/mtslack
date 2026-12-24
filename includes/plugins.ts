@@ -20,8 +20,10 @@ export const slackPluginsAPI = {
 
   _insertTooltip() {
     const $tooltipContainer = document.createElement('div');
+
     $tooltipContainer.style.cssText = 'display: none;';
     $tooltipContainer.className = 'mtslack-tooltip';
+    /// language=HTML
     $tooltipContainer.innerHTML = `
     <div class="ReactModalPortal2">
         <div class="ReactModal__Overlay ReactModal__Overlay--after-open c-popover c-popover--no-pointer c-popover--z_above_fs c-popover--fade" 
@@ -56,7 +58,9 @@ export const slackPluginsAPI = {
    */
   _insertPluginSection() {
     const $fabButton = document.createElement('div');
+
     $fabButton.id = 'pluginsSection';
+    /// language=HTML
     $fabButton.innerHTML = `<button class='p-fab c-icon c-icon--bolt-filled'></button>`;
     $fabButton.addEventListener('mouseover', () => {
       this.$tooltipContainer!.style.display = 'block';
@@ -87,6 +91,7 @@ export const slackPluginsAPI = {
     } else if ($newWorkspace) {
       workspaceName = $newWorkspace.textContent!;
     }
+
     return workspaceName;
   },
 
@@ -98,18 +103,20 @@ export const slackPluginsAPI = {
 
     try {
       let savedSettings = localStorage.getItem(`${this.LOCAL_STORAGE}${workspaceName}`);
+
       if (!savedSettings) {
         savedSettings = localStorage.getItem(`${this.LOCAL_STORAGE}`);
       }
-      if (savedSettings) {
-        const parsed = JSON.parse(savedSettings);
 
-        Object.entries(this.plugins).forEach(([key, plugin]) => {
-          if (parsed[key]) {
-            plugin.loadSettings(parsed[key]);
-          }
-        });
-      }
+      if (!savedSettings) return;
+
+      const parsed = JSON.parse(savedSettings);
+
+      Object.entries(this.plugins).forEach(([key, plugin]) => {
+        if (parsed[key]) {
+          plugin.loadSettings(parsed[key]);
+        }
+      });
     } catch {
       // do nothing
     }
@@ -122,6 +129,7 @@ export const slackPluginsAPI = {
     const workspaceName = this.getWorkspaceName();
 
     const settings: Record<string, Settings> = {};
+
     Object.entries(this.plugins).forEach(([key, plugin]) => {
       settings[key] = plugin.saveSettings();
     });
@@ -153,8 +161,9 @@ export const slackPluginsAPI = {
         return;
       }
 
-      const getWorkspace = () =>
-        document.querySelector('.p-workspace-layout') || document.querySelector('.p-client_workspace');
+      const getWorkspace = () => {
+        return document.querySelector('.p-workspace-layout') || document.querySelector('.p-client_workspace');
+      };
 
       this.clientLoaded = !!getWorkspace();
 

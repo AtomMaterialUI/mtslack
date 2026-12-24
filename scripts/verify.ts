@@ -9,7 +9,6 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-
 import type { Readable, Writable } from 'node:stream';
 
 import type { Send } from '../lib/cdp.ts';
@@ -18,7 +17,10 @@ import { spawnSlack, watchWindows } from '../lib/launcher.ts';
 import { getRootName } from '../lib/utils.ts';
 
 type Results = Record<string, unknown>;
-type Outcome = { results: Results; errors: string[] };
+type Outcome = {
+  results: Results;
+  errors: string[];
+};
 type Settings = Record<string, string>;
 
 const OUTPUT = path.join(getRootName(), '.verify');
@@ -29,28 +31,47 @@ const SETTINGS_PREFIXES = ['slack_plugins', 'mtslack_sound'];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Runs in the Slack page
+/**
+ * Runs in the Slack page
+ */
 async function pageChecks() {
   const results: Results = {};
   const errors: string[] = [];
+
   const onError = (event: ErrorEvent) => errors.push(event.message);
+
   window.addEventListener('error', onError);
 
   const wait = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
+
   const $ = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+
   const rootVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
   const bodyHas = (name: string) => document.body.classList.contains(name);
+
   const visible = (element: HTMLElement | null) => !!element && element.offsetWidth > 0;
+
   const checkbox = (name: string) => $<HTMLInputElement>(`#mtslack_setting_${name}`);
+
   const click = async (name: string) => {
     checkbox(name).click();
     await wait();
   };
+
   const press = async (key: string) => {
     const keyCode = key.toUpperCase().charCodeAt(0);
-    document.dispatchEvent(new KeyboardEvent('keydown', { keyCode, ctrlKey: true, altKey: true }));
+
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        keyCode,
+        ctrlKey: true,
+        altKey: true,
+      })
+    );
     await wait();
   };
+
   const check = async (name: string, run: () => unknown) => {
     try {
       results[name] = await run();
@@ -58,7 +79,10 @@ async function pageChecks() {
       results[name] = `error: ${(error as Error).message}`;
     }
   };
-  // Clicks a checkbox of the modal twice and records whether the effect appears and disappears
+
+  /**
+   * Clicks a checkbox of the modal twice and records whether the effect appears and disappears
+   */
   const toggle = async (name: string, isOn: () => boolean) => {
     await check(`${name}: turns on`, async () => {
       await click(name);
@@ -71,8 +95,10 @@ async function pageChecks() {
   };
 
   await check('stylesheet applied', () => {
-    const count = (rules: ArrayLike<CSSRule>): number =>
-      Array.from(rules).reduce((total, rule) => total + 1 + count((rule as CSSGroupingRule).cssRules ?? []), 0);
+    const count = (rules: ArrayLike<CSSRule>): number => {
+      return Array.from(rules).reduce((total, rule) => total + 1 + count((rule as CSSGroupingRule).cssRules ?? []), 0);
+    };
+
     return document.adoptedStyleSheets.some((sheet) => count(sheet.cssRules) > 1000);
   });
   await check('default theme applied', () => bodyHas('mtslack--oceanic') && rootVar('--bg') === '#263238');
@@ -84,19 +110,23 @@ async function pageChecks() {
     return visible($('.mtslack-settings'));
   });
   await check('tweaks modal: listed plugins', () => document.querySelectorAll('.mtslack-setting').length);
-  await check('tweaks modal: features on by default', () =>
-    [...document.querySelectorAll<HTMLInputElement>('.mtslack_setting__checkbox')]
+  await check('tweaks modal: features on by default', () => {
+    return [...document.querySelectorAll<HTMLInputElement>('.mtslack_setting__checkbox')]
       .filter((input) => input.checked)
       .map((input) => input.id.replace('mtslack_setting_', ''))
-      .join(', ')
-  );
+      .join(', ');
+  });
 
   await toggle('accent', () => rootVar('--accent') === '#80cbc4');
   const themeLinks = rootVar('--accent2');
+
   await toggle('links', () => rootVar('--accent2') === '#c679dd' && themeLinks !== '#c679dd');
+
   const style = (selector: string, property: 'fontFamily' | 'fontSize') => getComputedStyle($(selector))[property];
+
   await toggle('fonts', () => style('body', 'fontFamily').includes('Roboto'));
   const code = document.createElement('code');
+
   code.className = 'c-mrkdwn__code';
   document.body.append(code);
   await toggle('monofonts', () => !!$('#slackCustomMonoFont') && getComputedStyle(code).fontSize === '12px');
@@ -115,6 +145,8 @@ async function pageChecks() {
 
   // Fake message and code block, so that no real message is touched
   const fake = document.createElement('div');
+
+  /// language=HTML
   fake.innerHTML = `
     <div class="c-message_kit__actions">
       <button aria-label="More actions"></button>
@@ -125,13 +157,16 @@ const answer = 42;</pre>`;
   document.body.append(fake);
 
   let opened = 0;
+
   fake.querySelector('button')!.addEventListener('click', () => opened++);
+
   const doubleClickOpensMenu = async () => {
     opened = 0;
     fake.querySelector('.p-rich_text_section')!.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
     await wait();
     return opened > 0;
   };
+
   await check('clickToEdit: opens message actions', doubleClickOpensMenu);
   await check('clickToEdit: turns off', async () => {
     await click('clickToEdit');
@@ -163,40 +198,53 @@ const answer = 42;</pre>`;
   await check('shortcut Ctrl+Alt+D toggles dim and its checkbox', async () => {
     await press('d');
     const on = bodyHas('mtslack--dim') && checkbox('hideAway').checked;
+
     await press('d');
     return on && !bodyHas('mtslack--dim') && !checkbox('hideAway').checked;
   });
   await check('shortcut Ctrl+Alt+C toggles accent only', async () => {
     await press('c');
     const on = rootVar('--accent') === '#80cbc4' && bodyHas('mtslack--animations');
+
     await press('c');
     return on && !checkbox('accent').checked;
   });
 
   await check('themes: number cycled before returning to the first', async () => {
     const current = () => $('#slackCustomStyle')?.textContent ?? 'default';
-    const themeClasses = () =>
-      [...document.body.classList].filter((name) => /^mtslack--(?!dim|overlay|animations|hljs)/.test(name));
+
+    const themeClasses = () => {
+      return [...document.body.classList].filter((name) => /^mtslack--(?!dim|overlay|animations|hljs)/.test(name));
+    };
+
     const seen = new Set();
     let withoutBackground = 0;
+
     while (!seen.has(current()) && seen.size < 40) {
       seen.add(current());
-      if (current() !== 'default' && !rootVar('--bg')) withoutBackground++;
+      if (current() !== 'default' && !rootVar('--bg')) {
+        withoutBackground++;
+      }
+
       await press('t');
     }
+
     results['themes: all define a background'] = withoutBackground === 0;
     results['themes: only the current one marks the body'] = themeClasses().length <= 1;
     return seen.size;
   });
   await check('themes: dropdown applies the chosen theme', async () => {
     const select = $<HTMLSelectElement>('#mtslackTheme');
+
     const choose = async (name: string) => {
       select.value = name;
       select.dispatchEvent(new Event('change'));
       await wait();
     };
+
     await choose('dracula');
     const applied = bodyHas('mtslack--dracula') && !bodyHas('mtslack--oceanic');
+
     await choose('oceanic');
     return applied && bodyHas('mtslack--oceanic');
   });
@@ -205,27 +253,33 @@ const answer = 42;</pre>`;
     const unreachable = [...document.querySelectorAll('.mtslack_setting__checkbox')].filter((input) => {
       input.scrollIntoView({ block: 'center' });
       const { x, y, width, height } = input.getBoundingClientRect();
+
       return document.elementFromPoint(x + width / 2, y + height / 2) !== input;
     });
+
     return unreachable.map((input) => input.id.replace('mtslack_setting_', '')).join(', ') || true;
   });
   await check('tweaks modal: picked accent applies at once', async () => {
     await click('accent');
     const picker = $<HTMLInputElement>('#accentColor');
+
     picker.value = '#ff0000';
     picker.dispatchEvent(new Event('input'));
     await wait();
     const applied = rootVar('--accent') === '#ff0000';
+
     await click('accent');
     return applied;
   });
   await check('tweaks modal: chosen fonts and sizes apply', async () => {
     const set = async (id: string, value: string) => {
       const control = $<HTMLInputElement>(`#${id}`);
+
       control.value = value;
       control.dispatchEvent(new Event('change'));
       await wait();
     };
+
     await click('fonts');
     await click('monofonts');
     await set('fontFamily', 'Georgia');
@@ -237,6 +291,7 @@ const answer = 42;</pre>`;
       channelSize: style('.p-channel_sidebar__name', 'fontSize') === '18px',
       code: getComputedStyle(code).fontFamily.includes('Courier New') && getComputedStyle(code).fontSize === '20px',
     };
+
     await set('fontFamily', 'Roboto');
     await set('fontSize', '');
     await set('monoFontFamily', 'Monaco');
@@ -253,13 +308,16 @@ const answer = 42;</pre>`;
   });
   await check('tweaks modal: only monospace fonts offered for code', () => {
     const count = (id: string) => $<HTMLSelectElement>(`#${id}`).options.length;
+
     return count('monoFontFamily') > 1 && count('monoFontFamily') < count('fontFamily');
   });
   await check('notification sound: plays ours, only when on', async () => {
     // A short silent WAV file, chosen as a user would
     const wav = new Uint8Array(1644);
     const view = new DataView(wav.buffer);
+
     const text = (offset: number, value: string) => wav.set(new TextEncoder().encode(value), offset);
+
     text(0, 'RIFF');
     view.setUint32(4, 1636, true);
     text(8, 'WAVEfmt ');
@@ -274,25 +332,38 @@ const answer = 42;</pre>`;
     view.setUint32(40, 1600, true);
 
     const files = new DataTransfer();
+
     files.items.add(new File([wav], 'verify.wav', { type: 'audio/wav' }));
     const input = $<HTMLInputElement>('#soundFile');
+
     input.files = files.files;
     input.dispatchEvent(new Event('change'));
 
     let played = 0;
     const { start } = AudioBufferSourceNode.prototype;
+
     AudioBufferSourceNode.prototype.start = function (...args) {
       played++;
       start.apply(this, args);
     };
-    // Shows a "mtslack test" notification, as the only way to reach the hook
+
+    /**
+     * Shows a "mtslack test" notification, as the only way to reach the hook
+     */
     const notify = async () => {
       const { desktop, desktopDelegate, desktopDelegates } = window as any;
       const id = `mtslack-test-${Date.now()}`;
+
       await desktop.notice.notify({
-        ...{ id, msg: id, title: 'mtslack test', content: 'test', body: 'test', channel: 'D000' },
-        ...{ teamId: Object.keys(desktopDelegates)[0], userId: await desktopDelegate.getCurrentUserId() },
-        silent: true, // As Slack's page sends a message
+        id,
+        msg: id,
+        title: 'mtslack test',
+        content: 'test',
+        body: 'test',
+        channel: 'D000',
+        teamId: Object.keys(desktopDelegates)[0],
+        userId: await desktopDelegate.getCurrentUserId(),
+        silent: true,
       });
       await wait(1000);
     };
@@ -301,6 +372,7 @@ const answer = 42;</pre>`;
       await click('sound');
       await notify();
       const whenOn = played;
+
       await click('sound');
       await notify();
       return whenOn === 1 && played === 1 ? true : `played ${whenOn} times on, ${played - whenOn} off`;
@@ -324,6 +396,7 @@ const answer = 42;</pre>`;
   // The same settings are a tab of Slack's Preferences
   await check('preferences tab: shows the settings in place of Slack’s panel', async () => {
     const name = () => $('.p-ia4_home_header_menu__button, [data-qa="user-button"], .p-ia__nav__user__button');
+
     name().click();
     await wait(1000);
     [...document.querySelectorAll<HTMLElement>('[role^="menuitem"]')]
@@ -342,6 +415,7 @@ const answer = 42;</pre>`;
     $('.p-prefs_dialog__menu [role="tab"]:not(#mtslack-prefs-tab)').click();
     await wait();
     const back = !document.querySelector('.mtslack-prefs') && visible($('.p-prefs_dialog__panel'));
+
     $('.p-prefs_dialog__modal .c-sk-modal__close_button').click();
     await wait(500);
     return back;
@@ -350,12 +424,16 @@ const answer = 42;</pre>`;
   await check('channel list: rows do not overlap', () => {
     const rows = [...document.querySelectorAll('.p-channel_sidebar .c-virtual_list__item')];
     const tops = new Set(rows.map((row) => Math.round(row.getBoundingClientRect().top)));
+
     return rows.length > 0 && tops.size === rows.length;
   });
 
   window.removeEventListener('error', onError);
   results['no uncaught errors'] = errors.length === 0;
-  return { results, errors };
+  return {
+    results,
+    errors,
+  };
 }
 
 function readSettings(prefixes: string[]) {
@@ -366,8 +444,11 @@ function readSettings(prefixes: string[]) {
 
 function writeSettings(prefixes: string[], settings: Settings) {
   for (const key of Object.keys(localStorage)) {
-    if (prefixes.some((prefix) => key.startsWith(prefix))) localStorage.removeItem(key);
+    if (prefixes.some((prefix) => key.startsWith(prefix))) {
+      localStorage.removeItem(key);
+    }
   }
+
   for (const [key, value] of Object.entries(settings)) {
     localStorage.setItem(key, value);
   }
@@ -381,9 +462,11 @@ async function run(send: Send): Promise<Outcome> {
       awaitPromise: true,
       returnByValue: true,
     });
+
     if (exceptionDetails) {
       throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
     }
+
     return result.value;
   };
 
@@ -392,18 +475,22 @@ async function run(send: Send): Promise<Outcome> {
       await sleep(1000);
       const ready = await evaluate(() => {
         const sidebar = document.querySelector('.p-channel_sidebar .c-virtual_list__item');
+
         // Slack reopens on the last view used, and the checks need the channel list of Home
         if (!sidebar) {
           Array.from(document.querySelectorAll<HTMLElement>('[role="tab"]'))
             .find((tab) => tab.textContent!.startsWith('Home'))
             ?.click();
         }
+
         return !!sidebar && !!document.getElementById('pluginsSection');
       });
+
       if (ready) {
         return sleep(5000);
       }
     }
+
     throw new Error('The tweaks did not appear. Is the mtslack profile signed in?');
   };
 
@@ -415,6 +502,7 @@ async function run(send: Send): Promise<Outcome> {
 
   const screenshot = async (name: string) => {
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
+
     fs.writeFileSync(path.join(OUTPUT, `${name}.png`), Buffer.from(data, 'base64'));
   };
 
@@ -436,15 +524,23 @@ async function run(send: Send): Promise<Outcome> {
     await evaluate(() => {
       for (const key of ['C', 'D']) {
         const keyCode = key.charCodeAt(0);
-        document.dispatchEvent(new KeyboardEvent('keydown', { keyCode, ctrlKey: true, altKey: true }));
+
+        document.dispatchEvent(
+          new KeyboardEvent('keydown', {
+            keyCode,
+            ctrlKey: true,
+            altKey: true,
+          })
+        );
       }
     });
     await reload();
-    results['settings survive a reload'] = await evaluate(
-      () =>
+    results['settings survive a reload'] = await evaluate(() => {
+      return (
         document.body.classList.contains('mtslack--dim') &&
         getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() === '#ff0000'
-    );
+      );
+    });
 
     await evaluate(() => document.getElementById('pluginsSection')!.click());
     await sleep(1000);
@@ -452,12 +548,21 @@ async function run(send: Send): Promise<Outcome> {
 
     // A real key press: events created by the page cannot close a dialog
     for (const type of ['keyDown', 'keyUp']) {
-      await send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      await send('Input.dispatchKeyEvent', {
+        type,
+        key: 'Escape',
+        code: 'Escape',
+        windowsVirtualKeyCode: 27,
+      });
     }
+
     await sleep(500);
     results['tweaks modal: Escape closes it'] = await evaluate(() => !document.getElementById('mtslack-modal'));
 
-    return { results, errors };
+    return {
+      results,
+      errors,
+    };
   } finally {
     await evaluate(writeSettings, SETTINGS_PREFIXES, JSON.parse(fs.readFileSync(BACKUP, 'utf-8')));
     await send('Page.reload');
@@ -476,6 +581,7 @@ function report({ results, errors }: Outcome) {
     for (const [name, value] of Object.entries(results)) {
       console.log(`  ${value === false || String(value).startsWith('error') ? '✗' : '✓'} ${name}: ${value}`);
     }
+
     console.log('Baseline recorded.');
     return 0;
   }
@@ -483,9 +589,11 @@ function report({ results, errors }: Outcome) {
   const baseline = JSON.parse(fs.readFileSync(BASELINE, 'utf-8'));
   const names = [...new Set([...Object.keys(baseline), ...Object.keys(results)])];
   const changed = names.filter((name) => baseline[name] !== results[name]);
+
   for (const name of changed) {
     console.log(`  ✗ ${name}: expected ${baseline[name]}, got ${results[name]}`);
   }
+
   console.log(`${names.length - changed.length}/${names.length} checks match the baseline.`);
   return changed.length ? 1 : 0;
 }
@@ -494,14 +602,17 @@ fs.mkdirSync(OUTPUT, { recursive: true });
 
 const child = spawnSlack();
 const [, , , toSlack, fromSlack] = child.stdio as [null, null, Readable, Writable, Readable];
+
 child.stderr!.resume();
 
 let finished = false;
+
 const finish = (code: number) => {
   finished = true;
   child.kill();
   process.exit(code);
 };
+
 child.on('exit', () => {
   if (!finished) {
     console.error('Slack closed. Is another mtslack Slack window already open?');
@@ -515,12 +626,14 @@ setTimeout(() => {
 
 const source = buildSource();
 let started = false;
+
 watchWindows(
   toSlack,
   fromSlack,
   () => source,
   (send) => {
     if (started) return;
+
     started = true;
     run(send)
       .then((outcome) => finish(report(outcome)))

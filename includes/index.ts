@@ -20,4 +20,11 @@ markRoot();
 listenForChanges();
 
 // Theme right away: the plugins only start once they find the workspace
-document.dispatchEvent(new CustomEvent('ThemeChanged', { detail: { name: 'oceanic', css: themes.oceanic } }));
+document.dispatchEvent(
+  new CustomEvent('ThemeChanged', {
+    detail: {
+      name: 'oceanic',
+      css: themes.oceanic,
+    },
+  })
+);

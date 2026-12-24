@@ -54,7 +54,15 @@ class ThemePlugin extends PluginBase {
 
   apply() {
     const name = this.currentThemeName;
-    document.dispatchEvent(new CustomEvent('ThemeChanged', { detail: { name, css: themes[name] } }));
+
+    document.dispatchEvent(
+      new CustomEvent('ThemeChanged', {
+        detail: {
+          name,
+          css: themes[name],
+        },
+      })
+    );
   }
 
   /**
@@ -70,6 +78,7 @@ class ThemePlugin extends PluginBase {
     slackPluginsAPI.saveSettings();
 
     const $select = document.querySelector<HTMLSelectElement>('#mtslackTheme');
+
     if ($select) {
       $select.value = this.currentThemeName;
     }
@@ -79,11 +88,13 @@ class ThemePlugin extends PluginBase {
     const options = this.themes
       .map((name) => `<option value='${name}'${name === this.currentThemeName ? ' selected' : ''}>${name}</option>`)
       .join('');
+
     return `<select id='mtslackTheme' aria-label='Theme'>${options}</select>`;
   }
 
   applyExtraContent() {
     const name = document.querySelector<HTMLSelectElement>('#mtslackTheme')!.value;
+
     this.selectTheme(this.themes.indexOf(name));
   }
 

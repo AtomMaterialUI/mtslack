@@ -83,6 +83,7 @@ const languages = {
   vbnet,
   yaml,
 };
+
 Object.entries(languages).forEach(([name, language]) => {
   hljs.registerLanguage(name, language);
 });

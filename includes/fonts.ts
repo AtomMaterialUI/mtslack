@@ -22,7 +22,14 @@ class FontsPlugin extends FontPlugin {
   }
 
   change(family: string, size: string) {
-    document.dispatchEvent(new CustomEvent('MainFontChanged', { detail: { family, size } }));
+    document.dispatchEvent(
+      new CustomEvent('MainFontChanged', {
+        detail: {
+          family,
+          size,
+        },
+      })
+    );
   }
 
   reset() {

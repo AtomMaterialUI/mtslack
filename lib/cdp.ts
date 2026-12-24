@@ -13,7 +13,13 @@ export type Send = (method: string, params?: object, sessionId?: string) => Prom
  * Chrome DevTools Protocol over Slack's debugging pipe: NUL-terminated JSON messages.
  */
 export function connect(toSlack: Writable, fromSlack: Readable, onEvent: (event: CdpEvent) => void): Send {
-  const pending = new Map<number, { resolve: (result: unknown) => void; reject: (error: Error) => void }>();
+  const pending = new Map<
+    number,
+    {
+      resolve: (result: unknown) => void;
+      reject: (error: Error) => void;
+    }
+  >();
   let lastId = 0;
   let buffer = '';
 
@@ -21,6 +27,7 @@ export function connect(toSlack: Writable, fromSlack: Readable, onEvent: (event:
   fromSlack.setEncoding('utf8');
   fromSlack.on('data', (chunk) => {
     const parts = (buffer + chunk).split('\0');
+
     buffer = parts.pop()!;
 
     for (const message of parts.map((part) => JSON.parse(part))) {
@@ -28,7 +35,9 @@ export function connect(toSlack: Writable, fromSlack: Readable, onEvent: (event:
         onEvent(message);
         continue;
       }
+
       const request = pending.get(message.id);
+
       pending.delete(message.id);
       if (message.error) {
         request?.reject(new Error(message.error.message));
@@ -38,9 +47,20 @@ export function connect(toSlack: Writable, fromSlack: Readable, onEvent: (event:
     }
   });
 
-  return (method, params = {}, sessionId) =>
-    new Promise((resolve, reject) => {
-      pending.set(++lastId, { resolve, reject });
-      toSlack.write(`${JSON.stringify({ id: lastId, method, params, sessionId })}\0`);
+  return (method, params = {}, sessionId) => {
+    return new Promise((resolve, reject) => {
+      pending.set(++lastId, {
+        resolve,
+        reject,
+      });
+      toSlack.write(
+        `${JSON.stringify({
+          id: lastId,
+          method,
+          params,
+          sessionId,
+        })}\0`
+      );
     });
+  };
 }

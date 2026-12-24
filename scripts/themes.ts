@@ -2,6 +2,7 @@
  * Turns themes.yml into the CSS variables of each theme, keyed by theme id
  */
 import fs from 'node:fs';
+
 import yaml from 'js-yaml';
 
 interface ThemeSource {
@@ -10,12 +11,15 @@ interface ThemeSource {
   [color: string]: string;
 }
 
-// For Slack variables that take the channels rather than a color
-const toRgb = (hex: string) =>
-  hex
+/**
+ * For Slack variables that take the channels rather than a color
+ */
+const toRgb = (hex: string) => {
+  return hex
     .match(/[\da-f]{2}/gi)!
     .map((channel) => parseInt(channel, 16))
     .join(', ');
+};
 
 const toTheme = (theme: ThemeSource) => {
   return {
@@ -66,6 +70,7 @@ const toTheme = (theme: ThemeSource) => {
 };
 
 const generateCSS = (theme: ReturnType<typeof toTheme>) => {
+  /// language=CSS
   return `
 :root {
   /* Modify these to change your theme colors: */
@@ -115,6 +120,7 @@ const generateCSS = (theme: ReturnType<typeof toTheme>) => {
 
 export const buildThemes = (file: string) => {
   const { material, other } = yaml.load(fs.readFileSync(file, 'utf-8')) as Record<string, ThemeSource[]>;
+
   return Object.fromEntries(
     [...material, ...other].filter(Boolean).map((theme) => [theme.className, generateCSS(toTheme(theme))])
   );

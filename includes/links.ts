@@ -36,7 +36,10 @@ class LinksPlugin extends PluginBase {
   }
 
   saveSettings() {
-    return { enabled: this.enabled, linksColor: this.linksColor };
+    return {
+      enabled: this.enabled,
+      linksColor: this.linksColor,
+    };
   }
 }
 

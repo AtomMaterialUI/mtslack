@@ -59,14 +59,18 @@ class HighlightPlugin extends PluginBase {
     }
 
     const styles = [`https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.0/styles/${this.theme}.min.css`];
+
     styles.forEach((src) => {
       const style = fetch(src).then((response) => response.text());
+
       style.then((css) => {
         // Turned off or reloaded while fetching
         if (!this.enabled || document.getElementById(this.styleTagId)) {
           return;
         }
+
         const element = document.createElement('style');
+
         element.innerHTML = css;
         element.id = `hljs-style`;
         document.head.appendChild(element);
@@ -83,14 +87,15 @@ class HighlightPlugin extends PluginBase {
     document.querySelectorAll<HTMLElement>('.c-mrkdwn__pre:not(.hljs)').forEach((element) => {
       const text = element.innerText;
       // If the first line contains the language
-      let [firstLine, ...code] = text.split('\n') || [];
-      if (firstLine) {
-        firstLine = firstLine.replace('"', '');
-        if (!firstLine.includes(' ') && hljs.getLanguage(firstLine)) {
-          element.innerText = code.join('\n');
-          element.classList.add(firstLine);
-        }
+      const [firstLine, ...code] = text.split('\n') || [];
+
+      const language = firstLine?.replace('"', '');
+
+      if (language && !language.includes(' ') && hljs.getLanguage(language)) {
+        element.innerText = code.join('\n');
+        element.classList.add(language);
       }
+
       hljs.highlightBlock(element);
     });
   }
@@ -99,6 +104,7 @@ class HighlightPlugin extends PluginBase {
     // A theme saved before the list existed stays selectable
     const names = HLJS_THEMES.includes(this.theme) ? HLJS_THEMES : [this.theme, ...HLJS_THEMES];
     const options = names.map((name) => `<option${name === this.theme ? ' selected' : ''}>${name}</option>`).join('');
+
     return `<select id='hljsThemeValue' aria-label='Highlight theme'>${options}</select>`;
   }
 
@@ -121,7 +127,10 @@ class HighlightPlugin extends PluginBase {
   }
 
   saveSettings() {
-    return { enabled: this.enabled, theme: this.theme };
+    return {
+      enabled: this.enabled,
+      theme: this.theme,
+    };
   }
 }
 

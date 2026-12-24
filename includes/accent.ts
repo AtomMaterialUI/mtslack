@@ -36,7 +36,10 @@ class AccentPlugin extends PluginBase {
   }
 
   saveSettings() {
-    return { enabled: this.enabled, accentColor: this.accentColor };
+    return {
+      enabled: this.enabled,
+      accentColor: this.accentColor,
+    };
   }
 }
 

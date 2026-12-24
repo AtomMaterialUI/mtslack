@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+
 import * as esbuild from 'esbuild';
 
 import { getPackageJson, getRootName } from '../lib/utils.ts';
@@ -25,20 +26,26 @@ const writeThemes = () => {
 // esbuild has no `define` for CSS
 const cssVersion: esbuild.Plugin = {
   name: 'css-version',
+
   setup(build) {
-    build.onLoad({ filter: /version\.css$/ }, ({ path: file }) => ({
-      contents: fs.readFileSync(file, 'utf-8').replace('%%VERSION%%', version),
-      loader: 'css',
-    }));
+    build.onLoad({ filter: /version\.css$/ }, ({ path: file }) => {
+      return {
+        contents: fs.readFileSync(file, 'utf-8').replace('%%VERSION%%', version),
+        loader: 'css',
+      };
+    });
   },
 };
 
 // npm runs the launcher directly, so it has to stay executable
 const executable: esbuild.Plugin = {
   name: 'executable',
+
   setup(build) {
     build.onEnd(({ errors }) => {
-      if (!errors.length) fs.chmodSync(path.join(dist, 'main.js'), 0o755);
+      if (!errors.length) {
+        fs.chmodSync(path.join(dist, 'main.js'), 0o755);
+      }
     });
   },
 };
@@ -80,12 +87,18 @@ writeThemes();
 
 if (watch) {
   for (const config of builds) {
-    const context = await esbuild.context({ ...config, logLevel: 'info' });
+    const context = await esbuild.context({
+      ...config,
+      logLevel: 'info',
+    });
+
     await context.watch();
   }
+
   // Watch the folder: editors that save by renaming would detach a watcher on the file
   fs.watch(path.dirname(themesFile), (_, name) => {
     if (name !== path.basename(themesFile)) return;
+
     try {
       writeThemes();
     } catch (error) {

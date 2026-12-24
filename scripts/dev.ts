@@ -23,14 +23,18 @@ let source = buildSource();
 
 const reload = async () => {
   const next = buildSource();
+
   if (next === source) return;
+
   source = next;
 
   let reloaded = 0;
+
   for (const [send, scriptId] of windows) {
     try {
       await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: scriptId });
       const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source });
+
       windows.set(send, identifier);
       await send('Page.reload');
       reloaded++;
@@ -38,6 +42,7 @@ const reload = async () => {
       windows.delete(send); // The window was closed
     }
   }
+
   console.log(`Reloaded ${reloaded} Slack window(s).`);
 };
 
@@ -50,7 +55,10 @@ launch(
   },
   (event) => {
     const line = formatEvent(event, source);
-    if (line) console.log(line);
+
+    if (line) {
+      console.log(line);
+    }
   }
 );
 
@@ -61,6 +69,7 @@ const report = async () => {
         expression: `(${measureCoverage})()`,
         returnByValue: true,
       });
+
       if (exceptionDetails) {
         console.error(`No report: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
       } else {
@@ -76,11 +85,13 @@ process.stdin.on('data', report);
 console.log('Press Enter to list the off-theme colors of the screen open in Slack.');
 
 const builder = spawn(process.execPath, [path.join(root, 'scripts/build.ts'), '--watch'], { stdio: 'inherit' });
+
 process.on('exit', () => builder.kill());
 
 // Reloads run one after the other, once the build has stopped writing
 let pending: NodeJS.Timeout | undefined;
 let queue = Promise.resolve();
+
 fs.watch(path.join(root, 'dist'), () => {
   clearTimeout(pending);
   pending = setTimeout(() => {

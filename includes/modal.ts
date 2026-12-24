@@ -10,8 +10,10 @@ export function showModal(title: string, plugins: PluginBase[], onChange: () => 
 
   // A native dialog brings the backdrop, the focus handling and closing with Escape
   const $dialog = document.createElement('dialog');
+
   $dialog.id = ID;
   $dialog.className = 'mtslack-settings';
+  /// language=HTML
   $dialog.innerHTML = `
     <div class='mtslack-settings__panel' tabindex='-1' autofocus>
       <header class='mtslack-settings__header'>
@@ -25,12 +27,16 @@ export function showModal(title: string, plugins: PluginBase[], onChange: () => 
   $dialog.querySelector('.mtslack-settings__close')!.addEventListener('click', () => $dialog.close());
   // Only the backdrop targets the dialog itself, as the panel covers all of it
   $dialog.addEventListener('mousedown', ({ target }) => {
-    if (target === $dialog) $dialog.close();
+    if (target === $dialog) {
+      $dialog.close();
+    }
   });
   $dialog.addEventListener('close', () => $dialog.remove());
   // Slack cancels the default action of Escape, so neither the dialog nor its lists close by themselves
   $dialog.addEventListener('keydown', ({ key, target }) => {
-    if (key === 'Escape' && !closeOpenList(target)) $dialog.close();
+    if (key === 'Escape' && !closeOpenList(target)) {
+      $dialog.close();
+    }
   });
 
   document.body.append($dialog);
@@ -42,7 +48,9 @@ export function showModal(title: string, plugins: PluginBase[], onChange: () => 
  */
 export function closeOpenList(target: EventTarget | null) {
   const $list = (target as Element).closest('select');
+
   if (!$list?.matches(':open')) return false;
+
   // Nothing closes the list of a select, apart from taking the select off the page
   $list.replaceWith($list);
   $list.focus();
@@ -51,6 +59,7 @@ export function closeOpenList(target: EventTarget | null) {
 
 export function createSetting(plugin: PluginBase, onChange: () => void) {
   const $setting = document.createElement('section');
+
   $setting.className = 'mtslack-setting';
   const id = `mtslack_setting_${plugin.name}`;
 
@@ -58,6 +67,8 @@ export function createSetting(plugin: PluginBase, onChange: () => void) {
   const checkbox = plugin.toggleable
     ? `<input type='checkbox' role='switch' class='mtslack_setting__checkbox' id='${id}'>`
     : '';
+
+  /// language=HTML
   $setting.innerHTML = `
     <label class='mtslack-setting__head'${plugin.toggleable ? ` for='${id}'` : ''}>
       <span class='mtslack-setting__name'>${plugin.desc} ${shortcut}</span>
@@ -66,6 +77,7 @@ export function createSetting(plugin: PluginBase, onChange: () => void) {
     <p class='mtslack-setting__desc'>${plugin.longDescription}</p>`;
 
   const $checkbox = $setting.querySelector<HTMLInputElement>('.mtslack_setting__checkbox');
+
   if ($checkbox) {
     $checkbox.checked = plugin.enabled;
     $checkbox.addEventListener('change', () => plugin.set($checkbox.checked));
@@ -73,6 +85,7 @@ export function createSetting(plugin: PluginBase, onChange: () => void) {
 
   if (plugin.extraContentId) {
     const $controls = document.createElement('div');
+
     $controls.id = plugin.extraContentId;
     $controls.className = 'mtslack-setting__controls';
     $controls.innerHTML = plugin.extraContent();
@@ -84,6 +97,7 @@ export function createSetting(plugin: PluginBase, onChange: () => void) {
         onChange();
       });
     }
+
     plugin.onControlsReady($controls);
     $setting.append($controls);
   }

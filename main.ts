@@ -17,6 +17,7 @@ if (process.argv.includes('--version') || process.argv.includes('-v')) {
   console.log('Keep this terminal open. Press Ctrl+C to close this Slack window.');
   try {
     const source = buildSource();
+
     launch(() => source);
   } catch (error) {
     console.error((error as Error).message);

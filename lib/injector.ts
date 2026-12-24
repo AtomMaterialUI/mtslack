@@ -13,6 +13,7 @@ const readDist = (file: string) => fs.readFileSync(path.join(getRootName(), 'dis
  * The script to run in a Slack client window, once per document
  */
 export function buildSource() {
+  /// language=JavaScript
   return `(() => {
     const run = () => {
       if (window.mtslackInjected) return;
