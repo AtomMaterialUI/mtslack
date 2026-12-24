@@ -31,6 +31,8 @@ const toTheme = (theme: ThemeSource) => {
     fg: theme.foreground,
     // For Slack's older variables, which take the channels rather than a color
     fgRgb: toRgb(theme.foreground),
+    bgRgb: toRgb(theme.background),
+    borderRgb: toRgb(theme.border),
     text: theme.text,
     selectBg: theme.selectBg,
     selectFg: theme.selectFg,
@@ -76,6 +78,8 @@ const generateCSS = (theme: ReturnType<typeof toTheme>) => {
   --bg: ${theme.bg};
   --fg: ${theme.fg};
   --fgRgb: ${theme.fgRgb};
+  --bgRgb: ${theme.bgRgb};
+  --borderRgb: ${theme.borderRgb};
   --text: ${theme.text};
   --selectBg: ${theme.selectBg};
   --selectFg: ${theme.selectFg};

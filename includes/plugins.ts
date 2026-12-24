@@ -1,5 +1,6 @@
 import type { PluginBase } from './base.ts';
 import { showModal } from './modal.ts';
+import { watchPreferences } from './prefsTab.ts';
 
 declare const __VERSION__: string;
 
@@ -136,6 +137,10 @@ export const slackPluginsAPI = {
    */
   init() {
     this._initSettings();
+    watchPreferences(
+      () => Object.values(this.plugins),
+      () => this.saveSettings()
+    );
   },
 
   /**

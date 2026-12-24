@@ -101,9 +101,10 @@ Then run `mtslack`. Slack opens with your tweaks, using its own profile
 ### Slack Tweaks
 
 Since version 2.0 you can also profit from a bunch of **Slack Tweaks** to make the application more enjoyable. The bolt
-button in the bottom right corner opens them.
+button in the bottom right corner opens them. You also find them in Slack's **Preferences**, in the **Slack Tweaks**
+tab at the bottom of the list.
 
-Each tweak has a checkbox to turn it on or off, and most have a `Ctrl+Alt` shortcut. These settings are saved in the
+Each tweak has a switch to turn it on or off, and most have a `Ctrl+Alt` shortcut. These settings are saved in the
 application's Local Storage.
 
 #### Theme (Ctrl+Alt+T)

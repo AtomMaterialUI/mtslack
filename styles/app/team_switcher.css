@@ -33,4 +33,17 @@
   .p-team_switcher_popover__divider {
     background-color: var(--border);
   }
+
+  /* Slack takes these from its light palette, whatever the theme */
+  .p-account_switcher__row_name.p-account_switcher__row_name {
+    color: var(--fg);
+  }
+
+  .p-account_switcher__row_url.p-account_switcher__row_url {
+    color: color-mix(in srgb, var(--fg) 80%, transparent);
+  }
+
+  .c-menu_item__button--highlighted :is(.p-account_switcher__row_name, .p-account_switcher__row_url) {
+    color: inherit;
+  }
 }

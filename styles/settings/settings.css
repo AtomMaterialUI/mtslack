@@ -51,7 +51,28 @@
     overflow-y: auto;
     padding: 0 24px;
   }
+}
 
+/* The tab of Slack's Preferences: our panel takes the place of Slack's for as long as it exists */
+.p-prefs_dialog__tabs:has(> .mtslack-prefs) {
+  > .p-prefs_dialog__panel:not(.mtslack-prefs) {
+    display: none;
+  }
+
+  .c-tabs__tab--active:not(#mtslack-prefs-tab) {
+    background: transparent !important;
+    border-left-color: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+  }
+}
+
+.mtslack-prefs {
+  overflow-y: auto;
+}
+
+/* The settings themselves, in both places */
+:is(.mtslack-settings, .mtslack-prefs) {
   .mtslack-setting {
     padding: 14px 0;
 

@@ -34,6 +34,14 @@
   --dt_color-base-education: color-mix(in srgb, var(--accent2) 15%, transparent);
   --dt_color-theme-surf-inv-pry: color-mix(in srgb, var(--fg) 13%, transparent);
   --dt_color-theme-surf-inv-ter: color-mix(in srgb, var(--fg) 8%, transparent);
+  --dt_color-theme-surf-inv-sec: var(--button);
+  --dt_color-theme-surf-inv-sec-hover: color-mix(in srgb, var(--fg) 13%, transparent);
+  --dt_color-theme-surf-inv-sec-pressed: color-mix(in srgb, var(--fg) 16%, transparent);
+  --dt_color-theme-surf-ter: var(--button);
+  --dt_color-base-hgl-1: color-mix(in srgb, var(--accent2) 15%, transparent);
+  --dt_color-base-hgl-2: color-mix(in srgb, var(--green) 15%, transparent);
+  --dt_color-base-hgl-3: color-mix(in srgb, var(--yellow) 15%, transparent);
+  --dt_color-base-imp: color-mix(in srgb, var(--red) 15%, transparent);
 
   /* Hovered, pressed and selected */
   --dt_color-surf-pry: color-mix(in srgb, var(--fg) 6%, transparent);
@@ -57,6 +65,18 @@
   --sk_foreground_low: var(--fgRgb);
   --sk_foreground_high: var(--fgRgb);
   --sk_foreground_max: var(--fgRgb);
+  --sk_foreground_soft: var(--fgRgb);
+  --sk_foreground_mid: var(--fgRgb);
+  --sk_primary_foreground: var(--fgRgb);
+  --sk_primary_background: var(--bgRgb);
+
+  /* The "solid" ones are opaque: the pale ones are surfaces and lines, the others text */
+  --sk_foreground_min_solid: var(--buttonRgb);
+  --sk_foreground_soft_solid: var(--buttonRgb);
+  --sk_foreground_low_solid: var(--borderRgb);
+  --sk_foreground_mid_solid: var(--fgRgb);
+  --sk_foreground_high_solid: var(--fgRgb);
+  --sk_foreground_max_solid: var(--fgRgb);
 }
 
 /* Promo cards of these views are pale palette colors, on which the theme's text cannot be read */

@@ -98,7 +98,7 @@ async function pageChecks() {
   const code = document.createElement('code');
   code.className = 'c-mrkdwn__code';
   document.body.append(code);
-  await toggle('monofonts', () => getComputedStyle(code).fontSize === '12px');
+  await toggle('monofonts', () => !!$('#slackCustomMonoFont') && getComputedStyle(code).fontSize === '12px');
   await toggle('hideAway', () => bodyHas('mtslack--dim'));
   await toggle('overlay', () => bodyHas('mtslack--overlay'));
 
@@ -267,6 +267,32 @@ const answer = 42;</pre>`;
     return !$('.mtslack-settings');
   });
 
+  // The same settings are a tab of Slack's Preferences
+  await check('preferences tab: shows the settings in place of Slack’s panel', async () => {
+    const name = () => $('.p-ia4_home_header_menu__button, [data-qa="user-button"], .p-ia__nav__user__button');
+    name().click();
+    await wait(1000);
+    [...document.querySelectorAll<HTMLElement>('[role^="menuitem"]')]
+      .find((item) => /preferences/i.test(item.textContent!))!
+      .click();
+    await wait(2000);
+    $('#mtslack-prefs-tab').click();
+    await wait();
+    return (
+      visible($('.mtslack-prefs')) &&
+      !visible($('.p-prefs_dialog__panel:not(.mtslack-prefs)')) &&
+      $('.mtslack-prefs').querySelectorAll('.mtslack-setting').length === results['tweaks modal: listed plugins']
+    );
+  });
+  await check('preferences tab: Slack’s tabs take over again', async () => {
+    $('.p-prefs_dialog__menu [role="tab"]:not(#mtslack-prefs-tab)').click();
+    await wait();
+    const back = !document.querySelector('.mtslack-prefs') && visible($('.p-prefs_dialog__panel'));
+    $('.p-prefs_dialog__modal .c-sk-modal__close_button').click();
+    await wait(500);
+    return back;
+  });
+
   await check('channel list: rows do not overlap', () => {
     const rows = [...document.querySelectorAll('.p-channel_sidebar .c-virtual_list__item')];
     const tops = new Set(rows.map((row) => Math.round(row.getBoundingClientRect().top)));
@@ -308,11 +334,16 @@ async function run(send: Send): Promise<Outcome> {
   const waitForTweaks = async () => {
     for (let i = 0; i < 60; i++) {
       await sleep(1000);
-      const ready = await evaluate(
-        () =>
-          !!document.getElementById('pluginsSection') &&
-          !!document.querySelector('.p-channel_sidebar .c-virtual_list__item')
-      );
+      const ready = await evaluate(() => {
+        const sidebar = document.querySelector('.p-channel_sidebar .c-virtual_list__item');
+        // Slack reopens on the last view used, and the checks need the channel list of Home
+        if (!sidebar) {
+          Array.from(document.querySelectorAll<HTMLElement>('[role="tab"]'))
+            .find((tab) => tab.textContent!.startsWith('Home'))
+            ?.click();
+        }
+        return !!sidebar && !!document.getElementById('pluginsSection');
+      });
       if (ready) {
         return sleep(5000);
       }

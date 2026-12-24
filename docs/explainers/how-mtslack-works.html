@@ -89,7 +89,7 @@ See <a href="../adr/0001-launch-with-debugging-pipe.md">the decision record</a>.
   <tr><td><b>Tweaks</b></td><td>Everything mtslack changes in Slack.</td></tr>
   <tr><td><b>Plugin</b></td><td>One feature you can switch on or off.</td></tr>
   <tr><td><b>Theme</b></td><td>A mtslack color set (not a built-in Slack theme).</td></tr>
-  <tr><td><b>Tweaks modal</b></td><td>The settings dialog, opened by the bolt button.</td></tr>
+  <tr><td><b>Tweaks modal</b></td><td>The settings dialog, opened by the bolt button. The same settings are also a tab of Slack's Preferences.</td></tr>
 </table>
 
 <h2 id="map">File map</h2>
@@ -105,6 +105,7 @@ See <a href="../adr/0001-launch-with-debugging-pipe.md">the decision record</a>.
   <tr><td><a href="../../includes/runtime.ts">includes/runtime.ts</a></td><td><span class="tag p">in Slack</span></td><td>Applies the stylesheet, themes, colors and fonts.</td></tr>
   <tr><td><a href="../../includes/plugins.ts">includes/plugins.ts</a></td><td><span class="tag p">in Slack</span></td><td>Plugin registry, settings storage, bolt button.</td></tr>
   <tr><td><a href="../../includes/modal.ts">includes/modal.ts</a></td><td><span class="tag p">in Slack</span></td><td>The Tweaks modal. Its styles are in <code>styles/settings/</code>.</td></tr>
+  <tr><td><a href="../../includes/prefsTab.ts">includes/prefsTab.ts</a></td><td><span class="tag p">in Slack</span></td><td>The Slack Tweaks tab in Slack's Preferences.</td></tr>
   <tr><td><a href="../../includes/base.ts">includes/base.ts</a></td><td><span class="tag p">in Slack</span></td><td><code>PluginBase</code>: on/off state and shortcut shared by all plugins.</td></tr>
   <tr><td><a href="../../includes/fontPlugin.ts">includes/fontPlugin.ts</a></td><td><span class="tag p">in Slack</span></td><td>Font and size chooser shared by the two font plugins.</td></tr>
   <tr><td><code>includes/&lt;name&gt;.ts</code></td><td><span class="tag p">in Slack</span></td><td>One file per plugin. <code>hljs.ts</code> picks the highlight.js languages. <code>sounds.ts</code> is unused.</td></tr>
